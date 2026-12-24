@@ -2282,23 +2282,26 @@ test('a watered plant never multiplies, and one spot pays for one bloom',async()
   const {node,canvas,event,width,height,saveWorld,readWorld,tick}=mockGame();
   const w=equippedWorld();
   w.mommyFound=true;w.points=0;w.freeGifts=[];w.bag={plant:1};
-  w.tiles[10][36]=null;
+  // Wild cave flowers bloom by themselves and would add stars of their own.
+  for(const row of w.tiles)row.forEach((id,x)=>{if(id==='plant')row[x]=null;});
+  // Out of reach of Ding Ding, who would take the taps.
+  w.tiles[11][50]=null;
   saveWorld(w);
   await import('./game.js?onePlant');
   tick();
   node('view').onclick();
   node('inventory').children.find(b=>b.dataset.id==='plant').onclick();
   tick(3);
-  const point=type=>event(width/2+(36.5-w.player.x-.32)*16,10.5*16,type);
+  const point=type=>event(width/2+(50.5-w.player.x-.32)*16,11.5*16,type);
   const tap=()=>{canvas.onpointerdown(point('pointerdown'));canvas.onpointerup(point('pointerup'));tick(14);};
   for(let round=0;round<3;round++){
     for(const id of ['plant','bud','bloom']){
       tap();
-      assert.equal(readWorld().tiles[10][36],id);
+      assert.equal(readWorld().tiles[11][50],id);
       assert.equal(readWorld().bag.plant||0,0,id+' in round '+round);
     }
     tap();
-    assert.equal(readWorld().tiles[10][36],null);
+    assert.equal(readWorld().tiles[11][50],null);
     assert.deepEqual(readWorld().bag,{plant:1});
     assert.equal(readWorld().points,5);
   }
