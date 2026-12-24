@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#39205f">
+  <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Ding Ding &amp; the Deep · Your magical hideaway</title><link rel="icon" href="favicon.ico?v=3" sizes="any"><link rel="icon" type="image/png" href="icon.png?v=3"><link rel="apple-touch-icon" href="icon.png?v=3"><link rel="stylesheet" href="style.css?v=play171">
+</head>
+<body>
+  <main class="game-shell" aria-label="Ding Ding &amp; the Deep game">
+    <div class="viewport">
+      <canvas id="game" tabindex="0" aria-label="Eleanor’s world. Ding Ding the fox follows Eleanor. Hold a finger to lead Eleanor with the pickaxe. Tap or drag to build. Open the toy drawer to build, dig, make a room, or move the view."></canvas>
+      <div id="lift-controls" role="group" aria-label="Elevator" hidden><button id="lift-up" aria-label="Ride elevator up one floor" hidden><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 32V8M9 19 20 8l11 11"/></svg></button><button id="ride-down" hidden aria-label="Ride the elevator down"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#54226d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 14l7 7 7-7"/></svg></button></div>
+      <button id="sleep" hidden aria-label="Climb into bed"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#ffe29a" stroke="#54236d" stroke-width="3" stroke-linejoin="round" d="M25 5a15 15 0 1 0 10 22A13 13 0 0 1 25 5z"/></svg>Sleep</button>
+      <button id="quick-undo" hidden aria-label="Undo last change"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 7 6 16l9 9M7 16h15c14 0 14 17 0 17h-5"/></svg>Undo</button>
+      <button type="button" id="dialogue" aria-live="polite" hidden><span id="speaker-face"></span><strong id="speaker"></strong><span id="words"></span></button>
+      <div id="cheer" hidden role="status">&#9733; Yay, Eleanor! &#9733;</div>
+      <div id="clue" hidden role="status"></div>
+      <div id="family-toast" class="family" hidden aria-live="polite"></div>
+      <div class="lift-panel">
+        <div class="score-card"><div class="score-line"><span id="level" aria-live="polite">Level 1</span><button id="rescue-count" aria-label="Friends rescued" aria-controls="album"></button><span id="points">0</span></div>
+        <button id="badges" aria-live="polite"></button></div>
+        <button id="rain" aria-label="Call the rain" aria-pressed="false"><svg viewBox="0 0 48 48" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><path fill="#fff" stroke="#4d3a9a" stroke-width="3" d="M14 31a8 8 0 0 1-1-16 12 12 0 0 1 23-1 8.500 8.500 0 0 1-1 17z"/><path class="drops" fill="none" stroke="#2f8fe6" stroke-width="4" d="m16 37-2 6m11-6-2 6m11-6-2 6"/></svg></button>
+        
+      </div>
+      <div class="sr-only" id="hint" role="status"></div>
+      <div id="joystick" hidden style="display:none" aria-hidden="true"><span></span>
+        <svg viewBox="0 0 100 100" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path class="north" d="M43 17 50 10 57 17"/>
+          <path class="south" d="M43 83 50 90 57 83"/>
+          <path class="west" d="M17 43 10 50 17 57"/>
+          <path class="east" d="M83 43 90 50 83 57"/>
+        </svg>
+      </div>
+        <button id="jump" aria-label="Jump or swim up">
+          <svg viewBox="0 0 64 64" aria-hidden="true" stroke="#692d69" stroke-width="3" stroke-linejoin="round">
+            <path d="M32 6 56 31H43V45H21V31H8Z" fill="#fff9df"/>
+            <path d="M20 52Q32 59 44 52" fill="none" stroke-linecap="round"/>
+            <path d="M52 8L54 13L59 15L54 17L52 22L50 17L45 15L50 13Z" fill="#fff9df" stroke="none"/>
+          </svg>
+        </button>
+        <button id="colour" hidden aria-label="Choose a stamp"></button>
+        <button id="dig" aria-label="Switch to pickaxe" aria-pressed="false">
+          <svg viewBox="0 0 56 56" aria-hidden="true" stroke="#49234f" stroke-width="2.5" stroke-linejoin="round">
+            <g class="brush-icon">
+              <path fill="#ffd75c" d="M13 33 41 5Q47 1 51 8Q53 11 49 16L23 42Z"/>
+              <path fill="#b4f4ff" d="M12 30 22 20 36 34 26 44Z"/>
+              <path fill="#fe69ae" d="M14 28Q6 31 7 40Q8 46 3 49Q22 56 29 42Z"/>
+              <path fill="#fff0fc" stroke="none" d="M12 35h5v6h-5z"/>
+            </g>
+            <g class="pick-icon">
+              <path fill="#ffae47" d="M5 44 34 15 42 23 13 52H5Z"/>
+              <path fill="#74e8ff" d="M6 7Q28 1 43 17Q55 30 48 50L39 33 23 17Z"/>
+              <path fill="#ffdf60" d="M24 16 32 8 47 23 39 31Z"/>
+              <path stroke="#fff" d="m12 43 16-16"/>
+            </g>
+          </svg>
+          <svg class="hand-icon" viewBox="0 0 56 56" aria-hidden="true" stroke="#49234f" stroke-width="2.5" stroke-linejoin="round">
+            <path fill="#ffd9b5" d="M16 31V15a4 4 0 0 1 8 0V9a4 4 0 0 1 8 0v5a4 4 0 0 1 8 0v7a4 4 0 0 1 8 0v15Q48 52 32 52 21 52 16 43L8 32a4 4 0 0 1 6-5Z"/>
+            <path fill="none" stroke-linecap="round" d="M24 15v13M32 14v14M40 21v8"/>
+          </svg>
+          <svg class="swap-mark" viewBox="0 0 24 24" aria-hidden="true" stroke="#572270" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" fill="none"><path d="M4 8h16l-4-4M20 16H4l4 4"/></svg>
+          <span id="current-tool" aria-hidden="true"></span>
+        </button>
+        <button id="toybox-toggle" aria-label="Open building toys" aria-expanded="false" aria-controls="toybox">
+          <svg viewBox="0 0 56 56" fill="none" stroke="#783d68" stroke-width="2.5" stroke-linejoin="round">
+            <rect x="20" y="5" width="16" height="13" rx="6" fill="#ffdf7b"/>
+            <rect x="8" y="12" width="40" height="38" rx="12" fill="#ee70ae"/>
+            <path d="M8 26Q28 35 48 26V21Q48 12 37 12H19Q8 12 8 21Z" fill="#ffaacf"/>
+            <rect x="14" y="32" width="28" height="14" rx="5" fill="#ab70e0"/>
+            <path d="M28 16l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#ffe580" stroke-width="1.6"/>
+          </svg>
+
+        </button>
+        <button id="reset" aria-label="Reset world" title="Reset world"><svg viewBox="0 0 40 40" fill="none" stroke="#be316e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M33 15a14 14 0 1 0 0 11M33 5v10H23"/></svg></button><button id="story" aria-label="Story and how to play">?</button><button id="sound" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#572473" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.5"><path fill="#ffd059" d="M5 18h9L26 8v32L14 30H5z"/><path class="waves" d="M32 17q7 7 0 14M38 10q14 14 0 28"/><path class="muted" stroke="#ba2859" d="m32 18 12 12m-12 0 12-12"/></svg></button>
+    </div>
+    <section id="toybox" class="toybox" aria-label="Building tools" hidden>
+      <nav id="bag-menu" aria-label="Backpack">
+        <button id="bag-build"><svg viewBox="0 0 36 32"><path fill="#ffce48" stroke="#823b64" stroke-width="2" d="M2 15h32v14H2zM10 2h16v13H10zM18 15v14"/></svg>Build</button>
+        <button id="bag-friends"><svg viewBox="0 0 36 32"><path fill="#ff70ae" stroke="#823b64" stroke-width="2" d="M18 29C-16 8 10-5 18 9C26-5 52 8 18 29Z"/></svg>Friends</button>
+        <button id="bag-tools"><svg viewBox="0 0 36 32" stroke="#63386c" stroke-width="3"><path stroke-width="7" d="M6 27 23 8"/><path stroke="#ffbd56" stroke-width="4" d="M6 27 23 8"/><path fill="#79ddff" d="M7 4Q29 0 31 25L20 13Z"/></svg>Tools</button>
+      </nav>
+      <div class="tool-row"><button id="palette" aria-label="Choose a stamp">&#127912;</button><div class="mode-switch"><button id="room" aria-label="Make a bedroom">&#10022;</button><button id="look" aria-label="Move the view">&#9995;</button></div></div>
+      <nav class="dock" aria-label="Play and build">
+        <button id="bike" aria-label="Ride bicycle" aria-pressed="false">
+          <svg viewBox="0 0 48 44" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="30" r="9"/><circle cx="37" cy="30" r="9"/>
+            <path stroke="#ec4d93" d="M11 30 19 16 24 30H11M24 30 33 16H19M37 30 31 8H37"/>
+            <path d="M19 16 17 11M13 11H21"/><circle fill="#ffcf52" stroke="none" cx="24" cy="30" r="3"/>
+          </svg>
+        </button>
+        <button id="wander" aria-label="Let Eleanor explore by herself" aria-pressed="false">
+          <svg viewBox="0 0 40 40" fill="currentColor"><g transform="rotate(-18 20 20)"><ellipse cx="12" cy="10" rx="5" ry="8"/><ellipse cx="12" cy="23" rx="4.5" ry="3.5"/><ellipse cx="28" cy="21" rx="5" ry="8"/><ellipse cx="28" cy="34" rx="4.5" ry="3.5"/></g></svg>
+        </button>
+        <button id="view" aria-label="Zoom way out">
+          <svg viewBox="0 0 40 40" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" fill="none"><circle cx="17" cy="17" r="11.5"/><path d="M26 26l9 9M12 17h10"/><path class="plus" d="M17 12v10"/></svg>
+        </button>
+
+        <button id="undo" aria-label="Undo last change"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 7 6 16l9 9M7 16h15c14 0 14 17 0 17h-5"/></svg></button>
+        <button id="help" aria-label="Open settings"><svg viewBox="0 0 40 40" fill="currentColor"><circle cx="8" cy="20" r="3.7"/><circle cx="20" cy="20" r="3.7"/><circle cx="32" cy="20" r="3.7"/></svg></button>
+
+      </nav>
+      <button id="mission"></button>
+      <div id="album" class="family" aria-label="Family album"></div>
+      <div id="wishes"></div>
+      <div id="wild-friends"></div>
+      <div id="sea-friends"></div>
+      <div id="rain-goals"></div>
+      <div id="water-goals"></div>
+      <div class="block-picker"><div id="inventory" class="inventory" aria-label="Building materials"></div>
+      <button id="more-blocks" aria-label="More building materials" aria-controls="inventory" aria-expanded="false">+</button></div>
+    </section>
+  </main>
+  <dialog id="lift-math" aria-labelledby="code-title passenger">
+    <div class="lift-title"><span id="passenger-face"></span><div><h2 id="code-title">Elevator Code</h2><span id="passenger"></span></div><button id="later" aria-label="Try later">&#215;</button></div>
+    <div id="sum"></div>
+    <div id="digits"><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button><button>6</button><button>7</button><button>8</button><button>9</button></div>
+    <button id="math-note" aria-live="polite"></button>
+  </dialog>
+  <dialog id="victory" aria-labelledby="victory-title">
+    <div id="confetti" aria-hidden="true"></div>
+    <canvas id="heroes" width="64" height="30" aria-hidden="true"></canvas>
+    <h1 id="victory-title">You won, Eleanor!</h1>
+    <p>All 10 friends are safe!</p>
+    <div class="family" id="reunion"></div>
+    <div id="prize"><span id="crown-art"></span> Crown stamp + unlimited building!</div>
+    <button id="free-play" autofocus>Build for free &#9654;</button>
+  </dialog>
+  <dialog id="welcome" aria-labelledby="welcome-title">
+    <canvas id="welcome-art" width="480" height="208" aria-hidden="true"></canvas>
+    <h1 id="welcome-title">Ding Ding <span>&amp; the Deep</span></h1>
+    <p>Your friends fell down the deep, deep hole. Can you bring them home?</p>
+    <div id="welcome-friends" aria-hidden="true"></div>
+    <div class="card-steps">
+      <span><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#ff5b9d" d="M24 42 5 22v-9l7-6h6l6 6 6-6h6l7 6v9z"/><path fill="#ff9cc6" d="M24 42 5 22v-9l7-6h6l6 6z"/></svg>Find 2 hearts</span>
+      <span><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#8a4fd0" d="M8 4h32v40H8z"/><path fill="#ffdc78" d="M13 9h22v35H13z"/><path fill="none" stroke="#8a4fd0" stroke-width="5" d="M24 15v18m-8-7 8 8 8-8"/></svg>Ride down</span>
+      <span><svg viewBox="0 0 48 48" aria-hidden="true"><path stroke="#a4623a" stroke-width="6" d="M10 42 32 16"/><path fill="#6fd8ff" d="M12 8q26-6 32 26L30 20z"/></svg>Dig to a friend</span>
+    </div>
+    <button id="play-now" autofocus>Let's play! <span aria-hidden="true">&#9654;</span></button>
+    <details class="water-story"><summary>How to play</summary>
+    <div class="first-controls"><b><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#54226d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg></b> Hold to move <b><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#54226d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V3M5 10l7-7 7 7"/></svg></b> Jump <b><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#54226d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 14l7 7 7-7"/></svg></b> Dig</div>
+    <ul class="tips"><li>Tap the pickaxe to swap: pickaxe, brush or free hands.</li><li>Tap a toy you placed again to take it away.</li><li>Dig to collect blocks, then build with them. No blocks left? Stars buy more!</li><li>A floor, a wall and a roof make a home for a friend. Build up and up for a tower!</li><li>Tap the cloud to call the rain! Roofs catch it for ponds, wheels and flowers.</li><li>Friends ask for things to finish their homes. Tap a friend to get the right block, then fill the dotted squares!</li><li>Sleepy? Stand by a bed and tap Sleep. A roof, a light and a plant make it cosy.</li><li>Plant beside a pond for a towering cypress!</li><li>Hang lanterns side by side for a chandelier!</li><li>Magic doorway: a door, glass above it, and a lantern beside it. Make two with the same color light and walk through!</li><li>Rope bridges cross a hole and let the rain fall through.</li><li>Two ladders side by side make stairs. A glass roof makes a greenhouse!</li><li>Bounce on pink bricks for 10 stars!</li><li>Hang colored lanterns in the dark and see what grows.</li><li>Tap the water to play it like a glockenspiel!</li></ul></details>
+    <details class="water-story"><summary>The water story and rules</summary>
+      <p>Long ago, one little spring filled every pool in the Deep. When the deep hole opened, the old pipes broke and the sea friends were lost. Eleanor can bring the water back!</p>
+      <ol><li><b>Water runs down.</b> Pipes carry it wherever you want.</li><li><b>Walk or swim into a pipe</b> to zoom out the other end.</li><li><b>Water pushes!</b> Streams tug, and a burst pool sweeps you away.</li><li><b>Bigger pools bring bigger friends.</b> Ducks like ponds. Whales need a huge sea.</li><li><b>Find the scuba gear</b> on Level 4 to dive.</li><li><b>Meet all 10 sea friends</b> to win 100 stars and become Keeper of the Water.</li></ol></details>
+    <a class="manual" href="manual.html" target="_blank" rel="noopener">See the one-page manual</a>
+  </dialog>
+  <dialog id="help-dialog" aria-label="Save menu"><div style="display:flex;gap:12px">
+    <button id="restore" aria-label="Restore previous world" hidden>&#8630;</button>
+    <button id="close-help" class="close" aria-label="Close menu">&#215;</button></div><div class="settings-grid"><button id="home" aria-label="Return to the top level">&#8962;</button><button id="music" aria-label="Turn music off" aria-pressed="true">&#9835;</button><button id="day" aria-label="Switch day and night">&#9790;</button><button id="fullscreen" aria-label="Enter full screen">&#9974;</button><button id="zoom-out" aria-label="Zoom out">&#8722;</button><button id="zoom-in" aria-label="Zoom in">+</button></div><div class="save-buttons"><button id="export" aria-label="Download a copy of your world">&#10515;</button><label class="button" aria-label="Import a saved world">&#10514;<input id="import" type="file" accept=".json,application/json" aria-label="Import a saved world" class="sr-only"></label></div><p id="save-state" class="sr-only" role="status">Your world saves in this browser.</p></dialog>
+  <dialog id="studio" aria-label="Choose a stamp">
+    <div id="paints"></div>
+    <button id="dismiss" aria-label="Close">&#215;</button>
+  </dialog>
+  <script type="module" src="game.js?v=play171"></script>
+</body></html>

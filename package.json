@@ -1,0 +1,7 @@
+{
+  "name": "ding-ding-and-the-deep",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": { "test": "node --test world.test.js simulation.test.js wander.test.js companion.test.js hearts.test.js music.test.js wild.test.js garden.test.js glade.test.js wishes.test.js watersound.test.js", "start": "python -m http.server 5500" }
+}
