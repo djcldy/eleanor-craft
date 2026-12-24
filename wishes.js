@@ -1,5 +1,5 @@
-import {WIDTH,SURFACE,liftColumn,wrapX,solid,isLight} from './world.js?v=play171';
-import {villagePlan} from './wild.js?v=play171';
+import {WIDTH,SURFACE,liftColumn,wrapX,solid,isLight} from './world.js?v=play172';
+import {villagePlan} from './wild.js?v=play172';
 
 // Each friend wishes for a place of their own on the top level. A wish is a
 // short list of parts, shown as pictures. Finding a finished place is enough:

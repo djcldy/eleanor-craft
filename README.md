@@ -67,7 +67,7 @@ A printable one-page guide is in `manual.html` and `manual.pdf`.
 - Dig button or right-click/drag: remove blocks and furniture.
 - Room: tap underground to create a furnished bedroom with doorways. Existing elevator rails are preserved.
 - Look: drag to pan. Two fingers pan and pinch to zoom without placing blocks.
-- W/S or up/down: carve a vertical shaft and automatically build a ladder as Eleanor climbs. Existing elevator rails remain intact. Ladders save with the world and each new segment can be undone.
+- S or down: dig straight down. W or up: jump, or hold it at the bottom of a narrow shaft to build a ladder and climb out. Rungs come from the bag, then cost 2 stars, and are free when Eleanor has neither. Existing elevator rails remain intact. Ladders save with the world and each new segment can be undone.
 - Surface / Underground: travel to an available space near that level.
 - Shift+drag or middle-button drag also pans. Move to follow Eleanor again.
 - +/−: zoom. Ctrl/Cmd+Z or Undo: undo the last building stroke.

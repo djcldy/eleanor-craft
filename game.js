@@ -1,24 +1,25 @@
-import {createScreen,solids,project,pixelText} from './glitch.js?v=play171';
-import {visitors,seaLife,visitorAt,waterPush} from './sealife.js?v=play171';
-import {sprites,picture as animalPicture,fishKinds} from './models.js?v=play171';
-import {wildlife,lampAt,habitat,createAnimal,stepAnimal,villagePlan,piecesPerFriend,chance} from './wild.js?v=play171';
-import {planGlade,inGlade,joins,roofHeight,roofTone} from './glade.js?v=play171';
-import {doorSpot,findHouses,settleHomes,plots,frame as doorFrame,extraOf,hasExtra,favors,askList,around,storeys,roofOf,floorOf} from './houses.js?v=play171';
-import {planLadders,unroll} from './ladders.js?v=play171';
-import {planMagic,span} from './magic.js?v=play171';
-import {planLanterns,blend} from './lanterns.js?v=play171';
-import {wishes,wishers,findPlace,wishDone,bedParts,bedSteps,cosyBed,nearestBed,poolSize} from './wishes.js?v=play171';
-import {rainGoals,needsScuba,bagged,seaFriends,waterGoals,scubaSpot,oceanLevel,springSpots,lights,isLight,dams,pixelInkOffset,activeHearts,grantRescue,gifts,giftById,claimHeart,heartMeter,unlockNext,availableHeart,liftColumn,residents,protectedBlock,rescueRoute,fares,prices,goals,stageAt,cottageHearts,meadowHearts,liftStops,depthLimit,artChests,paints,seaFloor,treasures,WIDTH,HEIGHT,SURFACE,COTTAGE,materials,solid,createWorld,validateWorld,overlapsSolid,wrapX} from './world.js?v=play171';
-import {waterSpans,pouringWater,waterLift,soakRock,pondRuns,weatherAt,mineral,gravityFactor,onLadder,beamSupport,springFlow,pipeNetworks,pipeMouths,pipeRoute,pipeDrops,irrigatedSoil,wetGrowth,rainPools,oceanTop,rainGrowth,settleStacks,lighting,makeRoom,digPassage} from './simulation.js?v=play171';
-import {flowers as flowerInfo,flowerKinds,giantHeight,isPlant,plantNeeds,createFlower,growFlower,sculptFlower} from './garden.js?v=play171';
-import {createWanderer,wander} from './wander.js?v=play171';
-import {scout,createCompanion,followPlayer,foxBlocks} from './companion.js?v=play171';
-import {planRain,holdsRain,moveRain} from './rain.js?v=play171';
-import {createWaterSound,plinkNote} from './watersound.js?v=play171';
-import {createMusic,placeFor} from './music.js?v=play171';
+import {createScreen,solids,project,pixelText} from './glitch.js?v=play172';
+import {visitors,seaLife,visitorAt,waterPush} from './sealife.js?v=play172';
+import {sprites,picture as animalPicture,fishKinds} from './models.js?v=play172';
+import {wildlife,lampAt,habitat,createAnimal,stepAnimal,villagePlan,piecesPerFriend,chance} from './wild.js?v=play172';
+import {planGlade,inGlade,joins,roofHeight,roofTone} from './glade.js?v=play172';
+import {doorSpot,findHouses,settleHomes,plots,frame as doorFrame,extraOf,hasExtra,favors,askList,around,storeys,roofOf,floorOf} from './houses.js?v=play172';
+import {planLadders,unroll} from './ladders.js?v=play172';
+import {planMagic,span} from './magic.js?v=play172';
+import {planLanterns,blend} from './lanterns.js?v=play172';
+import {wishes,wishers,findPlace,wishDone,bedParts,bedSteps,cosyBed,nearestBed,poolSize} from './wishes.js?v=play172';
+import {rainGoals,needsScuba,bagged,seaFriends,waterGoals,scubaSpot,oceanLevel,springSpots,lights,isLight,dams,pixelInkOffset,activeHearts,grantRescue,gifts,giftById,claimHeart,heartMeter,unlockNext,availableHeart,liftColumn,residents,protectedBlock,rescueRoute,fares,prices,goals,stageAt,cottageHearts,meadowHearts,liftStops,depthLimit,artChests,paints,seaFloor,treasures,WIDTH,HEIGHT,SURFACE,COTTAGE,materials,solid,createWorld,validateWorld,overlapsSolid,wrapX} from './world.js?v=play172';
+import {waterSpans,pouringWater,waterLift,soakRock,pondRuns,weatherAt,mineral,gravityFactor,onLadder,beamSupport,springFlow,pipeNetworks,pipeMouths,pipeRoute,pipeDrops,irrigatedSoil,wetGrowth,rainPools,oceanTop,rainGrowth,settleStacks,lighting,makeRoom,digPassage} from './simulation.js?v=play172';
+import {flowers as flowerInfo,flowerKinds,giantHeight,isPlant,plantNeeds,createFlower,growFlower,sculptFlower} from './garden.js?v=play172';
+import {createWanderer,wander} from './wander.js?v=play172';
+import {scout,createCompanion,followPlayer,foxBlocks} from './companion.js?v=play172';
+import {planRain,holdsRain,moveRain} from './rain.js?v=play172';
+import {createWaterSound,plinkNote} from './watersound.js?v=play172';
+import {createMusic,placeFor} from './music.js?v=play172';
 const $=id=>document.getElementById(id), canvas=$('game');
 // Everything is drawn on a hidden scene, then shown through one digital screen.
-const scene=document.createElement('canvas'),ctx=scene.getContext('2d'),screen2d=createScreen(canvas,scene);
+const scene=document.createElement('canvas'),sceneInk=scene.getContext('2d'),screen2d=createScreen(canvas,scene);
+let ctx=sceneInk; // The tile layer below borrows the brushes for a moment.
 let glitchPower=0;
 function glitch(power){if(!reducedMotion)glitchPower=Math.max(glitchPower,power);}
 const SAVE_KEY='eleanor-craft-world-v1';
@@ -713,8 +714,8 @@ function finishStroke(byFox=false,dug=false){
     }
     if(built && !allRescued() && !stroke.room && !counted.has(key) && world.tiles[y][x]!==old){
       counted.add(key);
-      // Whatever she placed goes back in the bag.
-      collect(old);
+      // Whatever she placed goes back in the bag. A plant that only grew is still there.
+      if(!bagged(old)||bagged(old)!==bagged(world.tiles[y][x]))collect(old);
     }
     if(world.tiles[y][x]===null){
       if(!stroke.room&&!counted.has(key)){
@@ -777,6 +778,7 @@ function releaseFalls(){
 function undo(){
   if(mode==='draw'&&!history.at(-1)?.[0]?.drawing)return;
   extension=null;finishStroke();swing=null;const changes=history.pop();if(!changes){hint('Nothing to undo yet.');return;}if(changes.gifts){world.freeGifts.push(...changes.gifts);syncShop();}
+  for(const key of changes.bloomed||[])paidBlooms.delete(key);
   for(const id of changes.gained||[])if(world.bag[id]&&!--world.bag[id])delete world.bag[id];
   for(const id of changes.used||[])world.bag[id]=(world.bag[id]||0)+1;
   if(changes.gained||changes.used)syncShop();
@@ -859,6 +861,7 @@ function loadWorld(next){
   multiTouch = false;
   drag = pinch = hover = feedback = null;
   history = [];
+  paidBlooms.clear();
   stroke = [];
   particles = [];
   player = {...world.player, vx:0, vy:0, grounded:false};
@@ -2005,10 +2008,16 @@ function drawHeartGuide(ox,oy,s,time){
   ctx.restore();
 }
 const flowering=new Map();
+// A spot pays for its first bloom only, so replanting the same flower earns nothing.
+const paidBlooms=new Set();
 function bloomReward(x,y,manual=false){
-  flowering.set(y*WIDTH+x,digTime);
-  earn(5);
-  if(manual)stroke.flowers=(stroke.flowers||0)+5;
+  const key=y*WIDTH+x;
+  flowering.set(key,digTime);
+  if(!paidBlooms.has(key)){
+    paidBlooms.add(key);
+    earn(5);
+    if(manual){stroke.flowers=(stroke.flowers||0)+5;(stroke.bloomed??=[]).push(key);}
+  }
   completeTask('plant',x,y);
 }
 function gardenTap(p){
@@ -5195,6 +5204,27 @@ function breakInto(x,y,probe=y){
   finishStroke(false,true);
 }
 
+// Holding up at the bottom of a narrow shaft builds the ladder out of it. Rungs
+// come from the bag, then cost stars, and are free when she has neither.
+let upHeld=0;
+function shaftRow(col,y){
+  const wall=dir=>[1,2].some(d=>solid(world.tiles[y]?.[wrapX(col+dir*d)]));
+  return y>SURFACE && y<depthLimit(world) && wall(-1) && wall(1);
+}
+function climbOut(dt,wanted){
+  upHeld=wanted?upHeld+dt:0;
+  if(upHeld<.4 || rideTarget!=null || handsFree() || !world.hasPick || stroke.length || inWater(player))return;
+  const col=wrapX(Math.floor(player.x+.32)),feet=Math.floor(player.y+1.66);
+  const started=onLadder(world.tiles,player);
+  if(col===liftColumn || !shaftRow(col,feet) || (!started && !(player.grounded&&shaftRow(col,feet-1)&&shaftRow(col,feet-2))))return;
+  for(const y of [feet,feet-1]){
+    if(!shaftRow(col,y) || world.tiles[y][col]!==null || water.has(y*WIDTH+col) || protectedBlock(world,col,y))continue;
+    if(world.bag.ladder>0 || world.freeGifts.includes('ladder') || world.points>=prices.ladder)payFor('ladder',y);
+    change(col,y,'ladder',true);
+  }
+  if(stroke.length)finishStroke();
+}
+
 function update(dt){
   glitchPower*=Math.exp(-dt*5.5);
   if(glitchPower<.03)glitchPower=0;
@@ -5318,6 +5348,7 @@ function update(dt){
   edgeGrace=player.grounded && player.vy>=0 ? .12 : Math.max(0,edgeGrace-dt);
   jumpHeld=jump;
   jumpBuffer=pressed ? .22 : Math.max(0,jumpBuffer-dt);
+  climbOut(dt,direction<0 && !leap && !keys.has(' ') && jumpFinger===null && !player.vx && !operating);
   const climbing=!leap && rideTarget==null && !operating && onLadder(world.tiles,player) && (direction!==0||player.climbing);
   if(!climbing || player.vx)player.climbing=false;
   if(rideTarget!=null || operating || climbing || inWater(player))jumpBuffer=edgeGrace=0;
@@ -7831,22 +7862,7 @@ function warmUp(){
   }
   mirrorWanted=true;
 }
-function draw(time){
-  fitScene();
-  if(warmFrames)warmUp();
-  // Keep free pans on the same copy of the world as Eleanor.
-  camera.x=nearestX(camera.x,player.x+.32);
-  // Stop at the roof of the sky and the bottom of the mine, including pinch and pan.
-  const halfView=Math.min(HEIGHT/2,screenH/(2*tileSize));
-  camera.y=Math.max(halfView,Math.min(HEIGHT-halfView,camera.y));
-  const s=tileSize,ox=screenW/2-camera.x*s,oy=screenH/2-camera.y*s;
-  screenOrigin=[ox,oy];
-  const horizon=oy+SURFACE*s;
-  if(horizon>0){drawSky(horizon,s,time);}
-  rect(0,Math.max(0,horizon),screenW,screenH,'#36264f');
-  const minX=Math.floor(-ox/s),maxX=Math.ceil((screenW-ox)/s),minY=Math.max(0,Math.floor(-oy/s)),maxY=Math.min(HEIGHT-1,Math.ceil((screenH-oy)/s));
-  drawGladeBack(ox,oy,s,time,minX,maxX);
-  drawTouches(ox,oy,s,time,minX,maxX);
+function drawTiles(ox,oy,s,time,minX,maxX,minY,maxY){
   const airborneTiles=new Set(falling.map(f=>f.to*WIDTH+f.x));
   for(let y=minY;y<=maxY;y++)for(let visibleX=minX;visibleX<=maxX;visibleX++){const x=wrapX(visibleX),px=ox+visibleX*s,py=oy+y*s;
     if(!solid(world.tiles[y][x])&&y>=SURFACE){const backdrop=caveTints[stageAt(y)];
@@ -7917,6 +7933,51 @@ function draw(time){
     if(solid(world.tiles[y][x])&&!solid(world.tiles[y-1]?.[x]))rect(px,py,s,2,'#fff1cc55');
     if(y>=SURFACE&&solid(world.tiles[y][x])&&!solid(world.tiles[y+1]?.[x]))rect(px,py+s-3,s,3,'#28123f44');
   }
+}
+// Zoomed out, thousands of tiny tiles are on screen. Keep them on their own layer
+// and repaint it a few times a second, or at once when a block changes.
+let tileLayer=null;
+const layerMargin=3;
+function drawTileLayer(ox,oy,s,time){
+  const k=sceneScale||1,pad=layerMargin*s,last=history.at(-1);
+  const w=Math.ceil((screenW+2*pad)*k),h=Math.ceil((screenH+2*pad)*k);
+  const t=tileLayer,busy=falling.length||stroke.length||drag?.stamping;
+  if(!t||busy||t.w!==w||t.h!==h||t.s!==s||t.k!==k||t.world!==world||t.night!==world.night||t.last!==last||t.hits!==damage.size||
+     time<t.at||time-t.at>220||Math.abs(ox-t.ox)>pad-s||Math.abs(oy-t.oy)>pad-s){
+    const image=t?.image||document.createElement('canvas');
+    if(!t||t.w!==w||t.h!==h){image.width=w;image.height=h;}
+    const ink=t?.ink||image.getContext('2d');
+    ink.setTransform(k,0,0,k,0,0);
+    ink.imageSmoothingEnabled=false;
+    ink.clearRect(0,0,w/k,h/k);
+    ctx=ink;
+    try{
+      drawTiles(ox+pad,oy+pad,s,time,Math.floor(-(ox+pad)/s),Math.ceil((screenW+pad-ox)/s),
+        Math.max(0,Math.floor(-(oy+pad)/s)),Math.min(HEIGHT-1,Math.ceil((screenH+pad-oy)/s)));
+    }finally{ctx=sceneInk;}
+    tileLayer={image,ink,w,h,s,k,ox,oy,world,night:world.night,last,hits:damage.size,at:time};
+  }
+  const snap=n=>Math.round(n*k)/k;
+  ctx.drawImage(tileLayer.image,snap(ox-tileLayer.ox-pad),snap(oy-tileLayer.oy-pad),w/k,h/k);
+}
+function draw(time){
+  fitScene();
+  if(warmFrames)warmUp();
+  // Keep free pans on the same copy of the world as Eleanor.
+  camera.x=nearestX(camera.x,player.x+.32);
+  // Stop at the roof of the sky and the bottom of the mine, including pinch and pan.
+  const halfView=Math.min(HEIGHT/2,screenH/(2*tileSize));
+  camera.y=Math.max(halfView,Math.min(HEIGHT-halfView,camera.y));
+  const s=tileSize,ox=screenW/2-camera.x*s,oy=screenH/2-camera.y*s;
+  screenOrigin=[ox,oy];
+  const horizon=oy+SURFACE*s;
+  if(horizon>0){drawSky(horizon,s,time);}
+  rect(0,Math.max(0,horizon),screenW,screenH,'#36264f');
+  const minX=Math.floor(-ox/s),maxX=Math.ceil((screenW-ox)/s),minY=Math.max(0,Math.floor(-oy/s)),maxY=Math.min(HEIGHT-1,Math.ceil((screenH-oy)/s));
+  drawGladeBack(ox,oy,s,time,minX,maxX);
+  drawTouches(ox,oy,s,time,minX,maxX);
+  if(s<24&&!zoomTransition&&!pinch)drawTileLayer(ox,oy,s,time);
+  else drawTiles(ox,oy,s,time,minX,maxX,minY,maxY);
   for(const f of falling)block(f.id,ox+(f.x+WIDTH*Math.round((camera.x-f.x)/WIDTH))*s,oy+(f.from+(f.to-f.from)*f.progress*f.progress)*s,s,f.x,f.to);
   drawGladeFront(ox,oy,s,time,minX,maxX);
   drawGhosts(ox,oy,s,time);

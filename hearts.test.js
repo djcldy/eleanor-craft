@@ -2277,3 +2277,54 @@ test('evening comes when Eleanor gets tired',async()=>{
   tick(60,16);
   assert.equal(readWorld().night,true);
 });
+
+test('a watered plant never multiplies, and one spot pays for one bloom',async()=>{
+  const {node,canvas,event,width,height,saveWorld,readWorld,tick}=mockGame();
+  const w=equippedWorld();
+  w.mommyFound=true;w.points=0;w.freeGifts=[];w.bag={plant:1};
+  w.tiles[10][36]=null;
+  saveWorld(w);
+  await import('./game.js?onePlant');
+  tick();
+  node('view').onclick();
+  node('inventory').children.find(b=>b.dataset.id==='plant').onclick();
+  tick(3);
+  const point=type=>event(width/2+(36.5-w.player.x-.32)*16,10.5*16,type);
+  const tap=()=>{canvas.onpointerdown(point('pointerdown'));canvas.onpointerup(point('pointerup'));tick(14);};
+  for(let round=0;round<3;round++){
+    for(const id of ['plant','bud','bloom']){
+      tap();
+      assert.equal(readWorld().tiles[10][36],id);
+      assert.equal(readWorld().bag.plant||0,0,id+' in round '+round);
+    }
+    tap();
+    assert.equal(readWorld().tiles[10][36],null);
+    assert.deepEqual(readWorld().bag,{plant:1});
+    assert.equal(readWorld().points,5);
+  }
+});
+
+test('holding up in a narrow shaft builds a ladder out, even with no stars',async()=>{
+  for(const [points,left] of [[60,true],[0,false]]){
+    const {events,saveWorld,readWorld,tick}=mockGame();
+    const w=equippedWorld();
+    w.hearts=8;w.bank=0;w.points=points;w.bag={};w.freeGifts=[];
+    for(let y=98;y<112;y++)for(let x=58;x<68;x++)w.tiles[y][x]=y<102?null:'stone';
+    for(let y=102;y<110;y++)w.tiles[y][62]=null;
+    w.player={x:62.16,y:110-1.7};
+    saveWorld(w);
+    await import('./game.js?climbOut='+points);
+    document.activeElement={tagName:'BODY'};
+    tick(5,16);
+    events.get('keydown')({key:'w',preventDefault(){}});
+    tick(10,16);
+    assert.equal(readWorld().tiles[109][62],null,'a short press only jumps');
+    tick(290,16);
+    const after=readWorld();
+    assert.ok(after.player.y<101,'climbed to '+after.player.y);
+    for(let y=102;y<110;y++)assert.equal(after.tiles[y][62],'ladder','row '+y);
+    assert.equal(after.tiles[101][62],null,'stops at the top');
+    if(left)assert.equal(after.points,points-8*prices.ladder);
+    else assert.equal(after.points,0);
+  }
+});

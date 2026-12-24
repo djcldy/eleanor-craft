@@ -1,4 +1,4 @@
-import {HEIGHT, wrapX, solid, overlapsSolid} from './world.js?v=play171';
+import {HEIGHT, wrapX, solid, overlapsSolid} from './world.js?v=play172';
 
 export function createWanderer(){return {direction:1,cooldown:0,ride:null,stuck:0,last:null};}
 

@@ -1,4 +1,4 @@
-import {isLight,WIDTH, HEIGHT, SURFACE, liftColumn, solid, dams, wrapX, seaFloor} from './world.js?v=play171';
+import {isLight,WIDTH, HEIGHT, SURFACE, liftColumn, solid, dams, wrapX, seaFloor} from './world.js?v=play172';
 
 export function extendLadder(tiles,player,direction,dt,change){
   const column=Math.floor(player.x+.32);
