@@ -1,22 +1,23 @@
-import {createScreen,solids,project,pixelText} from './glitch.js?v=play185';
-import {visitors,seaLife,visitorAt,waterPush} from './sealife.js?v=play185';
-import {sprites,picture as animalPicture,fishKinds} from './models.js?v=play185';
-import {wildlife,lampAt,habitat,createAnimal,stepAnimal,villagePlan,piecesPerFriend,chance} from './wild.js?v=play185';
-import {planGlade,inGlade,joins,roofHeight,roofTone} from './glade.js?v=play185';
-import {doorSpot,findHouses,settleHomes,plots,frame as doorFrame,extraOf,hasExtra,favors,askList,around,storeys,roofOf,floorOf} from './houses.js?v=play185';
-import {planLadders,unroll,reachBridge} from './ladders.js?v=play185';
-import {planMagic,span} from './magic.js?v=play185';
-import {planLanterns,blend} from './lanterns.js?v=play185';
-import {wishes,wishers,findPlace,wishDone,bedParts,bedSteps,cosyBed,nearestBed,poolSize} from './wishes.js?v=play185';
-import {planWind,skyRoof} from './wind.js?v=play185';
-import {isTree,gemPrice,rainGoals,needsScuba,bagged,seaFriends,waterGoals,scubaSpot,oceanLevel,springSpots,lights,isLight,dams,pixelInkOffset,activeHearts,grantRescue,gifts,giftById,claimHeart,heartMeter,unlockNext,availableHeart,liftColumn,residents,protectedBlock,rescueRoute,fares,prices,goals,stageAt,cottageHearts,meadowHearts,liftStops,depthLimit,artChests,paints,seaFloor,treasures,WIDTH,HEIGHT,SURFACE,COTTAGE,materials,solid,createWorld,validateWorld,overlapsSolid,wrapX} from './world.js?v=play185';
-import {waterSpans,pouringWater,waterLift,soakRock,pondRuns,weatherAt,mineral,gravityFactor,onLadder,beamSupport,springFlow,pipeNetworks,pipeMouths,pipeRoute,pipeDrops,irrigatedSoil,wetGrowth,rainPools,oceanTop,rainGrowth,settleStacks,lighting,makeRoom,digPassage} from './simulation.js?v=play185';
-import {flowers as flowerInfo,flowerKinds,giantHeight,isPlant,plantNeeds,createFlower,growFlower,sculptFlower} from './garden.js?v=play185';
-import {createWanderer,wander} from './wander.js?v=play185';
-import {scout,createCompanion,followPlayer,foxBlocks} from './companion.js?v=play185';
-import {planRain,holdsRain,moveRain} from './rain.js?v=play185';
-import {createWaterSound,plinkNote} from './watersound.js?v=play185';
-import {createMusic,placeFor} from './music.js?v=play185';
+import {createScreen,solids,project,pixelText} from './glitch.js?v=play188';
+import {visitors,seaLife,visitorAt,waterPush} from './sealife.js?v=play188';
+import {sprites,picture as animalPicture,fishKinds} from './models.js?v=play188';
+import {wildlife,lampAt,habitat,createAnimal,stepAnimal,villagePlan,piecesPerFriend,chance} from './wild.js?v=play188';
+import {planGlade,inGlade,joins,roofHeight,roofTone} from './glade.js?v=play188';
+import {doorSpot,findHouses,settleHomes,plots,frame as doorFrame,extraOf,hasExtra,favors,askList,around,storeys,roofOf,floorOf} from './houses.js?v=play188';
+import {planLadders,unroll,reachBridge} from './ladders.js?v=play188';
+import {planMagic,span} from './magic.js?v=play188';
+import {planLanterns,blend} from './lanterns.js?v=play188';
+import {wishes,wishers,findPlace,wishDone,bedParts,bedSteps,cosyBed,nearestBed,poolSize} from './wishes.js?v=play188';
+import {floatSky,skyDeck,islands,puffs,skyGems,skyStars,harp} from './sky.js?v=play188';
+import {planWind,skyRoof} from './wind.js?v=play188';
+import {isTree,gemPrice,rainGoals,needsScuba,bagged,seaFriends,waterGoals,scubaSpot,oceanLevel,springSpots,lights,isLight,dams,pixelInkOffset,activeHearts,grantRescue,gifts,giftById,claimHeart,heartMeter,unlockNext,availableHeart,liftColumn,residents,protectedBlock,rescueRoute,fares,prices,goals,stageAt,cottageHearts,meadowHearts,liftStops,depthLimit,artChests,paints,seaFloor,treasures,WIDTH,HEIGHT,SURFACE,COTTAGE,materials,solid,createWorld,validateWorld,overlapsSolid,wrapX} from './world.js?v=play188';
+import {waterSpans,pouringWater,waterLift,soakRock,pondRuns,weatherAt,mineral,gravityFactor,onLadder,beamSupport,springFlow,pipeNetworks,pipeMouths,pipeRoute,pipeDrops,irrigatedSoil,wetGrowth,rainPools,oceanTop,rainGrowth,settleStacks,lighting,makeRoom,digPassage} from './simulation.js?v=play188';
+import {flowers as flowerInfo,flowerKinds,giantHeight,isPlant,plantNeeds,createFlower,growFlower,sculptFlower} from './garden.js?v=play188';
+import {createWanderer,wander} from './wander.js?v=play188';
+import {scout,createCompanion,followPlayer,foxBlocks} from './companion.js?v=play188';
+import {planRain,holdsRain,moveRain} from './rain.js?v=play188';
+import {createWaterSound,plinkNote} from './watersound.js?v=play188';
+import {createMusic,placeFor} from './music.js?v=play188';
 const $=id=>document.getElementById(id), canvas=$('game');
 // Everything is drawn on a hidden scene, then shown through one digital screen.
 const scene=document.createElement('canvas'),sceneInk=scene.getContext('2d'),screen2d=createScreen(canvas,scene);
@@ -26,6 +27,7 @@ function glitch(power){if(!reducedMotion)glitchPower=Math.max(glitchPower,power)
 const SAVE_KEY='eleanor-craft-world-v1';
 let world=createWorld(), storageOK=true,firstVisit=true;
 try{const saved=localStorage.getItem(SAVE_KEY);if(saved){try{world=validateWorld(JSON.parse(saved));firstVisit=false;}catch(problem){localStorage.setItem(SAVE_KEY+'-unreadable',saved);throw problem;}}}catch{storageOK=false;} // A save that will not open is set aside, never written over.
+floatSky(world.tiles);
 let player={...world.player,vx:0,vy:0,grounded:false}, camera={x:player.x+.3,y:player.y+.85}, follow=true;
 let dingDing=createCompanion(player,world.tiles);
 let tileSize=40, screenW=900,screenH=550, selected='brick', mode='build', hover=null, drag=null, history=[], stroke=[], dirty=false, feedback=null;
@@ -829,7 +831,7 @@ $('go-home').onclick=()=>{releaseControls();toggleToys(false);$('home-ask').show
 $('home-no').onclick=()=>{$('home-ask').close();canvas.focus();};
 $('home-yes').onclick=()=>{$('home-ask').close();returnHome();canvas.focus();playPlucks([392,523.25,659.25],.09,.42,.05);};
 function syncHomeButton(){
-  const hidden=currentFloor()===0||rideTarget!=null||!!pipeRide||!!nap||mode==='draw';
+  const hidden=currentFloor()===0&&!inSky()||rideTarget!=null||!!pipeRide||!!nap||mode==='draw';
   if($('go-home').hidden!==hidden)$('go-home').hidden=hidden;
 }
 function updateDayButton(){$('day').textContent=world.night?'☀':'☾';}
@@ -869,6 +871,7 @@ function restartLevel(restore,requested=false) {
 
 function loadWorld(next){
   world = next;
+  floatSky(world.tiles);skyGrow=world.sky.open?1:0;
   setExplore(false);
   clearStick();
   keys.clear();
@@ -1034,6 +1037,12 @@ let gateFlash=0,rideTarget=null,jumpHeld=false,jumpBuffer=0,breakingJump=false,l
 function currentFloor(){
   return Math.min(world.hearts,stageAt(player.y+1.35));
 }
+// The elevator can also go up, once three sky gems have built it that far.
+let skyGrow=world.sky.open?1:0;
+const inSky=()=>player.y+1.7<=-6;
+const stopHere=()=>inSky()?skyDeck:liftStops[currentFloor()];
+const skyKnown=()=>world.sky.open||world.sky.gems.length>0;
+const levelName=()=>inSky()?'Sky':'Level '+(currentFloor()+1);
 let doorFlash=0,doorOpen=0,heartGuide=0,boarding=0;
 // A swimmer can approach the landing from above, below or either side.
 function waterDock(){
@@ -1054,7 +1063,7 @@ function nearLift(){
   if(atDoor() || waterDock())return true;
   if(inWater(player))return false;
   const dx=nearestX(liftColumn+.16,player.x)-player.x;
-  if(Math.abs(dx)>2.5 || Math.abs(player.y+1.7-liftStops[currentFloor()])>.13 || Math.abs(player.vy)>.1)return false;
+  if(Math.abs(dx)>2.5 || Math.abs(player.y+1.7-stopHere())>.13 || Math.abs(player.vy)>.1)return false;
   // A short automatic walk must never cross a wall or an open pit.
   const steps=Math.ceil(Math.abs(dx)*5);
   for(let i=0;i<steps;i++){
@@ -1069,7 +1078,8 @@ function nearLift(){
 function boardLift(dir){
   const stop=currentFloor()+dir;
   if(boarding||rideTarget!=null||mode==='draw')return;
-  if(!nearLift()||stop<0||stop>world.hearts){doorFlash=1.8;return;}
+  const skyward=inSky()?dir>0:currentFloor()===0&&dir<0;
+  if(!nearLift()||!skyward&&(inSky()||stop<0||stop>world.hearts)){doorFlash=1.8;return;}
   releaseControls();
   setExplore(false);
   follow=true;
@@ -1079,7 +1089,7 @@ function boardLift(dir){
 $('ride-down').onclick=()=>boardLift(1);
 function atDoor(){
   return rideTarget==null && wrapX(Math.floor(player.x+.32))===liftColumn &&
-    Math.abs(player.y+1.7-liftStops[currentFloor()])<.13 && Math.abs(player.vy)<.1;
+    Math.abs(player.y+1.7-stopHere())<.13 && Math.abs(player.vy)<.1;
 }
 function askForScuba(){
   showClue('The ocean is next! Swim across the pool to get the scuba gear \u2192',7);
@@ -1088,15 +1098,22 @@ function askForScuba(){
 function callLift(direction,fromStick=false){
   if(mode==='draw'||rideTarget!=null || liftMath.open)return;
   const from=currentFloor(),to=from+direction;
+  if(atDoor()&&(inSky()?direction>0:from===0&&direction<0)){
+    if(inSky()||world.sky.open)startRide(inSky()?liftStops[0]:skyDeck,direction,fromStick);
+    else{boarding=0;if(skyKnown()&&clueTime<=0)skyClue();}
+    return;
+  }
+  if(inSky()){doorFlash=1.8;return;}
   if(atDoor() && direction>0 && to===oceanLevel && !world.hasScuba && (world.hearts>=to || world.bank>=fares[from])){
     boarding=0;
     askForScuba();
     return;
   }
   if(!atDoor() || to<0 || to>world.hearts){doorFlash=1.8;return;}
-  const x=nearestX(liftColumn,player.x);
-  const y=liftStops[from]-1.7;
-  const target=liftStops[to]-1.7;
+  startRide(liftStops[to],direction,fromStick);
+}
+function startRide(stop,direction,fromStick){
+  const x=nearestX(liftColumn,player.x),y=stopHere()-1.7,target=stop-1.7;
   setExplore(false);
   toggleToys(false);
   if(!fromStick){clearStick();keys.clear();}
@@ -1134,7 +1151,7 @@ function takeHeart(id,viewX=camera.x){
   }
 }
 function foxDig(x,y){
-  if(!world.hasPick)return false;
+  if(!world.hasPick||y<0)return false;
   const blocks=foxBlocks(world.tiles,x,y,depthLimit(world));
   // The cottage floor is home, not a tunnel.
   if(blocks.some(b=>protectedBlock(world,b.x,b.y)||cottageTile(b.x,b.y)))return false;
@@ -1148,7 +1165,7 @@ function foxDig(x,y){
 }
 function litForFox(x,y){
   const col=wrapX(Math.floor(x+.32)),row=Math.floor(y+1.35);
-  return (row<SURFACE&&!world.night) || light[row]?.[col]>.08 ||
+  return row<0 || (row<SURFACE&&!world.night) || light[row]?.[col]>.08 ||
     world.tiles[row]?.[col]==='rail' || water.has(row*WIDTH+col);
 }
 function tapFox(){
@@ -1589,13 +1606,15 @@ function settleActor(a,ny,landing){
   const bottom=depthLimit(world)-1.7;
   const feet=Math.round(a.y+1.7)-1.7;
   if(a.vy>3 && overlapsSolid(world.tiles,a.x,ny) &&
-     ['brick','rose'].includes(world.tiles[Math.floor(ny+1.68)]?.[wrapX(Math.floor(a.x+.32))])){
-    a.vy=-12;
+     ['brick','rose','puff'].includes(world.tiles[Math.floor(ny+1.68)]?.[wrapX(Math.floor(a.x+.32))])){
+    const puff=ny+1.68<0;
+    a.vy=puff?-14:-12;
     a.grounded=false;
     // A bounce touches the waypoint without ever settling on its floor.
     const step=(a.trip==='run'||a.following) && a.path?.[0];
     if(step && Math.abs(nearestX(step.x,a.x)-a.x)<.36 && Math.abs(step.y-ny)<.4)a.path.shift();
-    burst(a.x,a.y+1,'#ff87c5');
+    burst(a.x,a.y+1,puff?'#d9f4ff':'#ff87c5');
+    if(puff){if(a===player)squeezePuff(Math.floor(ny+1.68),wrapX(Math.floor(a.x+.32)));return;}
     tapSound('brick',1);
     if(a===player){
       const key=Math.floor(ny+1.68)*WIDTH+wrapX(Math.floor(a.x+.32));
@@ -1941,12 +1960,12 @@ function syncShop(){
 
 }
 function syncRewards(){
-  $('level').textContent='Level '+(currentFloor()+1);
+  $('level').textContent=levelName();
   const badge=$('badges');
   const {ready,fare,filled}=heartMeter(world,currentFloor());
   showingDescent=ready;
   showingDoor=atDoor();
-  if(currentFloor()===0||rideTarget!=null)$('lift-up').hidden=true;
+  if(inSky()||currentFloor()===0&&!skyKnown()||rideTarget!=null)$('lift-up').hidden=true;
   $('lift-up').disabled=badge.disabled=rideTarget!=null;
 
   const symbol=ready&&!atDoor()?pictures.rail:ready?
@@ -5232,6 +5251,7 @@ function cottageTile(x,y){
     world.tiles[y][x]==='stone' && !world.built[y*WIDTH+x];
 }
 function strikeBlock(x,y,actor=player,distinctHit=false){
+  if(y<0)return; // Clouds never break.
   const key=y*WIDTH+x;
   const hit=damage.get(key);
   const material=world.tiles[y][x];
@@ -5493,6 +5513,179 @@ function drawFan(x,y,s,wx,wy){
   }
   ctx.restore();
   oval(cx,cy,s*.09,s*.09,'#fff4cb');
+}
+// ---- The sky above the hill: gems, stars, rain clouds and a harp ----
+let skyTold=false,skyWait=8,harpString=null,harpAge=[],skyCheer=9;
+const puffHits=new Map(),skyRain=[];
+function skyClue(){
+  const left=skyGems.length-world.sky.gems.length;
+  showClue(left===1?'One more sky gem and the elevator can fly!':left+' sky gems will build the elevator up into the sky!',5);
+}
+function squeezePuff(row,col){
+  const p=puffs.findIndex(([x,y])=>y===row&&(wrapX(x)===col||wrapX(x+1)===col));
+  if(p<0)return;
+  puffHits.set(p,sceneTime);
+  playPlucks([392+p*49,587+p*73],.05,.5,.035);
+  // A squeezed cloud rains, all the way down to the garden on the hill.
+  const [x]=puffs[p];
+  skyRain.push({x:x+1,y:row+1,age:0});
+  if(skyRain.length>4)skyRain.shift();
+  for(let d=-2;d<=3;d++)for(let y=0;y<SURFACE;y++){
+    const f=flowerBed.get(y*WIDTH+wrapX(x+d));
+    if(f){f.wet=1;f.rustle=1;}
+  }
+}
+function updateSky(dt){
+  skyCheer+=dt;
+  if(world.sky.open)skyGrow=Math.min(1,skyGrow+dt/(reducedMotion?.1:3.2));
+  for(let i=skyRain.length;i--;)if((skyRain[i].age+=dt)>3)skyRain.splice(i,1);
+  const px=player.x+.32,py=player.y+.85;
+  if(rideTarget==null&&player.y<SURFACE-4){
+    skyGems.forEach(([x,y],i)=>{
+      if(world.sky.gems.includes(i)||Math.abs(nearestX(x+.5,px)-px)>1.25||Math.abs(y+.5-py)>1.5)return;
+      world.sky.gems.push(i);
+      earn(25);burst(nearestX(x,camera.x),y,'#8df1ff');markDirty();
+      if(world.sky.gems.length===skyGems.length){
+        world.sky.open=true;skyGrow=0;skyCheer=0;
+        playPlucks([261.63,329.63,392,523.25,659.25,783.99,1046.5],.13,1.1,.06);
+        showClue('The elevator is growing up into the sky! Ride it from the hill!',7);
+      }else{playPlucks([659.25,880,1318.5],.08,.7,.05);skyClue();}
+      syncRewards();
+    });
+    skyStars.forEach(([x,y],i)=>{
+      if(world.sky.stars.includes(i)||Math.abs(nearestX(x+.5,px)-px)>1.1||Math.abs(y+.5-py)>1.4)return;
+      world.sky.stars.push(i);
+      const all=world.sky.stars.length===skyStars.length;
+      earn(all?120:20);burst(nearestX(x,camera.x),y,'#fff2a0');markDirty();
+      playPlucks(all?[523.25,659.25,783.99,1046.5,1318.5]:[783.99,1174.66],.1,.9,.05);
+      if(all)skyCheer=0;
+      showClue(all?'You lit the Ding Ding stars! Look up!':'A fallen star! '+world.sky.stars.length+' of '+skyStars.length+' back in the sky.',all?7:4);
+    });
+    // Each harp string she walks through sings its own note.
+    const string=Math.floor(nearestX(px,harp.from+3)-harp.from);
+    const inside=string>=0&&string<=harp.to-harp.from&&py>harp.top-4&&py<harp.top;
+    if(inside&&string!==harpString){
+      harpAge[string]=sceneTime;
+      playPlucks([[392,440,523.25,587.33,659.25,783.99,880][string]],.05,1.4,.05);
+    }
+    harpString=inside?string:null;
+  }
+  if(!skyTold&&world.sky.gems.length<skyGems.length&&world.hearts>0&&currentFloor()===0&&!inSky()&&rideTarget==null&&clueTime<=0&&(skyWait-=dt)<=0){
+    skyTold=true;
+    if(skyKnown())skyClue();else showClue('Something sparkles high above the hill. Could the wind carry you?',6);
+  }
+}
+// Clouds are heaps of soft circles: cream where the sun is, lilac underneath.
+function drawIsland(isle,x0,oy,s,time){
+  const night=world.night,[lo,mid,hi,top]=night?['#4a3a86','#7462b2','#a99be0','#dcd6ff']:['#a57fd2','#e4abda','#ffe4e6','#fffaf0'];
+  const y=oy+isle.top*s,n=isle.to-isle.from+1,mid_=(n-1)/2;
+  const hump=i=>1-((i-mid_)/(mid_+.6))**2;
+  for(let i=0;i<n;i++){const r=.55+.5*chance(isle.from+i,9,1);oval(x0+(i+.5)*s,y+s*(.7+hump(i)*2.1),s*(r+.25),s*r,lo);}
+  for(let i=0;i<n;i++){const r=.6+.35*chance(isle.from+i,9,2);oval(x0+(i+.5)*s,y+s*(.6+hump(i)*1.25),s*(r+.2),s*r,mid);}
+  for(let i=0;i<n;i++)oval(x0+(i+.5)*s,y+s*(.55+hump(i)*.35),s*.75,s*.5,hi);
+  // Soft puffs, flat enough to stand on, with round ends.
+  rect(x0+s*.5,y,(n-1)*s,s*.26,top);
+  for(let i=0;i<n;i++)oval(x0+(i+.5)*s,y+s*.27,s*.62,s*(.27+.1*chance(isle.from+i,9,4)),top);
+  // Tufts along the edge she walks on, and light dripping off below.
+  for(let i=0;i<n;i++){
+    const c=chance(isle.from+i,9,3);
+    if(c>.55)oval(x0+(i+.5)*s,y+s*.04,s*.3,s*.16,top);
+    if(c<.3){const p=reducedMotion?.4:(time/2600+c*7)%1;ctx.globalAlpha=(1-p)*.8;star(x0+(i+.5)*s,y+s*(2.4+p*3),s*.09,'#fff3b4');ctx.globalAlpha=1;}
+  }
+}
+function drawSky3(ox,oy,s,time,minX,maxX){
+  if(oy<-6*s&&!skyRain.length)return;
+  const t=reducedMotion?0:time/1000,left=x=>ox+nearestX(x,camera.x)*s,seen=(x,w)=>left(x)<screenW+3*s&&left(x)+w*s>-3*s;
+  // The shaft grows up from the hill, one ring at a time.
+  if(world.sky.open&&skyGrow>0){
+    const x=left(liftColumn),foot=oy+(COTTAGE-2)*s,high=COTTAGE-2-skyDeck,tip=foot-high*s*skyGrow;
+    if(x>-2*s&&x<screenW+s){
+      rect(x+s*.05,tip,s*.9,foot-tip,world.night?'#7fd8ff22':'#fff4c42e');
+      for(const side of [.08,.83]){rect(x+s*side,tip,s*.09,foot-tip,'#c77ab8');rect(x+s*side,tip,s*.04,foot-tip,'#ffe48a');}
+      for(let i=0;i<high*skyGrow;i++){
+        const y=foot-(i+.5)*s;
+        rect(x+s*.12,y,s*.76,s*.07,'#ffd667');
+        star(x+s*(i%2?.1:.9),y,s*(.13+.04*Math.sin(t*3+i)),i%3?'#fff6cc':'#8df1ff');
+      }
+      if(skyGrow<1)star(x+s*.5,tip,s*(.7+.2*Math.sin(t*14)),'#fffbe0');
+    }
+  }
+  for(const q of skyRain){
+    const x=left(q.x),y=oy+q.y*s;
+    for(let i=0;i<16;i++){
+      const p=(q.age*.75+i*.137)-(i%4)*.09,fall=p*24*s;
+      if(p<0||q.y+p*24>SURFACE)continue;
+      ctx.globalAlpha=.8;rect(x+((i*.618%1)*3-1.5)*s,y+fall,Math.max(1,s*.06),s*.34,i%3?'#a5ecff':'#ffffff');
+    }
+    ctx.globalAlpha=1;
+  }
+  skyGems.forEach(([x,y],i)=>{
+    if(world.sky.gems.includes(i)||!seen(x,1))return;
+    const cx=left(x)+s*.5,cy=oy+(y+.5+.14*Math.sin(t*2+i))*s,r=s*.36;
+    ctx.globalAlpha=.3+.1*Math.sin(t*3+i);oval(cx,cy,s*.8,s*.8,'#8df1ff');ctx.globalAlpha=1;
+    facet([[cx-r*.6,cy-r],[cx+r*.6,cy-r],[cx+r,cy-r*.3],[cx-r,cy-r*.3]],'#d6fbff');
+    facet([[cx-r,cy-r*.3],[cx,cy-r*.3],[cx,cy+r*1.1]],'#5fd9f5');facet([[cx,cy-r*.3],[cx+r,cy-r*.3],[cx,cy+r*1.1]],'#2f9fd6');
+    star(cx-r*.5,cy-r*.6,s*.1,'#ffffff');
+  });
+  if(oy+-10*s<-4*s)return;
+  constellation(ox,oy,s,t);
+  for(const isle of islands)if(seen(isle.from,isle.to-isle.from+1)){
+    const x=left(isle.from),y=oy+isle.top*s;
+    drawIsland(isle,x,oy,s,time);
+    if(isle.id==='garden')['peony','sunflower','moonbell','palm','crystal','sunflower'].forEach((kind,i)=>
+      drawFlower('bloom',{kind,h:1.5+chance(i,3,4)*2.6,lean:(i%2?-1:1)*.25,wilt:0,rustle:0},x+(1.4+i*2.05)*s,y+s*.1,s,i/6,t));
+    if(isle.id==='harp')drawHarp(left(harp.from),y,s);
+    if(isle.id==='peak'){
+      const cx=x+2.5*s,cy=y-s*3.4;
+      for(let i=0;i<8;i++){const a=i*Math.PI/4+t*.25;facet([[cx+Math.cos(a-.12)*s*.7,cy+Math.sin(a-.12)*s*.7],[cx+Math.cos(a)*s*1.9,cy+Math.sin(a)*s*1.9],[cx+Math.cos(a+.12)*s*.7,cy+Math.sin(a+.12)*s*.7]],i%2?'#ffe48a':'#ffb8dd');}
+    }
+  }
+  puffs.forEach(([x,y],i)=>{
+    if(!seen(x,2))return;
+    const since=(sceneTime-(puffHits.get(i)??-9999))/1000,squash=since<.7&&!reducedMotion?Math.cos(since*18)*Math.exp(-since*5)*.32:0;
+    const cx=left(x)+s,base=oy+(y+1)*s,h=s*(1-squash),[a,b,c]=world.night?['#5a55a8','#8a90dc','#d3e4ff']:['#8fb4ea','#bfe0ff','#f6fdff'];
+    for(const [dx,dy,r,color] of [[-.7,.1,.5,a],[.7,.1,.5,a],[0,.15,.6,a],[-.55,-.25,.5,b],[.55,-.25,.5,b],[0,-.45,.62,c],[-.62,-.48,.36,c],[.62,-.48,.36,c]])
+      oval(cx+dx*s*(1+squash*.6),base+dy*h-s*.1,s*r*(1+squash*.5),h*r*.85,color);
+    // A sleepy face that wakes when it is bounced on.
+    const awake=since<1.2;
+    for(const side of [-1,1])rect(cx+side*s*.28-s*.05,base-h*.42,s*.1,awake?s*.14:s*.05,'#4b4a86');
+    rect(cx-s*.07,base-h*.2,s*.14,awake?s*.1:s*.04,'#e77fb0');
+  });
+  skyStars.forEach(([x,y],i)=>{
+    if(world.sky.stars.includes(i)||!seen(x,1))return;
+    const cx=left(x)+s*.5,cy=oy+(y+.5+.1*Math.sin(t*2.4+i*2))*s;
+    ctx.globalAlpha=.35;oval(cx,cy,s*.62,s*.62,'#fff2a0');ctx.globalAlpha=1;
+    star(cx,cy,s*(.46+.05*Math.sin(t*4+i)),'#ffd84f');star(cx,cy,s*.22,'#fffbe0');
+  });
+}
+function drawHarp(x,floor,s){
+  const n=harp.to-harp.from+1,arch=i=>s*(2.4+1.5*Math.sin(Math.PI*(i+.5)/n));
+  for(let i=0;i<n;i++){
+    const since=(sceneTime-(harpAge[i]??-9999))/1000,ring=since<1.4?Math.exp(-since*2.6):0,cx=x+(i+.5)*s,high=arch(i);
+    const color=['#ff8ec4','#ffb27a','#ffe07a','#9ff0b0','#8de9ff','#9fb4ff','#d3a4ff'][i];
+    if(ring>.05){ctx.globalAlpha=ring*.4;rect(cx-s*.3,floor-high,s*.6,high,color);ctx.globalAlpha=1;}
+    for(let j=0;j<8;j++){
+      const p=j/8,off=reducedMotion?0:Math.sin(Math.PI*(p+.06))*Math.sin(since*46)*ring*s*.2;
+      rect(cx+off-s*.035,floor-high*(1-p),s*.07,high/8+1,ring>.05?'#ffffff':color);
+    }
+  }
+  for(let i=0;i<=n*2;i++){const a=i/2-.5;oval(x+(a+.5)*s,floor-arch(a)-s*.1,s*.34,s*.26,i%2?'#fff1dc':'#ffd9ea');}
+  for(const [e,a] of [[0,-.5],[n,n-.5]])rect(x+e*s-s*.14,floor-arch(a),s*.28,arch(a),'#ffe9f2');
+}
+// The fallen stars go back up one by one, and together they draw Ding Ding.
+const foxStars=[[-5,2],[-3,.2],[0,.4],[2.2,-1],[2,-3.2],[3.3,-1.9],[4.6,-3.2],[4.6,-.6],[3.4,.6],[2.4,2.4],[-2,2.4]];
+function constellation(ox,oy,s,t){
+  const have=world.sky.stars.length;
+  if(!have)return;
+  const all=have===skyStars.length,cx=ox+nearestX(42,camera.x)*s,cy=oy-31.2*s,shown=all?foxStars.length:have*2;
+  const at=i=>[cx+foxStars[i][0]*s*.85,cy+foxStars[i][1]*s*.8];
+  if(all){
+    const draw=Math.min(foxStars.length,skyCheer*5);
+    ctx.strokeStyle='#bfeaff';ctx.lineWidth=Math.max(1,s*.06);ctx.globalAlpha=.75;ctx.beginPath();
+    for(let i=0;i<=draw;i++){const [x,y]=at(i%foxStars.length);if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y);}
+    ctx.stroke();ctx.globalAlpha=1;
+  }
+  for(let i=0;i<shown;i++){const [x,y]=at(i);star(x,y,s*(.24+.05*Math.sin(t*2+i*1.7)),i%3?'#fffbe0':'#ffe07a');}
 }
 function rideWind(dt){
   if(player.grounded||player.climbing||vault||pipeRide||inWater(player)){
@@ -5877,7 +6070,7 @@ function update(dt){
     }
   }
   if(manual)follow=true;
-  const soaring=follow&&tileSize>=24&&rideTarget==null&&player.y<SURFACE-3.5&&(gliding||player.y<SURFACE-5.5);
+  const soaring=follow&&tileSize>=24&&(rideTarget==null||player.y<4)&&player.y<SURFACE-3.5&&(gliding||player.y<SURFACE-5.5);
   skyView+=((soaring?1:0)-skyView)*Math.min(1,dt*3);
   if(follow){const spot=pipeRide&&pipeSpot(pipeRide.d),targetX=spot?spot.x:player.x+.3,targetY=spot?spot.y:player.y+.85-(gliding?Math.max(-1.2,Math.min(1.6,-player.vy*.3)):0);camera.x+=(targetX-camera.x)*Math.min(1,dt*4);camera.y+=(targetY-camera.y)*Math.min(1,dt*(gliding?8:4));}
   if(Math.abs(oldX-player.x)+Math.abs(oldY-player.y)>.001)dirty=true;
@@ -5886,7 +6079,7 @@ function update(dt){
   updateCheer(dt);
   updateAdventure(dt);
   if(rideTarget==null && world.bank>=fares[world.hearts] && checkStage())syncRewards();
-  if(rideTarget==null && (showingDoor!==atDoor() || $('level').textContent!=='Level '+(currentFloor()+1) || showingDescent!==(currentFloor()<world.hearts)))syncRewards();
+  if(rideTarget==null && (showingDoor!==atDoor() || $('level').textContent!==levelName() || showingDescent!==(currentFloor()<world.hearts)))syncRewards();
   if(rideTarget!=null){
     dingDing.x=player.x;
     dingDing.y=player.y;
@@ -6578,10 +6771,10 @@ function drawDoors(ox,oy,s,time){
   lockSeen=world.hearts;
   const here=currentFloor(),pulse=reducedMotion?0:Math.sin(time/210);
   const center=ox+(nearestX(liftColumn,camera.x)+.5)*s;
-  for(const [floor,stop] of liftStops.entries()){
+  for(const [floor,stop] of [...liftStops.entries(),...(world.sky.open?[[-1,skyDeck]]:[])]){
     const feet=oy+stop*s;
     if(feet<0||feet-3*s>screenH)continue;
-    const active=floor===here && rideTarget==null;
+    const active=floor===(inSky()?-1:here) && rideTarget==null;
     const open=active?(reducedMotion?Number(atDoor()):doorOpen):0;
     const submerged=water.has((stop-1)*WIDTH+liftColumn);
     // Eleanor cannot ride at all until the first fare is paid.
@@ -6626,7 +6819,7 @@ function drawDoors(ox,oy,s,time){
       rect(-13,-61,26,12,'#42255d');rect(-12,-60,24,10,gold);
       rect(-11,-59,22,8,'#4e307a');
       for(const dir of [-1,1]){
-        const enabled=floor<=world.hearts && (dir<0?floor>0:floor<world.hearts);
+        const enabled=floor<=world.hearts && (dir<0?floor>0||floor===0&&world.sky.open:floor<world.hearts||floor<0);
         const color=enabled?(dir<0?'#80fbff':'#ffed74'):'#8871a7';
         for(let j=-3;j<=3;j++)rect(dir*5+j-1,-56+dir*(2-Math.abs(j)),2,2,color);
       }
@@ -6637,6 +6830,12 @@ function drawDoors(ox,oy,s,time){
         oval(0,-18,6,6,'#493575');
         star(0,-18,active?4.7+pulse*.55:4,gold);
       }
+      if(floor===0&&skyKnown()&&!world.sky.open)skyGems.forEach((_,i)=>{
+        // Three blue lamps wait for the sky gems.
+        const on=world.sky.gems.length>i;
+        if(on)oval((i-1)*11,-84,6,6,'#7fe9ff55');
+        star((i-1)*11,-84,4.4,on?'#8df1ff':'#54467a');
+      });
       if(floor===world.hearts&&fare){
         // One lamp per gem. They light up as the fare is collected.
         const {filled}=heartMeter(world,floor),step=Math.min(8,42/fare);
@@ -6668,12 +6867,12 @@ function drawDoors(ox,oy,s,time){
   placeSleepButton(ox,oy,s);
   const panel=$('lift-controls');
   const visible=mode!=='draw' && activeWorld===world && !boarding && $('toybox').hidden && nearLift() &&
-    center>=0 && center<=screenW && (here>0 || world.hearts>0);
+    center>=0 && center<=screenW && (here>0 || world.hearts>0 || inSky() || skyKnown());
   panel.hidden=!visible;
-  $('lift-up').hidden=!visible||here===0;
-  $('ride-down').hidden=!visible||here>=world.hearts;
+  $('lift-up').hidden=!visible||inSky()||here===0&&!skyKnown();
+  $('ride-down').hidden=!visible||!inSky()&&here>=world.hearts;
   if(visible){
-    const y=oy+(liftStops[here]-2.65)*s-42;
+    const y=oy+(stopHere()-2.65)*s-42;
     // Keep the controls still through both halves of the conversation.
     const speakerX=chat?ox+nearestX(chat.person.x+.32,camera.x)*s:Infinity;
     const shift=chat && screenW>620?(speakerX>=center?-215:215):0;
@@ -6681,7 +6880,7 @@ function drawDoors(ox,oy,s,time){
     panel.style.top=Math.min(screenH-52,Math.max(48,y))+'px';
   }
   if(doorFlash>0 && !atDoor()){
-    const targetY=oy+(liftStops[here]-1)*s;
+    const targetY=oy+(stopHere()-1)*s;
     const x=Math.max(34,Math.min(screenW-34,center)),y=Math.max(46,Math.min(screenH-46,targetY));
     if(x!==center||y!==targetY){
       ctx.save();ctx.translate(x,y);ctx.rotate(Math.atan2(targetY-y,center-x));
@@ -7265,6 +7464,7 @@ function updateAdventure(dt){
   });
   tendGarden(dt);
   updateWind(dt);
+  updateSky(dt);
   updateWild(dt);
   easeWater(dt);
   waterClock+=dt;
@@ -8412,6 +8612,7 @@ function draw(time){
   drawTouches(ox,oy,s,time,minX,maxX);
   if(s<24&&!zoomTransition&&!pinch)drawTileLayer(ox,oy,s,time);
   else drawTiles(ox,oy,s,time,minX,maxX,minY,maxY);
+  drawSky3(ox,oy,s,time,minX,maxX);
   for(const f of falling)block(f.id,ox+(f.x+WIDTH*Math.round((camera.x-f.x)/WIDTH))*s,oy+(f.from+(f.to-f.from)*f.progress*f.progress)*s,s,f.x,f.to);
   drawGladeFront(ox,oy,s,time,minX,maxX);
   drawGhosts(ox,oy,s,time);

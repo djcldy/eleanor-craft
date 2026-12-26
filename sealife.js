@@ -1,4 +1,4 @@
-import {WIDTH,SURFACE,solid,seaFriends} from './world.js?v=play185';
+import {WIDTH,SURFACE,solid,seaFriends} from './world.js?v=play188';
 
 // Bigger pools attract bigger visitors. size counts connected water tiles;
 // w and h are the clear water a visitor needs, air the open tiles above it.

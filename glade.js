@@ -1,5 +1,5 @@
-import {WIDTH,HEIGHT,liftColumn,wrapX,solid,stageAt} from './world.js?v=play185';
-import {chance} from './wild.js?v=play185';
+import {WIDTH,HEIGHT,liftColumn,wrapX,solid,stageAt} from './world.js?v=play188';
+import {chance} from './wild.js?v=play188';
 
 // Plain blocks join up, on the hill and all the way down the mine. This file
 // decides what they turn into. (Building is only free on the top level.)

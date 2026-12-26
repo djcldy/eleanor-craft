@@ -1,3 +1,4 @@
+import {skySave} from './sky.js?v=play188';
 export const WIDTH=88, HEIGHT=168, SURFACE=12;
 export const wrapX=x=>((x%WIDTH)+WIDTH)%WIDTH;
 export const COTTAGE=SURFACE-1;
@@ -70,7 +71,7 @@ export const materials=[
   ['rose','Heart brick','#ee589b'],['opal','Opal brick','#60ddec'],['starry','Star brick','#7641be'],
   ...Object.entries(lights).slice(1).map(([id,[name,,,flame]])=>[id,name,flame])
 ].map(([id,name,color])=>({id,name,color})).concat(gifts);
-export const solid=id=>Object.hasOwn(giftById,id)||['bridge','timber','plank','pipe','dirt','grass','stone','wood','glass','brick','leaves','bark','prism','moon','rose','opal','starry'].includes(id);
+export const solid=id=>Object.hasOwn(giftById,id)||['cloud','puff','bridge','timber','plank','pipe','dirt','grass','stone','wood','glass','brick','leaves','bark','prism','moon','rose','opal','starry'].includes(id);
 // A rope bridge holds people up, but water, rain and light pass through it.
 export const dams=id=>id!=='bridge'&&solid(id);
 export const treasures=[[44,COTTAGE-1],[45,16],[50,22],[25,22],[43,37],[34,39]];
@@ -535,6 +536,7 @@ function discoveries(value={}){
   const ball=value.ball;
   const valid=Number.isFinite(ball?.x)&&ball.x>=0&&ball.x<WIDTH&&Number.isFinite(ball.y)&&ball.y>=.36&&ball.y<=HEIGHT-.36;
   return {
+    sky:skySave(value.sky),
     // Keep tools earned under the earlier rescue order without granting them in new worlds.
     legacyKit:Array.isArray(value.legacyKit)?value.legacyKit.filter(id=>['ladder','brick','lamp','plank','opal','starry'].includes(id)):
       [...(gifts.some(g=>value[g.owner])?['ladder','brick']:[]),
@@ -696,7 +698,7 @@ export function validateWorld(value){
 export function overlapsSolid(tiles,x,y){
   for(let ty=Math.floor(y+.02);ty<=Math.floor(y+1.68);ty++)for(let tx=Math.floor(x+.02);tx<=Math.floor(x+.63);tx++){
     if(ty>=HEIGHT)return true;
-    if(ty>=0&&solid(tiles[ty][wrapX(tx)]))return true;
+    if(solid(tiles[ty]?.[wrapX(tx)]??null))return true;
   }
   return false;
 }

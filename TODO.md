@@ -8,7 +8,7 @@
   - [ ] Push only this folder to it.
   - [ ] In the repo: Settings > Pages > Deploy from a branch > `main` / root.
   - [ ] Open the link on an iPad and a phone. Play, refresh, and check the save is still there.
-- [ ] For each later update, change `play185` to a new number everywhere it appears (`index.html`
+- [ ] For each later update, change `play188` to a new number everywhere it appears (`index.html`
       and the `.js` files), so players don't get a mix of old and new files.
 
 ## Done on 23 Dec 2026

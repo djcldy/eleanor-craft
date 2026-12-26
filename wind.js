@@ -1,10 +1,10 @@
-import {WIDTH,wrapX,solid} from './world.js?v=play185';
+import {WIDTH,wrapX,solid} from './world.js?v=play188';
 
 // A fan takes its direction from its place, like a lantern does: on a floor it
 // blows up, on a wall it blows away from the wall. Rock and water stop the wind.
 export const windReach=10,liftReach=26;
 // How far above the top row of the world Eleanor can fly.
-export const skyRoof=-24;
+export const skyRoof=-36;
 export function planWind(tiles,fans,water=new Set()){
   const at=(x,y)=>tiles[y]?.[wrapX(x)]??null;
   const cells=new Map(),streams=[];

@@ -2546,3 +2546,24 @@ test('a sleepy Eleanor needs two hits for each block, and one after a rest',asyn
   const fresh=await dig(0),sleepy=await dig(1);
   assert.ok(sleepy>fresh+20&&sleepy<120,sleepy+' frames against '+fresh);
 });
+
+test('three sky gems build the elevator up, and a game saved in the sky reopens there',async()=>{
+  const game=await climbRoom('skyRide',()=>{},32.18,-5.2);
+  game.tick(30,16);
+  assert.deepEqual(game.readWorld().sky.gems.length,1);
+  assert.equal(game.readWorld().sky.open,false);
+  const w=game.readWorld();
+  w.sky={gems:[0,1,2],open:true,stars:[]};w.player={x:41.16,y:9.3};
+  game.saveWorld(w);
+  await import('./game.js?skyUp=1');
+  game.tick(10,16);
+  game.node('lift-up').onclick();
+  game.tick(500,16);
+  let p=game.readWorld().player;
+  assert.ok(Math.abs(p.y+15.7)<.1,'on the dock, not '+p.y);
+  await import('./game.js?skyAgain=1');
+  game.tick(60,16);
+  p=game.readWorld().player;
+  assert.ok(Math.abs(p.y+15.7)<.1,'still on the dock, not '+p.y);
+  assert.equal(game.readWorld().sky.open,true);
+});
