@@ -1,4 +1,4 @@
-import {skySave} from './sky.js?v=play190';
+import {skySave} from './sky.js?v=play192';
 export const WIDTH=88, HEIGHT=168, SURFACE=12;
 export const wrapX=x=>((x%WIDTH)+WIDTH)%WIDTH;
 export const COTTAGE=SURFACE-1;

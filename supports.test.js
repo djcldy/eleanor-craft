@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {WIDTH,HEIGHT} from './world.js';
-import {planSupports} from './supports.js';
+import {planSupports,planBridges} from './supports.js';
 const room=(floor,roof)=>{
   const w={tiles:Array.from({length:HEIGHT},(_,y)=>Array(WIDTH).fill(y===floor||y===roof?'stone':null)),built:{}};
   w.put=(x,y,id)=>{w.tiles[y][x]=id;w.built[y*WIDTH+x]=true;return w;};
@@ -43,4 +43,23 @@ test('a long shelf on a wall gets a bracket, and support never runs through a to
   assert.deepEqual(planSupports(w).braces.map(b=>[b.x,b.y,b.side]),[[30,46,-1]]);
   const t=room(60);t.put(40,55,'wood');t.put(40,57,'lamp');
   assert.equal(planSupports(t).posts.length,0);assert.equal(planSupports(t).balloons.length,1);
+});
+test('a floating house keeps its rooms clear of legs',()=>{
+  const w=room(60);
+  for(let x=30;x<=35;x++){w.put(x,50,'wood');w.put(x,54,'wood');}
+  for(let y=51;y<54;y++){w.put(30,y,'wood');w.put(35,y,'wood');}
+  const p=planSupports(w);
+  assert.ok(p.posts.length>1);assert.ok(p.posts.every(q=>q.y===55),JSON.stringify(p.posts));
+});
+test('a bridge takes after two matching walls, and is rope between anything else',()=>{
+  const w=room(60),make=(x,a,b,y)=>{w.put(x,y,a);w.put(x+4,y,b);for(let i=1;i<4;i++)w.put(x+i,y,'bridge');};
+  make(10,'stone','stone',50);make(20,'glass','glass',50);make(30,'wood','stone',50);make(40,'rose','brick',50);
+  let p=planBridges(w);
+  assert.deepEqual([11,21,31,41].map(x=>p.get(50*WIDTH+x).style),['stone','rainbow','rope','heart']);
+  delete w.built[50*WIDTH+10];
+  w.put(20,49,'bloom');w.put(31,48,'lamp');
+  p=planBridges(w,id=>id==='lamp');
+  assert.equal(p.get(50*WIDTH+11).style,'rope','natural rock keeps the rope bridge');
+  assert.ok(p.get(50*WIDTH+21).green>p.get(50*WIDTH+23).green);
+  assert.equal(p.get(50*WIDTH+33).lamp,'lamp');
 });

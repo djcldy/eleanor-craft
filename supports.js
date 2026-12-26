@@ -1,4 +1,4 @@
-import {WIDTH,HEIGHT,liftColumn,wrapX,solid} from './world.js?v=play190';
+import {WIDTH,HEIGHT,liftColumn,wrapX,solid} from './world.js?v=play192';
 
 // Nothing just hangs in the air. What Eleanor leaves floating finds its own
 // support in what is around it: legs to a floor below, ropes from a ceiling
@@ -11,13 +11,14 @@ export function planSupports({tiles,built}){
   const posts=[],ties=[],ropes=[],balloons=[],braces=[],done=new Set();
   const mine=(x,y)=>{const id=at(tiles,x,y);return !!built[y*WIDTH+wrapX(x)]&&(solid(id)||id==='bed');};
   // Rows of clear air until something solid, or null when it is too far or something is in the way.
-  const clear=(x,y,step,reach)=>{
+  // A piece never props itself up, so a floating house keeps its rooms clear.
+  const clear=(x,y,step,reach,own=null)=>{
     if(wrapX(x)===liftColumn)return null;
     for(let d=1;d<=reach+1;d++){
       const r=y+step*d;
       if(r<0||r>=HEIGHT)return null;
       const id=at(tiles,x,r);
-      if(solid(id))return d-1||null;
+      if(solid(id))return own?.has(r*WIDTH+wrapX(x))?null:d-1||null;
       if(id!==null)return null;
     }
     return null;
@@ -50,7 +51,7 @@ export function planSupports({tiles,built}){
     }
     if(done.has(k)||!mine(x,y))continue;
     // One piece: every block of hers that touches another.
-    const cells=[],queue=[[x,y]];
+    const cells=[],queue=[[x,y]],own=new Set([k]);
     let held=false;
     done.add(k);
     while(queue.length){
@@ -61,7 +62,7 @@ export function planSupports({tiles,built}){
         const nx=cx+dx,ny=cy+dy;
         if(mine(nx,ny)){
           const key=ny*WIDTH+wrapX(nx);
-          if(!done.has(key)){done.add(key);queue.push([nx,ny]);}
+          if(!done.has(key)){done.add(key);own.add(key);queue.push([nx,ny]);}
         }else if(solid(at(tiles,nx,ny)))held=true;
       }
     }
@@ -83,7 +84,7 @@ export function planSupports({tiles,built}){
       for(const c of row){const last=runs.at(-1)?.at(-1);if(last&&last[1]===c[1]&&c[0]-last[0]===1)runs.at(-1).push(c);else runs.push([c]);}
       // Both ends of a run, and one in between for every four blocks, wherever there is something to reach.
       return runs.map(all=>{
-        const run=all.filter(([cx,cy])=>clear(cx,cy,dy,reach));
+        const run=all.filter(([cx,cy])=>clear(cx,cy,dy,reach,own));
         if(!run.length)return [];
         const n=run.length<2?1:Math.max(2,Math.ceil(run.length/4)+1);
         return Array.from({length:n},(_,i)=>({cell:run[n<2?0:Math.round(i*(run.length-1)/(n-1))],first:!i,lone:n<2}));
@@ -93,7 +94,7 @@ export function planSupports({tiles,built}){
     for(const run of edge(1,legReach)){
       let before=null;
       for(const {cell:[cx,cy],first,lone} of run){
-        const tall=clear(cx,cy,1,legReach);
+        const tall=clear(cx,cy,1,legReach,own);
         stands=true;
         const kind=rocky.has(at(tiles,cx,cy))?'stone':'timber';
         const post={x:cx,y:cy+1,tall,spot:lone?.5:first?.25:.75,kind};
@@ -105,7 +106,7 @@ export function planSupports({tiles,built}){
     if(stands)continue;
     let hangs=false;
     for(const run of edge(-1,ropeReach))for(const {cell:[cx,cy],first,lone} of run){
-      const tall=clear(cx,cy,-1,ropeReach);
+      const tall=clear(cx,cy,-1,ropeReach,own);
       hangs=true;
       ropes.push({x:cx,y:cy-tall,tall,spot:lone?.5:first?.25:.75,chain:rocky.has(at(tiles,cx,cy))});
     }
@@ -114,4 +115,24 @@ export function planSupports({tiles,built}){
     balloons.push({x:mid[0],y:high,spot:tops.length%2?.5:1,lift:0,n:Math.max(2,Math.min(6,Math.ceil(cells.length/2)+1))});
   }
   return {posts,ties,ropes,balloons,braces};
+}
+
+// A bridge takes after what it joins. Between two of her walls of one family
+// it is built like them; anywhere else it stays a rope bridge. A lantern close
+// by hangs lights along it, and a flower at either end winds along the rail.
+const families={stone:'stone',wood:'truss',timber:'truss',brick:'heart',rose:'heart',glass:'rainbow',opal:'rainbow',moon:'rainbow'};
+export function planBridges({tiles,built},isLamp=()=>false){
+  const cells=new Map();
+  for(let y=0;y<HEIGHT;y++)for(let x=0;x<WIDTH;x++){
+    if(tiles[y][x]!=='bridge'||at(tiles,x-1,y)==='bridge')continue;
+    let n=1;
+    while(n<WIDTH&&at(tiles,x+n,y)==='bridge')n++;
+    const family=c=>built[y*WIDTH+wrapX(c)]?families[at(tiles,c,y)]:null,a=family(x-1),b=family(x+n);
+    let lamp=null,left=false,right=false;
+    for(let r=y-2;r<=y+1;r++)for(let c=x-2;c<x+n+2;c++)if(isLamp(at(tiles,c,r)))lamp??=at(tiles,c,r);
+    for(let r=y-1;r<=y;r++)for(const d of [1,2]){left||=['plant','bud','bloom'].includes(at(tiles,x-d,r));right||=['plant','bud','bloom'].includes(at(tiles,x+n-1+d,r));}
+    for(let i=0;i<n;i++)cells.set(y*WIDTH+wrapX(x+i),{style:a&&a===b?a:'rope',i,n,lamp,
+      green:left&&right?1:left?1-i/n:right?(i+1)/n:0});
+  }
+  return cells;
 }
