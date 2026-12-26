@@ -1,6 +1,6 @@
-import {WIDTH,HEIGHT,SURFACE,wrapX,solid,isTree} from './world.js?v=play184';
-import {lampAt,chance} from './wild.js?v=play184';
-import {mix} from './models.js?v=play184';
+import {WIDTH,HEIGHT,SURFACE,wrapX,solid,isTree} from './world.js?v=play185';
+import {lampAt,chance} from './wild.js?v=play185';
+import {mix} from './models.js?v=play185';
 
 // What a plant becomes depends on where it lives. How tall it gets depends on
 // light, water, soil and headroom. A thirsty or dark plant droops but never dies.

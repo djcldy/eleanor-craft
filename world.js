@@ -631,7 +631,8 @@ export function validateWorld(value){
   const p=value?.player;
   if(![1,2,3,4].includes(value?.version)||!Array.isArray(value.tiles)||value.tiles.length!==rows||
     value.tiles.some(row=>!Array.isArray(row)||row.length!==WIDTH||row.some(t=>!allowed.has(t)))||
-    !Number.isFinite(p?.x)||!Number.isFinite(p?.y)||p.x<0||p.x>=WIDTH||p.y<0||p.y>rows-1.7||
+    !Number.isFinite(p?.x)||!Number.isFinite(p?.y)||p.x<0||p.x>=WIDTH||p.y<-60||p.y>rows-1.7|| // Above row 0 she is flying.
+   
     typeof value.night!=='boolean')throw new Error('This is not a valid Ding Ding & the Deep world.');
   const tiles=value.tiles.map(row=>row.map((id,x)=>
     id==='crystal'?'glass':retired.has(id)?null:id==='rail'&&x!==liftColumn?'ladder':id));

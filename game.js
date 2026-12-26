@@ -1,22 +1,22 @@
-import {createScreen,solids,project,pixelText} from './glitch.js?v=play184';
-import {visitors,seaLife,visitorAt,waterPush} from './sealife.js?v=play184';
-import {sprites,picture as animalPicture,fishKinds} from './models.js?v=play184';
-import {wildlife,lampAt,habitat,createAnimal,stepAnimal,villagePlan,piecesPerFriend,chance} from './wild.js?v=play184';
-import {planGlade,inGlade,joins,roofHeight,roofTone} from './glade.js?v=play184';
-import {doorSpot,findHouses,settleHomes,plots,frame as doorFrame,extraOf,hasExtra,favors,askList,around,storeys,roofOf,floorOf} from './houses.js?v=play184';
-import {planLadders,unroll,reachBridge} from './ladders.js?v=play184';
-import {planMagic,span} from './magic.js?v=play184';
-import {planLanterns,blend} from './lanterns.js?v=play184';
-import {wishes,wishers,findPlace,wishDone,bedParts,bedSteps,cosyBed,nearestBed,poolSize} from './wishes.js?v=play184';
-import {planWind,skyRoof} from './wind.js?v=play184';
-import {isTree,gemPrice,rainGoals,needsScuba,bagged,seaFriends,waterGoals,scubaSpot,oceanLevel,springSpots,lights,isLight,dams,pixelInkOffset,activeHearts,grantRescue,gifts,giftById,claimHeart,heartMeter,unlockNext,availableHeart,liftColumn,residents,protectedBlock,rescueRoute,fares,prices,goals,stageAt,cottageHearts,meadowHearts,liftStops,depthLimit,artChests,paints,seaFloor,treasures,WIDTH,HEIGHT,SURFACE,COTTAGE,materials,solid,createWorld,validateWorld,overlapsSolid,wrapX} from './world.js?v=play184';
-import {waterSpans,pouringWater,waterLift,soakRock,pondRuns,weatherAt,mineral,gravityFactor,onLadder,beamSupport,springFlow,pipeNetworks,pipeMouths,pipeRoute,pipeDrops,irrigatedSoil,wetGrowth,rainPools,oceanTop,rainGrowth,settleStacks,lighting,makeRoom,digPassage} from './simulation.js?v=play184';
-import {flowers as flowerInfo,flowerKinds,giantHeight,isPlant,plantNeeds,createFlower,growFlower,sculptFlower} from './garden.js?v=play184';
-import {createWanderer,wander} from './wander.js?v=play184';
-import {scout,createCompanion,followPlayer,foxBlocks} from './companion.js?v=play184';
-import {planRain,holdsRain,moveRain} from './rain.js?v=play184';
-import {createWaterSound,plinkNote} from './watersound.js?v=play184';
-import {createMusic,placeFor} from './music.js?v=play184';
+import {createScreen,solids,project,pixelText} from './glitch.js?v=play185';
+import {visitors,seaLife,visitorAt,waterPush} from './sealife.js?v=play185';
+import {sprites,picture as animalPicture,fishKinds} from './models.js?v=play185';
+import {wildlife,lampAt,habitat,createAnimal,stepAnimal,villagePlan,piecesPerFriend,chance} from './wild.js?v=play185';
+import {planGlade,inGlade,joins,roofHeight,roofTone} from './glade.js?v=play185';
+import {doorSpot,findHouses,settleHomes,plots,frame as doorFrame,extraOf,hasExtra,favors,askList,around,storeys,roofOf,floorOf} from './houses.js?v=play185';
+import {planLadders,unroll,reachBridge} from './ladders.js?v=play185';
+import {planMagic,span} from './magic.js?v=play185';
+import {planLanterns,blend} from './lanterns.js?v=play185';
+import {wishes,wishers,findPlace,wishDone,bedParts,bedSteps,cosyBed,nearestBed,poolSize} from './wishes.js?v=play185';
+import {planWind,skyRoof} from './wind.js?v=play185';
+import {isTree,gemPrice,rainGoals,needsScuba,bagged,seaFriends,waterGoals,scubaSpot,oceanLevel,springSpots,lights,isLight,dams,pixelInkOffset,activeHearts,grantRescue,gifts,giftById,claimHeart,heartMeter,unlockNext,availableHeart,liftColumn,residents,protectedBlock,rescueRoute,fares,prices,goals,stageAt,cottageHearts,meadowHearts,liftStops,depthLimit,artChests,paints,seaFloor,treasures,WIDTH,HEIGHT,SURFACE,COTTAGE,materials,solid,createWorld,validateWorld,overlapsSolid,wrapX} from './world.js?v=play185';
+import {waterSpans,pouringWater,waterLift,soakRock,pondRuns,weatherAt,mineral,gravityFactor,onLadder,beamSupport,springFlow,pipeNetworks,pipeMouths,pipeRoute,pipeDrops,irrigatedSoil,wetGrowth,rainPools,oceanTop,rainGrowth,settleStacks,lighting,makeRoom,digPassage} from './simulation.js?v=play185';
+import {flowers as flowerInfo,flowerKinds,giantHeight,isPlant,plantNeeds,createFlower,growFlower,sculptFlower} from './garden.js?v=play185';
+import {createWanderer,wander} from './wander.js?v=play185';
+import {scout,createCompanion,followPlayer,foxBlocks} from './companion.js?v=play185';
+import {planRain,holdsRain,moveRain} from './rain.js?v=play185';
+import {createWaterSound,plinkNote} from './watersound.js?v=play185';
+import {createMusic,placeFor} from './music.js?v=play185';
 const $=id=>document.getElementById(id), canvas=$('game');
 // Everything is drawn on a hidden scene, then shown through one digital screen.
 const scene=document.createElement('canvas'),sceneInk=scene.getContext('2d'),screen2d=createScreen(canvas,scene);
@@ -25,7 +25,7 @@ let glitchPower=0;
 function glitch(power){if(!reducedMotion)glitchPower=Math.max(glitchPower,power);}
 const SAVE_KEY='eleanor-craft-world-v1';
 let world=createWorld(), storageOK=true,firstVisit=true;
-try{const saved=localStorage.getItem(SAVE_KEY);if(saved){world=validateWorld(JSON.parse(saved));firstVisit=false;}}catch{storageOK=false;}
+try{const saved=localStorage.getItem(SAVE_KEY);if(saved){try{world=validateWorld(JSON.parse(saved));firstVisit=false;}catch(problem){localStorage.setItem(SAVE_KEY+'-unreadable',saved);throw problem;}}}catch{storageOK=false;} // A save that will not open is set aside, never written over.
 let player={...world.player,vx:0,vy:0,grounded:false}, camera={x:player.x+.3,y:player.y+.85}, follow=true;
 let dingDing=createCompanion(player,world.tiles);
 let tileSize=40, screenW=900,screenH=550, selected='brick', mode='build', hover=null, drag=null, history=[], stroke=[], dirty=false, feedback=null;

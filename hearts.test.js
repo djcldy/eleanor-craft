@@ -2495,6 +2495,23 @@ test('one water toy makes a pipe, a waterfall or a spring from the swipe or the 
   assert.deepEqual((await place('waterSwipe',[64,102],[65,102]))[102].slice(64,66),['pipe','pipe']);
 });
 
+test('a game closed while Eleanor flies high opens again, and an unreadable save is set aside',async()=>{
+  const {validateWorld}=await import('./world.js');
+  const w=createWorld();w.points=77;w.player={x:60,y:-16.6};
+  const again=validateWorld(JSON.parse(JSON.stringify(w)));
+  assert.equal(again.points,77);assert.equal(again.player.y,-16.6);
+  const {saveWorld,readWorld,tick}=mockGame();
+  saveWorld(w);
+  await import('./game.js?highSave');
+  tick(3,16);
+  assert.equal(readWorld().points,77);
+  mockGame();
+  const key='eleanor-craft-world-v1',broken='{"version":4,"tiles":[]}';
+  localStorage.setItem(key,broken);
+  await import('./game.js?brokenSave');
+  assert.equal(localStorage.getItem(key+'-unreadable'),broken);
+});
+
 test('a missing gem can be bought for 500 stars, opens the elevator, and never goes below zero',async()=>{
   const {gemPrice}=await import('./world.js');
   for(const [points,left,hearts] of [[gemPrice+20,20,1],[gemPrice-1,gemPrice-1,0]]){
