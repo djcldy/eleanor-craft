@@ -1,4 +1,4 @@
-import {WIDTH,HEIGHT,liftColumn,wrapX,solid} from './world.js?v=play194';
+import {WIDTH,HEIGHT,liftColumn,wrapX,solid} from './world.js?v=play196';
 
 // Nothing just hangs in the air. What Eleanor leaves floating finds its own
 // support in what is around it: legs to a floor below, ropes from a ceiling

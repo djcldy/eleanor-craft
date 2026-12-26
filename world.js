@@ -1,7 +1,11 @@
-import {skySave} from './sky.js?v=play194';
+import {skySave} from './sky.js?v=play196';
 export const WIDTH=88, HEIGHT=168, SURFACE=12;
 export const wrapX=x=>((x%WIDTH)+WIDTH)%WIDTH;
 export const COTTAGE=SURFACE-1;
+// Opened as ?build, the game is a free building world: dirt, sky and every toy.
+// It has its own save, so it can never touch the story.
+export const sandbox=/^\?build\b/.test(globalThis.location?.search||'');
+const sandboxDepth=48;
 const treeColumns=[12,21,55,65,74];
 export const pixelInkOffset=9; // Freehand uses -1 through 7, fine pixels use 8 through 16, large pixels use 17 through 25.
 const legacyUnlocks=['rose','opal','starry','prism','moon'];
@@ -121,6 +125,7 @@ const sideRooms=[
   ['miloFound','Ivey',71,65,'#ff9fc4','#d8437f',49,28],
 ];
 export function residents(world){
+  if(sandbox)return [];
   return family.concat(sideRooms.map(([key,name,x,floor,color,hair,entry,home],i)=>({
     key,name,x:x+(i<3?0:world.villageOffsets[i-3]),
     // Ivey waits on the sea bed, wherever the floor dips.
@@ -397,10 +402,11 @@ function addStations(tiles){
     tiles[49][44]=null;
   }
 }
-export const depthLimit=world=>digLimits[world.hearts];
+export const depthLimit=world=>sandbox?sandboxDepth:digLimits[world.hearts];
 
-export const liftColumn=41;
+export const liftColumn=sandbox?-1:41;
 function connectLift(tiles){
+  if(sandbox)return;
   for(let y=COTTAGE-2;y<HEIGHT;y++){
     tiles[y][liftColumn]='rail';
   }
@@ -496,7 +502,16 @@ function clearTrees({tiles,built}){
 }
 // New games open on an empty hill, ready to build on. Older saves, and
 // createWorld({cottage:true}), keep the cottage they started with.
+function createSandbox(){
+  const tiles=Array.from({length:HEIGHT},(_,y)=>Array(WIDTH).fill(y<COTTAGE?null:y===COTTAGE?'grass':'dirt'));
+  return openSandbox({version:4,sandbox:true,tiles,player:{x:38,y:COTTAGE-1.7},night:false,...discoveries({tiles})});
+}
+function openSandbox(world){
+  Object.assign(world,{openHill:true,hasPick:true,hasScuba:true,hearts:goals.length,bank:0,tired:0,finds:world.finds.map(()=>true)});
+  return world;
+}
 export function createWorld({cottage=false}={}){
+  if(sandbox)return createSandbox();
   const world={version:4,tiles:starterTiles(),player:{x:38,y:COTTAGE-1.7},night:false,...discoveries(),hasPick:false,points:10};
   world.villageOffsets=world.villageOffsets.map(()=>Math.floor(Math.random()*9)-4);
   addSideRooms(world);
@@ -636,6 +651,8 @@ export function validateWorld(value){
     !Number.isFinite(p?.x)||!Number.isFinite(p?.y)||p.x<0||p.x>=WIDTH||p.y<-60||p.y>rows-1.7|| // Above row 0 she is flying.
    
     typeof value.night!=='boolean')throw new Error('This is not a valid Ding Ding & the Deep world.');
+  if(!!value.sandbox!==sandbox)throw new Error('This world belongs to the other way to play.');
+  if(sandbox)return openSandbox({version:4,sandbox:true,tiles:value.tiles.map(row=>[...row]),player:{x:p.x,y:Math.min(p.y,sandboxDepth-1.7)},night:value.night,...discoveries(value)});
   const tiles=value.tiles.map(row=>row.map((id,x)=>
     id==='crystal'?'glass':retired.has(id)?null:id==='rail'&&x!==liftColumn?'ladder':id));
   while(tiles.length<HEIGHT)tiles.push(Array(WIDTH).fill('stone'));

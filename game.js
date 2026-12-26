@@ -1,32 +1,33 @@
-import {createScreen,solids,project,pixelText} from './glitch.js?v=play194';
-import {visitors,seaLife,visitorAt,waterPush} from './sealife.js?v=play194';
-import {sprites,picture as animalPicture,fishKinds} from './models.js?v=play194';
-import {wildlife,lampAt,habitat,createAnimal,stepAnimal,villagePlan,piecesPerFriend,chance} from './wild.js?v=play194';
-import {planGlade,inGlade,joins,roofHeight,roofTone} from './glade.js?v=play194';
-import {doorSpot,findHouses,settleHomes,plots,frame as doorFrame,extraOf,hasExtra,favors,askList,around,storeys,roofOf,floorOf} from './houses.js?v=play194';
-import {planLadders,unroll,reachBridge} from './ladders.js?v=play194';
-import {planMagic,span} from './magic.js?v=play194';
-import {planLanterns,blend} from './lanterns.js?v=play194';
-import {wishes,wishers,findPlace,wishDone,bedParts,bedSteps,cosyBed,nearestBed,poolSize} from './wishes.js?v=play194';
-import {planRooms,roomKinds} from './rooms.js?v=play194';
-import {planSupports,planBridges} from './supports.js?v=play194';
-import {floatSky,skyDeck,islands,puffs,skyGems,skyStars,harp,whaleHome,whaleHigh,whaleLap,whaleAt,onBack} from './sky.js?v=play194';
-import {planWind,skyRoof} from './wind.js?v=play194';
-import {isTree,gemPrice,rainGoals,needsScuba,bagged,seaFriends,waterGoals,scubaSpot,oceanLevel,springSpots,lights,isLight,dams,pixelInkOffset,activeHearts,grantRescue,gifts,giftById,claimHeart,heartMeter,unlockNext,availableHeart,liftColumn,residents,protectedBlock,rescueRoute,fares,prices,goals,stageAt,cottageHearts,meadowHearts,liftStops,depthLimit,artChests,paints,seaFloor,treasures,WIDTH,HEIGHT,SURFACE,COTTAGE,materials,solid,createWorld,validateWorld,overlapsSolid,wrapX} from './world.js?v=play194';
-import {waterSpans,pouringWater,waterLift,soakRock,pondRuns,weatherAt,mineral,gravityFactor,onLadder,beamSupport,springFlow,pipeNetworks,pipeMouths,pipeRoute,pipeDrops,irrigatedSoil,wetGrowth,rainPools,oceanTop,rainGrowth,settleStacks,lighting,makeRoom,digPassage} from './simulation.js?v=play194';
-import {flowers as flowerInfo,flowerKinds,giantHeight,isPlant,plantNeeds,createFlower,growFlower,sculptFlower} from './garden.js?v=play194';
-import {createWanderer,wander} from './wander.js?v=play194';
-import {scout,createCompanion,followPlayer,foxBlocks,sniffPath} from './companion.js?v=play194';
-import {planRain,holdsRain,moveRain} from './rain.js?v=play194';
-import {createWaterSound,plinkNote} from './watersound.js?v=play194';
-import {createMusic,placeFor} from './music.js?v=play194';
+import {createScreen,solids,project,pixelText} from './glitch.js?v=play196';
+import {visitors,seaLife,visitorAt,waterPush} from './sealife.js?v=play196';
+import {sprites,picture as animalPicture,fishKinds} from './models.js?v=play196';
+import {wildlife,lampAt,habitat,createAnimal,stepAnimal,villagePlan,piecesPerFriend,chance} from './wild.js?v=play196';
+import {planGlade,inGlade,joins,roofHeight,roofTone} from './glade.js?v=play196';
+import {doorSpot,findHouses,settleHomes,plots,frame as doorFrame,extraOf,hasExtra,favors,askList,around,storeys,roofOf,floorOf} from './houses.js?v=play196';
+import {planLadders,unroll,reachBridge} from './ladders.js?v=play196';
+import {planMagic,span} from './magic.js?v=play196';
+import {planLanterns,blend} from './lanterns.js?v=play196';
+import {wishes,wishers,findPlace,wishDone,bedParts,bedSteps,cosyBed,nearestBed,poolSize} from './wishes.js?v=play196';
+import {examples,exampleWide,clearSpot} from './examples.js?v=play196';
+import {planRooms,roomKinds} from './rooms.js?v=play196';
+import {planSupports,planBridges} from './supports.js?v=play196';
+import {floatSky,skyDeck,islands,puffs,skyGems,skyStars,harp,whaleHome,whaleHigh,whaleLap,whaleAt,onBack} from './sky.js?v=play196';
+import {planWind,skyRoof} from './wind.js?v=play196';
+import {sandbox,isTree,gemPrice,rainGoals,needsScuba,bagged,seaFriends,waterGoals,scubaSpot,oceanLevel,springSpots,lights,isLight,dams,pixelInkOffset,activeHearts,grantRescue,gifts,giftById,claimHeart,heartMeter,unlockNext,availableHeart,liftColumn,residents,protectedBlock,rescueRoute,fares,prices,goals,stageAt,cottageHearts,meadowHearts,liftStops,depthLimit,artChests,paints,seaFloor,treasures,WIDTH,HEIGHT,SURFACE,COTTAGE,materials,solid,createWorld,validateWorld,overlapsSolid,wrapX} from './world.js?v=play196';
+import {waterSpans,pouringWater,waterLift,soakRock,pondRuns,weatherAt,mineral,gravityFactor,onLadder,beamSupport,springFlow,pipeNetworks,pipeMouths,pipeRoute,pipeDrops,irrigatedSoil,wetGrowth,rainPools,oceanTop,rainGrowth,settleStacks,lighting,makeRoom,digPassage} from './simulation.js?v=play196';
+import {flowers as flowerInfo,flowerKinds,giantHeight,isPlant,plantNeeds,createFlower,growFlower,sculptFlower} from './garden.js?v=play196';
+import {createWanderer,wander} from './wander.js?v=play196';
+import {scout,createCompanion,followPlayer,foxBlocks,sniffPath} from './companion.js?v=play196';
+import {planRain,holdsRain,moveRain} from './rain.js?v=play196';
+import {createWaterSound,plinkNote} from './watersound.js?v=play196';
+import {createMusic,placeFor} from './music.js?v=play196';
 const $=id=>document.getElementById(id), canvas=$('game');
 // Everything is drawn on a hidden scene, then shown through one digital screen.
 const scene=document.createElement('canvas'),sceneInk=scene.getContext('2d'),screen2d=createScreen(canvas,scene);
 let ctx=sceneInk; // The tile layer below borrows the brushes for a moment.
 let glitchPower=0;
 function glitch(power){if(!reducedMotion)glitchPower=Math.max(glitchPower,power);}
-const SAVE_KEY='eleanor-craft-world-v1';
+const SAVE_KEY=sandbox?'eleanor-craft-build-v1':'eleanor-craft-world-v1';
 let world=createWorld(), storageOK=true,firstVisit=true;
 try{const saved=localStorage.getItem(SAVE_KEY);if(saved){try{world=validateWorld(JSON.parse(saved));firstVisit=false;}catch(problem){localStorage.setItem(SAVE_KEY+'-unreadable',saved);throw problem;}}}catch{storageOK=false;} // A save that will not open is set aside, never written over.
 floatSky(world.tiles);
@@ -206,6 +207,7 @@ function giftItems(key){
 }
 const hasRescue=()=>gifts.some(g=>world[g.owner]);
 function unlocked(id){
+  if(sandbox)return true;
   if(inKit(id)>=0&&inKit(id)<=world.hearts||world.legacyKit.includes(id)||world.bag[id]>0)return true;
   if(giftById[id])return world[giftById[id].owner];
 
@@ -816,7 +818,8 @@ function returnHome(){
   player.climbing=player.perched=false;
   setExplore(false);
   for(let distance=0;distance<WIDTH/2;distance++){
-    for(const x of [liftColumn-distance,liftColumn+distance]){
+    const middle=sandbox?38:liftColumn;
+    for(const x of [middle-distance,middle+distance]){
       if(overlapsSolid(world.tiles,x,COTTAGE-1.7))continue;
       Object.assign(player,{x:wrapX(x),y:COTTAGE-1.7,vx:0,vy:0});
       setView('start');
@@ -852,6 +855,7 @@ try {
 function restartLevel(restore,requested=false) {
   const question = restore
     ? 'Swap this world with your previous world?'
+    : sandbox ? 'Clear everything and start with plain dirt and sky? What you built becomes your one backup.'
     : 'Start over with an empty hill and a new mine? Your current world will become your one backup.';
   if (!requested && !confirm(question)) return;
 
@@ -1044,7 +1048,7 @@ let skyGrow=world.sky.open?1:0;
 const inSky=()=>player.y+1.7<=-6;
 const stopHere=()=>inSky()?skyDeck:liftStops[currentFloor()];
 const skyKnown=()=>world.sky.open||world.sky.gems.length>0;
-const levelName=()=>inSky()?'Sky':'Level '+(currentFloor()+1);
+const levelName=()=>sandbox?'Build':inSky()?'Sky':'Level '+(currentFloor()+1);
 let doorFlash=0,doorOpen=0,heartGuide=0,boarding=0;
 // A swimmer can approach the landing from above, below or either side.
 function waterDock(){
@@ -1061,6 +1065,7 @@ function waterDock(){
   return {x,y};
 }
 function nearLift(){
+  if(sandbox)return false;
   if(rideTarget!=null)return false;
   if(atDoor() || waterDock())return true;
   if(inWater(player))return false;
@@ -1681,6 +1686,7 @@ function onRail(a=player){
   return [Math.floor(a.y+.3),Math.floor(a.y+1.5)].some(y=>['rail','ladder'].includes(world.tiles[y]?.[wrapX(Math.floor(a.x+.32))]));
 }
 function platformAt(a){
+  if(sandbox)return false;
   const col=wrapX(Math.floor(a.x+.32));
   if(a===player && currentFloor()===0)return col===liftColumn;
   return col===liftColumn || col===liftColumn+1;
@@ -1839,6 +1845,7 @@ function reachRainGoal(id){
   showClue(rainMaster()?'Rain master! Your rainbow will stay in the sky.':rainInfo[id][0]+'! +50 stars. Rain master '+world.rainGoals.length+'/'+rainGoals.length,6);
   save();
 }
+let rainAsked=0;
 $('rain').onclick=()=>{
   enableAudio();
   const stopping=weather.raining;
@@ -1848,6 +1855,12 @@ $('rain').onclick=()=>{
   showClue(!rainworks.roofs.length?'Here comes the rain! Build a wall and its roof will catch it.':next?rainInfo[next][2]:'Here comes the rain!',6);
 };
 function syncRainButton(){
+  if(sandbox){
+    // The clouds take a moment to gather, so the button shows they are coming.
+    const on=String(weather.raining||rainAsked>sceneTime);
+    if($('build-rain').getAttribute('aria-pressed')!==on)$('build-rain').setAttribute('aria-pressed',on);
+    return;
+  }
   // The rain button waits until the first friend is home.
   const hidden=!hasRescue()||currentFloor()!==0||rideTarget!=null||mode==='draw';
   if($('rain').hidden!==hidden)$('rain').hidden=hidden;
@@ -2385,7 +2398,8 @@ function guideToFriend(friend){
   $('clue').textContent=local?action:friend.name+'  '+String.fromCharCode(9733)+'  Level '+(level+1)+'  '+String.fromCharCode(183)+'  '+action;
   clueTime=5;
 }
-const allRescued=()=>parents?.length>0 && parents.every(p=>world[p.key]);
+// Everything is free once everyone is home, and always in the build world.
+const allRescued=()=>sandbox||parents?.length>0 && parents.every(p=>world[p.key]);
 $('rescue-count').onclick=()=>{
   if(!$('toybox').hidden && $('toybox').dataset.page==='friends'){toggleToys(false);return;}
   toggleToys(true);
@@ -2409,7 +2423,7 @@ function bringHome(){
   victoryDelay=3.4;
 }
 function showVictory(){
-  if(!allRescued() || $('victory').open)return;
+  if(sandbox || !allRescued() || $('victory').open)return;
   victoryDelay=0;
   releaseControls();
   toggleToys(false);
@@ -2460,6 +2474,7 @@ function faceIcon(person){
   return '<svg viewBox="-2 -1 20 20" shape-rendering="crispEdges" aria-hidden="true">'+pixels+'</svg>';
 }
 function showFamily(newFriend){
+  if(sandbox){syncShop();return;}
   const complete=allRescued();
   syncShop();
   const count=parents.filter(p=>world[p.key]).length;
@@ -2910,7 +2925,7 @@ function familyProject(person,column,floor){
 }
 
 const cottageSpots={mommyFound:34,daddyFound:43,gramaFound:32,dadaFound:39,banjoFound:37,piperFound:44};
-const villageFloor=x=>x>=31&&x<=45?COTTAGE:SURFACE;
+const villageFloor=x=>sandbox||x>=31&&x<=45?COTTAGE:SURFACE;
 function cottageSpot(person){
   const desired=person.home??cottageSpots[person.key];
   for(let d=0;d<=12;d++)for(const col of [desired-d,desired+d]){
@@ -4231,7 +4246,7 @@ function homeBed(){
 const bedtime=()=>sleepy()||world.night&&world.tired>.5;
 function updateSleep(dt){
   rested=Math.max(0,rested-dt);
-  if(rideTarget!=null||pipeRide||broughtHome&&victoryDelay)return;
+  if(sandbox||rideTarget!=null||pipeRide||broughtHome&&victoryDelay)return;
   const before=world.tired;
   world.tired=Math.min(1,world.tired+dt/dayLength);
   // Evening comes when Eleanor starts to get tired, and sleep brings the morning.
@@ -5585,6 +5600,7 @@ function swim(dt,horizontal,vertical,manual){
 // Each tile keeps its cracks until it is removed, replaced or the world reloads.
 // The two original stone courses form one breakable cottage floor.
 function cottageTile(x,y){
+  if(sandbox)return false;
   x=wrapX(x);
   return (y===COTTAGE||y===SURFACE) && x>=31 && x<=45 && x!==liftColumn &&
     world.tiles[y][x]==='stone' && !world.built[y*WIDTH+x];
@@ -6013,6 +6029,7 @@ function squeezePuff(row,col){
   }
 }
 function updateSky(dt){
+  if(sandbox)return;
   updateWhale(dt);
   skyCheer+=dt;
   if(world.sky.open)skyGrow=Math.min(1,skyGrow+dt/(reducedMotion?.1:3.2));
@@ -6072,6 +6089,7 @@ function drawIsland(isle,x0,oy,s,time){
   }
 }
 function drawSky3(ox,oy,s,time,minX,maxX){
+  if(sandbox)return;
   if(oy<-6*s&&!skyRain.length)return;
   const t=reducedMotion?0:time/1000,left=x=>ox+nearestX(x,camera.x)*s,seen=(x,w)=>left(x)<screenW+3*s&&left(x)+w*s>-3*s;
   // The shaft grows up from the hill, one ring at a time.
@@ -7185,7 +7203,7 @@ function block(id,x,y,s,wx,wy){
   if(id==='bed'){drawBed(x,y,s,wx,wy);return;}
   if(isPlant(id)){drawFlower(id,createFlower(id),x+s*.5,y+s,s,.5,0);return;}
   if(masonry(id,x,y,s,wx,wy)){
-    if(id==='stone')rect(x,y,s+.4,s+.4,stoneTints[stageAt(wy)]);
+    if(id==='stone')rect(x,y,s+.4,s+.4,stoneTints[sandbox?0:stageAt(wy)]);
     if(id==='stone'&&mineral(wx,wy)&&!world.built[wy*WIDTH+wx]){
       star(x+s*.55,y+s*.48,s*.24,'#ffdf65');
       star(x+s*.31,y+s*.29,s*.1,'#fffbd2');
@@ -7251,6 +7269,7 @@ function chain(x,y,a,b){
 }
 let lockSeen=null,lockTime=-9999;
 function drawDoors(ox,oy,s,time){
+  if(sandbox)return;
   if(lockSeen!==null&&world.hearts===lockSeen+1)lockTime=time;
   lockSeen=world.hearts;
   const here=currentFloor(),pulse=reducedMotion?0:Math.sin(time/210);
@@ -8078,7 +8097,7 @@ function drawShadows(ox,oy,s,minX,maxX,minY,maxY){
   for(let j=0;j<height;j++){
     const y=top+j;
     if(y<SURFACE)continue;
-    shade.fillStyle=caveShades[stageAt(Math.min(y,HEIGHT-1))];
+    shade.fillStyle=caveShades[sandbox?0:stageAt(Math.min(y,HEIGHT-1))];
     for(let i=0;i<width;i++){
       const x=wrapX(left+i);
       const dx=nearestX(x+.5,player.x)-player.x-.32,dy=y-player.y-.35;
@@ -8096,7 +8115,7 @@ function drawShadows(ox,oy,s,minX,maxX,minY,maxY){
         const gx=left+i+.5-lamp.x,gy=y+.5-lamp.y,d=(gx*gx+gy*gy)/(lamp.reach*lamp.reach);
         if(d<1)glowing=Math.max(glowing,(1-d)*.75);
       }
-      const visible=Math.max(sky,reach*.82,ambient,glowing,reflected,Math.min(1,l*l*1.65));
+      const visible=Math.max(sky,sandbox?world.night?.3:.62:0,reach*.82,ambient,glowing,reflected,Math.min(1,l*l*1.65));
       shade.globalAlpha=.94*(1-visible);
       shade.fillRect(i,j,1,1);
     }
@@ -8983,7 +9002,7 @@ function warmUp(){
 function drawTiles(ox,oy,s,time,minX,maxX,minY,maxY){
   const airborneTiles=new Set(falling.map(f=>f.to*WIDTH+f.x));
   for(let y=minY;y<=maxY;y++)for(let visibleX=minX;visibleX<=maxX;visibleX++){const x=wrapX(visibleX),px=ox+visibleX*s,py=oy+y*s;
-    if((!solid(world.tiles[y][x])||world.tiles[y][x]==='bridge')&&y>=SURFACE){const backdrop=caveTints[stageAt(y)];
+    if((!solid(world.tiles[y][x])||world.tiles[y][x]==='bridge')&&y>=SURFACE){const backdrop=caveTints[sandbox?0:stageAt(y)];
       rect(px,py,s+.5,s+.5,backdrop);
       if(stageAt(y)===8 && y>=161 && y<=167){
         // Distant palace windows in the deepest hall.
@@ -9109,7 +9128,8 @@ function draw(time){
   const halfView=Math.min(HEIGHT/2,screenH/(2*tileSize));
   // High in the air there is more sky to see, so the view rises with her instead of stopping there.
   const roof=Math.min(halfView,player.y+.85-1.6*skyView);
-  camera.y=Math.max(halfView+(roof-halfView)*skyView,Math.min(HEIGHT-halfView,camera.y));
+  // The build world has open sky to look at from the start.
+  camera.y=Math.max(sandbox?Math.min(halfView,-6):halfView+(roof-halfView)*skyView,Math.min(HEIGHT-halfView,camera.y));
   const s=tileSize,ox=screenW/2-camera.x*s,oy=screenH/2-camera.y*s;
   screenOrigin=[ox,oy];
   const horizon=oy+SURFACE*s;
@@ -9332,11 +9352,44 @@ $('play-now').onclick=()=>{
   canvas.focus();
   playPlucks([392,523.25,659.25],.09,.42,.05);
 };
+// ---- The build world: every toy, no story ----
+let exampleNext=0;
+function startBuilding(){
+  document.body.dataset.build='true';
+  $('build-bar').hidden=false;
+  showClue('Build anything! Everything is free here.',6);
+  const lamp=()=>{const on=String(world.night);if($('build-day').getAttribute('aria-pressed')!==on)$('build-day').setAttribute('aria-pressed',on);};
+  $('build-day').onclick=()=>{setNight(!world.night);lamp();};
+  $('build-rain').onclick=()=>{rainAsked=weather.raining?0:sceneTime+5000;$('rain').onclick();};
+  $('build-example').onclick=showExample;
+  $('build-leave').onclick=()=>{save();location.href=location.pathname;};
+  lamp();
+}
+function showExample(){
+  const {name,say,blocks}=examples[exampleNext%examples.length];
+  releaseControls();toggleToys(false);
+  const a=clearSpot(world.tiles,world.built,player.x-4,exampleWide,COTTAGE,WIDTH);
+  if(a===null){showClue('No clear ground left. Take something away, or start fresh with the pink arrow.',6);return;}
+  exampleNext++;
+  finishStroke();
+  for(const [x,y,id] of blocks)change(wrapX(a+x),COTTAGE-1+y,id,id!==null);
+  finishStroke();
+  // One step to the side of it, on the grass, with all of it in view.
+  Object.assign(player,{x:wrapX(a-.9),y:COTTAGE-1.7,vx:0,vy:0});
+  dingDing=createCompanion(player,world.tiles,litForFox);
+  setView('normal');follow=false;
+  tileSize=Math.max(18,Math.min(46,screenW/(exampleWide+3)));
+  camera.x=nearestX(a+exampleWide/2,player.x);camera.y=COTTAGE-Math.min(4,screenH/tileSize/5);
+  scanWaterToys();light=lighting(world.tiles,world.night,sources,powered);markDirty();
+  showClue(name+': '+say,7);
+  playPlucks([523.25,659.25,783.99],.08,.5,.04);
+}
 // The fresh-start preview link is consumed once, so refresh resumes play.
 if(globalThis.location?.hash==='#fresh'){
   globalThis.history.replaceState(null,'',location.pathname+location.search);
   restartLevel(false,true);
-}else if(firstVisit || !storySeen || globalThis.location?.hash==='#welcome')showWelcome();
+}else if(sandbox)startBuilding();
+else if(firstVisit || !storySeen || globalThis.location?.hash==='#welcome')showWelcome();
 // The first animation timestamp can predate module initialization on reload.
 let previous=null,sceneTime=0;
 function frame(now){

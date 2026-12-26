@@ -1,4 +1,4 @@
-import {WIDTH,wrapX} from './world.js?v=play194';
+import {WIDTH,wrapX,sandbox} from './world.js?v=play196';
 
 // The sky above the hill. Its rows are negative, so nothing in the mine moves
 // and no save changes size. The islands are always the same and never saved.
@@ -33,6 +33,7 @@ export const thick=(isle,x)=>1+Math.min(2,Math.floor(Math.min(x-isle.from,isle.t
 // Negative rows are extra properties of the array. They stay out of loops, copies and saves.
 export function floatSky(tiles){
   for(let y=skyTop;y<0;y++)Object.defineProperty(tiles,y,{value:Array(WIDTH).fill(null),enumerable:false,configurable:true,writable:true});
+  if(sandbox)return tiles; // Only open sky over the build world.
   for(const isle of islands)for(let x=isle.from;x<=isle.to;x++)for(let i=0;i<thick(isle,x);i++)tiles[isle.top+i][wrapX(x)]='cloud';
   for(const [x,y] of puffs)for(const d of [0,1])tiles[y][wrapX(x+d)]='puff';
   return tiles;

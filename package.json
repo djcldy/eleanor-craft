@@ -3,5 +3,5 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "scripts": { "test": "node --test world.test.js simulation.test.js wander.test.js companion.test.js hearts.test.js music.test.js wild.test.js garden.test.js glade.test.js wishes.test.js watersound.test.js houses.test.js ladders.test.js lanterns.test.js wind.test.js sky.test.js supports.test.js rooms.test.js magic.test.js rain.test.js", "start": "python -m http.server 5500" }
+  "scripts": { "test": "node --test world.test.js simulation.test.js wander.test.js companion.test.js hearts.test.js music.test.js wild.test.js garden.test.js glade.test.js wishes.test.js watersound.test.js houses.test.js ladders.test.js lanterns.test.js wind.test.js sky.test.js supports.test.js rooms.test.js build.test.js magic.test.js rain.test.js", "start": "python -m http.server 5500" }
 }

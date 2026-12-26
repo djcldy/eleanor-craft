@@ -1,4 +1,4 @@
-import {WIDTH,wrapX,solid,isLight} from './world.js?v=play194';
+import {WIDTH,wrapX,solid,isLight} from './world.js?v=play196';
 
 // A room becomes what Eleanor puts in it. A bed makes a bedroom, water a bath
 // house, two plants a garden room. The wallpaper and small things around the

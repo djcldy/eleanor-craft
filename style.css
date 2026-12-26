@@ -509,3 +509,14 @@ button:disabled[data-price]::after{filter:saturate(.35)}
 #gem-buy{background:#ffd75c;color:#54236d;box-shadow:0 4px 0 #c08a1e}
 #gem-buy:disabled{opacity:.45}
 #badges[data-shop=true]{box-shadow:inset 0 0 0 3px #ffd75c}
+#welcome .build-link{display:block;width:max-content;max-width:88%;margin:0 auto 10px;padding:10px 20px;border-radius:24px;background:#7a3fc4;color:#fff;font:800 17px/1.25 system-ui;text-decoration:none;border:3px solid #fff;box-shadow:0 3px 0 #4d2586}
+#build-bar{position:absolute;z-index:4;top:max(14px,env(safe-area-inset-top));left:max(14px,env(safe-area-inset-left));display:flex;gap:8px;pointer-events:auto}
+#build-bar[hidden]{display:none}
+#build-bar button{width:54px;height:54px;padding:6px;border-radius:18px;background:#fff3d9;border:3px solid #fff;box-shadow:0 3px 10px #31124844;color:#54236d;font:800 16px system-ui;display:flex;align-items:center;justify-content:center;gap:6px}
+#build-bar svg{width:36px;height:36px;flex:none}
+#build-bar #build-example{width:auto;padding:6px 14px 6px 8px;background:#ffdf65}
+#build-bar button[aria-pressed=true]{background:#c9b8ff}
+[data-build] .score-card,[data-build] #rain,[data-build] #bag-friends,[data-build] #wishes,[data-build] #mission,[data-build] #go-home,[data-build] #story,[data-build] #wander,[data-build] #water-goals,[data-build] #rain-goals,[data-build] #sea-friends,[data-build] #wild-friends,[data-build] #lift-controls{display:none!important}
+@media(max-width:480px){#build-bar{gap:5px}#build-bar button{width:48px;height:48px;border-radius:16px}#build-bar span{display:none}#build-bar #build-example{width:48px;padding:5px}}
+[data-build] #clue{top:84px}
+@media(max-width:640px) and (orientation:portrait){[data-build] #clue{top:138px}}
