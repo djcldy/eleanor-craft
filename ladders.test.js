@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createWorld,WIDTH} from './world.js';
-import {planLadders,unroll} from './ladders.js';
+import {planLadders,unroll,reachBridge} from './ladders.js';
 import {planGlade} from './glade.js';
 import {plantNeeds} from './garden.js';
 
@@ -60,4 +60,15 @@ test('plants grow better under a glass roof',()=>{
   assert.equal(needs('glass').greenhouse,true);
   assert.equal(needs('wood').greenhouse,false);
   assert.ok(needs('glass').target>needs('wood').target);
+});
+
+test('a ladder and a bridge tie together into one rope piece',()=>{
+  const {tiles}=cave([...row(26,56,64,'bridge'),...column(60,26,31,'ladder')]);
+  const cells=planLadders(tiles),top=cells.get(26*WIDTH+60);
+  assert.equal(top.style,'rope');assert.equal(top.tied,true);assert.equal(top.hatch,false);
+  assert.equal(cells.get(28*WIDTH+60).tied,false);
+  const under=cave(row(26,56,64,'bridge')).tiles;
+  assert.deepEqual(reachBridge(under,new Set(),60,29),[28,27,26]);
+  under[28][60]='stone';
+  assert.deepEqual(reachBridge(under,new Set(),60,29),[]);
 });

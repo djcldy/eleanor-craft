@@ -62,12 +62,14 @@ test('every plant draws only finite facets at any age',()=>{
 });
 
 // Open sky and grass on the hill, with a pond two tiles away if asked.
-function hill({pond=true,ground='grass',id='bloom',now=null,roof=false,built=true}={}){
+function hill({pond=true,ground='grass',id='bloom',now=null,roof=false,built=true,rock=null,night=false}={}){
   const world=createWorld(),x=60,y=11,water=new Set();
   for(let j=0;j<=y;j++)for(let c=x-6;c<=x+6;c++)world.tiles[j][c]=null;
   world.tiles[y][x]=id;world.tiles[y+1][x]=ground;
   if(built)world.built[y*WIDTH+x]=true;
   if(roof)world.tiles[4][x]='glass';
+  if(rock){world.tiles[y][x+2]='stone';if(rock==='placed')world.built[y*WIDTH+x+2]=true;}
+  world.night=night;
   if(pond)for(const c of [x+2,x+3,x+4]){world.tiles[y+1][c]=null;water.add((y+1)*WIDTH+c);}
   const light=world.tiles.map(r=>r.map(()=>1)),sources=new Int32Array(world.tiles.length*WIDTH).fill(-1);
   return plantNeeds(world,{light,sources,water,soil:new Set(pond?[(y+1)*WIDTH+x]:[]),now},x,y);
@@ -81,11 +83,27 @@ test('a plant beside an open pond becomes a cypress, taller than anything else',
   const f=createFlower('bloom',true);
   for(let i=0;i<6000;i++)growFlower(f,hill(),.05);
   assert.equal(f.kind,'cypress');
-  assert.ok(f.h>7.5&&f.h<=8.6,'height '+f.h);
+  assert.ok(f.h>9.5&&f.h<=10.6,'height '+f.h);
   assert.ok(hill({id:'plant'}).target<hill({id:'bud'}).target);
 });
 test('a cypress that has taken root stays one when its pond is drained',()=>{
   const dry=hill({pond:false,now:'cypress'});
   assert.equal(dry.kind,'cypress');
   assert.ok(dry.target>=giantHeight);
+});
+
+test('a stone block beside a hill plant grows a cedar, and a pond still wins',()=>{
+  assert.equal(hill({pond:false,rock:'placed'}).kind,'cedar');
+  assert.equal(hill({pond:false,rock:'natural'}).kind,'sunflower');
+  assert.equal(hill({rock:'placed'}).kind,'cypress');
+  assert.equal(hill({pond:false,now:'cedar'}).kind,'cedar'); // It stays when the stone goes.
+  assert.equal(hill({now:'cedar'}).kind,'cedar');
+  const f=createFlower('bloom',true);
+  for(let i=0;i<6000;i++)growFlower(f,hill({pond:false,rock:'placed'}),.05);
+  assert.ok(f.h>7.5,'height '+f.h);
+});
+test('trees keep their height at night',()=>{
+  for(const site of [{},{pond:false,rock:'placed'}]){
+    assert.equal(hill({...site,night:true}).target,hill(site).target);
+  }
 });

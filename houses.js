@@ -1,5 +1,5 @@
-import {WIDTH,SURFACE,liftColumn,wrapX,solid,isLight} from './world.js?v=play172';
-import {joins} from './glade.js?v=play172';
+import {WIDTH,SURFACE,liftColumn,wrapX,solid,isLight,isTree} from './world.js?v=play184';
+import {joins} from './glade.js?v=play184';
 
 // A floor with a roof over it, held up on at least one side, is a home. Doors
 // are optional, so homes can stack: one friend's roof is the next one's floor.
@@ -125,7 +125,7 @@ export function around({tiles,built,flowers={}},house,water=new Set(),gates=[]){
     const id=at(tiles,x,y),k=y*WIDTH+wrapX(x);
     if(water.has(k)&&!solid(id))n.water++;
     if(!built[k])continue;
-    if(plant(id)){n.plants++;if(flowers[k]?.[2]==='cypress'&&flowers[k][0]>=3)n.trees=1;}
+    if(plant(id)){n.plants++;if(isTree(flowers[k]?.[2])&&flowers[k][0]>=3)n.trees=1;}
     else if(isLight(id))n.lamps++;
     else if(id in n)n[id]++;
   }

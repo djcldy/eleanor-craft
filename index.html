@@ -4,7 +4,7 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#39205f">
   <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>Ding Ding &amp; the Deep · Your magical hideaway</title><link rel="icon" href="favicon.ico?v=3" sizes="any"><link rel="icon" type="image/png" href="icon.png?v=3"><link rel="apple-touch-icon" href="icon.png?v=3"><link rel="stylesheet" href="style.css?v=play172">
+  <title>Ding Ding &amp; the Deep · Your magical hideaway</title><link rel="icon" href="favicon.ico?v=3" sizes="any"><link rel="icon" type="image/png" href="icon.png?v=3"><link rel="apple-touch-icon" href="icon.png?v=3"><link rel="stylesheet" href="style.css?v=play184">
 </head>
 <body>
   <main class="game-shell" aria-label="Ding Ding &amp; the Deep game">
@@ -21,6 +21,7 @@
         <div class="score-card"><div class="score-line"><span id="level" aria-live="polite">Level 1</span><button id="rescue-count" aria-label="Friends rescued" aria-controls="album"></button><span id="points">0</span></div>
         <button id="badges" aria-live="polite"></button></div>
         <button id="rain" aria-label="Call the rain" aria-pressed="false"><svg viewBox="0 0 48 48" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><path fill="#fff" stroke="#4d3a9a" stroke-width="3" d="M14 31a8 8 0 0 1-1-16 12 12 0 0 1 23-1 8.500 8.500 0 0 1-1 17z"/><path class="drops" fill="none" stroke="#2f8fe6" stroke-width="4" d="m16 37-2 6m11-6-2 6m11-6-2 6"/></svg></button>
+        <button id="go-home" hidden aria-label="Go home to Level 1"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#ffe29a" stroke="#54236d" stroke-width="3" stroke-linejoin="round" d="M10 22v18h28V22"/><path fill="#ff7bb4" stroke="#54236d" stroke-width="3" stroke-linejoin="round" d="M5 24 24 7l19 17z"/><path fill="#8a4fd0" stroke="#54236d" stroke-width="2.5" stroke-linejoin="round" d="M20 40V29h8v11z"/></svg></button>
         
       </div>
       <div class="sr-only" id="hint" role="status"></div>
@@ -117,6 +118,17 @@
     <div id="digits"><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button><button>6</button><button>7</button><button>8</button><button>9</button></div>
     <button id="math-note" aria-live="polite"></button>
   </dialog>
+  <dialog id="home-ask" aria-labelledby="home-title">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#ffe29a" stroke="#54236d" stroke-width="3" stroke-linejoin="round" d="M10 22v18h28V22"/><path fill="#ff7bb4" stroke="#54236d" stroke-width="3" stroke-linejoin="round" d="M5 24 24 7l19 17z"/><path fill="#8a4fd0" stroke="#54236d" stroke-width="2.5" stroke-linejoin="round" d="M20 40V29h8v11z"/></svg>
+    <h2 id="home-title">Go home?</h2>
+    <div><button id="home-no" aria-label="Stay here">&#10007;</button><button id="home-yes" aria-label="Yes, go home" autofocus>&#10003;</button></div>
+  </dialog>
+  <dialog id="gem-shop" aria-labelledby="gem-title">
+    <svg viewBox="0 0 56 56" aria-hidden="true"><path fill="#ff5b9d" d="M15 9h26l12 15-25 25L3 24z"/><path fill="#ffb3d3" d="M15 9h13l-9 15H3z"/><path fill="#c7307a" d="M37 24h16L28 49z"/><path fill="#ff8dbd" d="M28 9 19 24h18z"/></svg>
+    <h2 id="gem-title">Buy a gem?</h2>
+    <p id="gem-need"></p>
+    <div><button id="gem-find" autofocus>Find it!</button><button id="gem-buy" aria-label="Buy a gem for 500 stars"></button></div>
+  </dialog>
   <dialog id="victory" aria-labelledby="victory-title">
     <div id="confetti" aria-hidden="true"></div>
     <canvas id="heroes" width="64" height="30" aria-hidden="true"></canvas>
@@ -132,14 +144,14 @@
     <p>Your friends fell down the deep, deep hole. Can you bring them home?</p>
     <div id="welcome-friends" aria-hidden="true"></div>
     <div class="card-steps">
-      <span><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#ff5b9d" d="M24 42 5 22v-9l7-6h6l6 6 6-6h6l7 6v9z"/><path fill="#ff9cc6" d="M24 42 5 22v-9l7-6h6l6 6z"/></svg>Find 2 hearts</span>
+      <span><svg viewBox="0 0 56 56" aria-hidden="true"><path fill="#ff5b9d" d="M15 9h26l12 15-25 25L3 24z"/><path fill="#ffb3d3" d="M15 9h13l-9 15H3z"/><path fill="#c7307a" d="M37 24h16L28 49z"/><path fill="#ff8dbd" d="M28 9 19 24h18z"/></svg>Find 2 gems</span>
       <span><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#8a4fd0" d="M8 4h32v40H8z"/><path fill="#ffdc78" d="M13 9h22v35H13z"/><path fill="none" stroke="#8a4fd0" stroke-width="5" d="M24 15v18m-8-7 8 8 8-8"/></svg>Ride down</span>
       <span><svg viewBox="0 0 48 48" aria-hidden="true"><path stroke="#a4623a" stroke-width="6" d="M10 42 32 16"/><path fill="#6fd8ff" d="M12 8q26-6 32 26L30 20z"/></svg>Dig to a friend</span>
     </div>
     <button id="play-now" autofocus>Let's play! <span aria-hidden="true">&#9654;</span></button>
     <details class="water-story"><summary>How to play</summary>
     <div class="first-controls"><b><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#54226d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg></b> Hold to move <b><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#54226d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V3M5 10l7-7 7 7"/></svg></b> Jump <b><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#54226d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 14l7 7 7-7"/></svg></b> Dig</div>
-    <ul class="tips"><li>Tap the pickaxe to swap: pickaxe, brush or free hands.</li><li>Tap a toy you placed again to take it away.</li><li>Dig to collect blocks, then build with them. No blocks left? Stars buy more!</li><li>A floor, a wall and a roof make a home for a friend. Build up and up for a tower!</li><li>Tap the cloud to call the rain! Roofs catch it for ponds, wheels and flowers.</li><li>Friends ask for things to finish their homes. Tap a friend to get the right block, then fill the dotted squares!</li><li>Sleepy? Stand by a bed and tap Sleep. A roof, a light and a plant make it cosy.</li><li>Plant beside a pond for a towering cypress!</li><li>Hang lanterns side by side for a chandelier!</li><li>Magic doorway: a door, glass above it, and a lantern beside it. Make two with the same color light and walk through!</li><li>Rope bridges cross a hole and let the rain fall through.</li><li>Two ladders side by side make stairs. A glass roof makes a greenhouse!</li><li>Bounce on pink bricks for 10 stars!</li><li>Hang colored lanterns in the dark and see what grows.</li><li>Tap the water to play it like a glockenspiel!</li></ul></details>
+    <ul class="tips"><li>High up? Hold jump while you fall and float down under a leaf!</li><li>Put down a wind fan, stand on it and hold jump to fly!</li><li>Tap the pickaxe to swap: pickaxe, brush or free hands.</li><li>Tap a toy you placed again to take it away.</li><li>Dig to collect blocks, then build with them. No blocks left? Stars buy more!</li><li>A floor, a wall and a roof make a home for a friend. Build up and up for a tower!</li><li>Tap the cloud to call the rain! Roofs catch it for ponds, wheels and flowers.</li><li>Friends ask for things to finish their homes. Tap a friend to get the right block, then fill the dotted squares!</li><li>A sleepy Eleanor digs slower, so take a rest! Stand by a bed and tap Sleep. A roof, a light and a plant make it cosy.</li><li>Plant beside a pond for a towering cypress!</li><li>Hang lanterns side by side for a chandelier!</li><li>Magic doorway: a door, glass above it, and a lantern beside it. Make two with the same color light and walk through!</li><li>Rope bridges cross a hole and let the rain fall through.</li><li>Two ladders side by side make stairs. A glass roof makes a greenhouse!</li><li>Bounce on pink bricks for 10 stars!</li><li>Hang colored lanterns in the dark and see what grows.</li><li>Tap the water to play it like a glockenspiel!</li></ul></details>
     <details class="water-story"><summary>The water story and rules</summary>
       <p>Long ago, one little spring filled every pool in the Deep. When the deep hole opened, the old pipes broke and the sea friends were lost. Eleanor can bring the water back!</p>
       <ol><li><b>Water runs down.</b> Pipes carry it wherever you want.</li><li><b>Walk or swim into a pipe</b> to zoom out the other end.</li><li><b>Water pushes!</b> Streams tug, and a burst pool sweeps you away.</li><li><b>Bigger pools bring bigger friends.</b> Ducks like ponds. Whales need a huge sea.</li><li><b>Find the scuba gear</b> on Level 4 to dive.</li><li><b>Meet all 10 sea friends</b> to win 100 stars and become Keeper of the Water.</li></ol></details>
@@ -152,5 +164,19 @@
     <div id="paints"></div>
     <button id="dismiss" aria-label="Close">&#215;</button>
   </dialog>
-  <script type="module" src="game.js?v=play172"></script>
+  <script type="module" src="game.js?v=play184"></script>
+  <script>
+  // If a file went missing or an old copy got mixed in, fetch them all again once.
+  addEventListener('load',function(){setTimeout(async function(){
+    if(window.dingDingReady){try{sessionStorage.removeItem('ding-ding-retry');}catch(e){}return;}
+    var tried=true;
+    try{tried=!!sessionStorage.getItem('ding-ding-retry');sessionStorage.setItem('ding-ding-retry','1');}catch(e){}
+    if(tried){document.body.insertAdjacentHTML('beforeend','<button onclick="location.reload()" style="position:fixed;inset:0;margin:auto;width:260px;height:110px;z-index:99;font:800 22px system-ui;border-radius:24px;background:#ffd75c;color:#54236d">Tap to try again</button>');return;}
+    try{
+      var main=document.querySelector('script[type=module]').src,text=await(await fetch(main,{cache:'reload'})).text();
+      await Promise.all((text.match(/\.\/[a-z]+\.js\?v=\w+/g)||[]).map(function(f){return fetch(f,{cache:'reload'});}));
+    }catch(e){}
+    location.reload();
+  },600);});
+  </script>
 </body></html>

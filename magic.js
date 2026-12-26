@@ -1,4 +1,4 @@
-import {WIDTH,SURFACE,wrapX,solid,isLight} from './world.js?v=play172';
+import {WIDTH,SURFACE,wrapX,solid,isLight} from './world.js?v=play184';
 
 // Glass, openings, ladders and lanterns change each other. Glass above an
 // opening with a lantern close by makes a magic doorway, and doorways of one
@@ -67,11 +67,12 @@ export function planMagic({tiles},arches=[],lamps=new Map(),ladders=new Map(),li
 export const longestBridge=12;
 export function span(tiles,x,y){
   x=wrapX(x);
+  const holds=c=>solid(at(tiles,c,y))||at(tiles,c,y)==='ladder';
   for(const side of [1,-1]){
-    if(!solid(at(tiles,x-side,y)))continue;
+    if(!holds(x-side))continue;
     const cells=[];
     for(let d=1;d<longestBridge;d++){
-      if(solid(at(tiles,x+side*d,y)))return cells;
+      if(holds(x+side*d))return cells;
       if(at(tiles,x+side*d,y)!==null)break;
       cells.push(wrapX(x+side*d));
     }

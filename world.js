@@ -42,17 +42,28 @@ export const prices=Object.freeze({
   // One heart buys a gold block. A rescue buys one lantern of any color.
   plant:1,leaves:2,bark:2,ladder:2,stone:2,painting:0,
   brick:10,ramp:4,plank:5,wheel:5,bed:6,
-  wood:10,spring:10,waterfall:10,prism:10,moon:12,rose:12,
-  glass:15,opal:20,pipe:5,door:5,bridge:4,hive:15,room:40,starry:50
+  wood:10,spring:5,waterfall:5,prism:10,moon:12,rose:12,
+  glass:15,opal:20,pipe:5,door:5,bridge:2,fan:10,hive:15,room:40,starry:50
 });
 // What goes in the bag when a tile is dug up or picked up again.
-export const bagged=id=>({bud:'plant',bloom:'plant',timber:'wood'})[id]||(prices[id]>0&&id!=='room'?id:null);
+export const bagged=id=>({bud:'plant',bloom:'plant',timber:'wood',bridge:'ladder',spring:'pipe',waterfall:'pipe'})[id]||(prices[id]>0&&id!=='room'?id:null);
+// Ladders and rope bridges are one toy, and so are pipes, springs and waterfalls.
+// What an older bag held under the other names joins the toy's own pile.
+const oneRope=bag=>{
+  const out={...bag};
+  for(const [from,to] of [['bridge','ladder'],['spring','pipe'],['waterfall','pipe']]){
+    const n=out[from],m=out[to];
+    delete out[from];
+    if(Number.isInteger(n)&&n>0)out[to]=Math.min(9999,n+(Number.isInteger(m)&&m>0?m:0));
+  }
+  return out;
+};
 export const materials=[
   ['wood','Gold block','#e0b549'],['stone','Stone','#8872c5'],
   ['glass','Glass','#68b7fa'],['brick','Brick','#e581bd'],
-  ['bridge','Rope bridge','#c98a4e'],['bed','Bed','#f082c3'],['lamp','Lantern','#ffd465'],
-  ['plant','Plant','#c17be0'],['ladder','Ladder','#ffc064'],
-  ['plank','Floating wood','#c47746'],['spring','Water spring','#28bbff'],['waterfall','Waterfall','#5fd4ff'],['pipe','Water pipe','#4fc3a1'],['hive','Beehive','#f2b53c'],
+  ['bridge','Rope bridge','#c98a4e'],['bed','Bed','#f082c3'],['fan','Wind fan','#6fdcc8'],['lamp','Lantern','#ffd465'],
+  ['plant','Plant','#c17be0'],['ladder','Ladder and bridge','#ffc064'],
+  ['plank','Floating wood','#c47746'],['spring','Water spring','#28bbff'],['waterfall','Waterfall','#5fd4ff'],['pipe','Water','#4fc3a1'],['hive','Beehive','#f2b53c'],
   ['door','Door','#4fa3a5'],['ramp','Slide','#68b7fa'],['wheel','Wheel','#ef89bd'],
   ['prism','Rainbow brick','#ff89c9'],['moon','Moon brick','#7560cb'],
   ['leaves','Leaves','#d984cd'],['bark','Tree trunk','#aa5870'],
@@ -89,6 +100,8 @@ export const cottageHearts=[starterHeart+1,0];
 treasures.push([49,8]);
 export const liftStops=[COTTAGE,24,35,50,65,88,120,144,HEIGHT];
 export const goals=['brick','plant','wheel','lamp','swim','prism','wheel','lamp'];
+// What one missing gem costs in stars. Finding them is always free.
+export const gemPrice=500;
 export const fares=[2,2,2,2,3,3,3,3];
 export const family=[
   ['mommyFound','Mom',45,23,'#e570ab','#713b55'],
@@ -446,7 +459,8 @@ const waterworks=[
 ];
 // Animals that move into still water, smallest pool first. IDs are save data.
 export const seaFriends=['duck','turtle','penguin','seahorse','jelly','octopus','dolphin','whale','narwhal','lanternfish'];
-export const giantFlowers=['sunflower','palm','peony','moonbell','crystal','kelp','cypress'];
+export const giantFlowers=['sunflower','palm','peony','moonbell','crystal','kelp','cypress','cedar'];
+export const isTree=kind=>kind==='cypress'||kind==='cedar';
 export const wildFriends=['bunny','bird','butterfly','mouse','frog','moth','snail','gecko','beetle','bat'];
 export const wishKeys=['sumiFound','miloFound','dadaFound'];
 export const rainGoals=['pond','steps','light','garden'];
@@ -546,7 +560,7 @@ function discoveries(value={}){
     furnished:Array.isArray(value.furnished)?[...new Set(value.furnished.filter(key=>typeof key==='string'&&/^[a-z]+Found$/.test(key)))]:[],
     favors:Object.fromEntries(Object.entries(value.favors||{}).filter(([key,n])=>/^[a-z]+Found$/.test(key)&&Number.isInteger(n)&&n>=0&&n<=2)),
     plotBuilt:Object.fromEntries(Object.entries(value.plotBuilt||{}).filter(([key,n])=>/^[a-z]+Found$/.test(key)&&Number.isInteger(n)&&n>=0&&n<=12)),
-    bag:Object.fromEntries(Object.entries(value.bag||{}).filter(([id,n])=>bagged(id)===id&&Number.isInteger(n)&&n>0&&n<=9999)),
+    bag:Object.fromEntries(Object.entries(oneRope(value.bag||{})).filter(([id,n])=>bagged(id)===id&&Number.isInteger(n)&&n>0&&n<=9999)),
     plotFloor:Object.fromEntries(Object.entries(value.plotFloor||{}).filter(([key,n])=>/^[a-z]+Found$/.test(key)&&[0,1,2].includes(n))),
     decor:Object.fromEntries(Object.entries(value.decor||{}).filter(([key,n])=>/^[a-z]+Found$/.test(key)&&[0,1,2,3,4].includes(n))),
     seaFriends:seaFriends.filter(id=>Array.isArray(value.seaFriends)&&value.seaFriends.includes(id)),
@@ -557,7 +571,7 @@ function discoveries(value={}){
     // Height, water and kind of every plant that is still standing.
     flowers:Object.fromEntries(Object.entries(value.flowers||{}).filter(([k,f])=>/^\d+$/.test(k)&&
       ['plant','bud','bloom'].includes(value.tiles?.[Math.floor(k/WIDTH)]?.[k%WIDTH])&&Array.isArray(f)&&
-      Number.isFinite(f[0])&&f[0]>=.1&&f[0]<=9&&Number.isFinite(f[1])&&f[1]>=0&&f[1]<=1&&giantFlowers.includes(f[2])).map(([k,f])=>[k,f.slice(0,3)])),
+      Number.isFinite(f[0])&&f[0]>=.1&&f[0]<=12&&Number.isFinite(f[1])&&f[1]>=0&&f[1]<=1&&giantFlowers.includes(f[2])).map(([k,f])=>[k,f.slice(0,3)])),
     villageBuilt:Number.isInteger(value.villageBuilt)?Math.max(0,Math.min(100,value.villageBuilt)):0,
     waterBlooms:Number.isInteger(value.waterBlooms)?Math.max(0,Math.min(3,value.waterBlooms)):0,
     honey:Object.fromEntries(Object.entries(value.honey||{}).filter(([k,n])=>/^\d+$/.test(k)&&

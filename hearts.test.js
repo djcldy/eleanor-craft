@@ -264,7 +264,7 @@ test('every object has a price and a swipe stops at the balance, with a single r
   tick();
   node('view').onclick();
   const items=node('inventory').children;
-  assert.equal(items.length,materials.length);
+  assert.equal(items.length,materials.length-3); // Bridge, spring and waterfall come out of the ladder and water toys.
   for(const item of items){
     const amount=prices[item.dataset.id];
     assert.ok(Number.isInteger(amount)&&amount>0);
@@ -1895,7 +1895,7 @@ test('all four water goals make pipes and springs free',async()=>{
     for(const type of ['pointerdown','pointerup'])
       canvas['on'+type](event(width/2+(33.5-w.player.x-.32)*16,height/2+(deep+8.5-w.player.y-.85)*16,type));
     const saved=readWorld();
-    assert.equal(saved.tiles[deep+8][33],'pipe');
+    assert.equal(saved.tiles[deep+8][33],'waterfall'); // A tap in open air, so the water toy falls.
     assert.equal(saved.points,master?30:25);
   }
 });
@@ -2075,7 +2075,7 @@ test('pressing down in a locked elevator says how many hearts it needs',async()=
   tick(3);
   events.get('keydown')({key:'ArrowDown',preventDefault(){}});
   tick(4);
-  assert.match(node('clue').textContent,/locked\. Find 1 more heart!/);
+  assert.match(node('clue').textContent,/locked\. Find 1 more gem!/);
   assert.ok(Math.abs(readWorld().player.y-w.player.y)<.2);
 });
 
@@ -2197,7 +2197,7 @@ test('new toys arrive level by level',async()=>{
     count.push(node('inventory').children.filter(item=>!item.hidden).length);
   }
   // Every lantern color shares one tile.
-  assert.deepEqual(count,[4,7,9,10]);
+  assert.deepEqual(count,[4,7,9,9]);
 });
 test('blocks come out of the bag first, then cost stars, and go back when taken away',async()=>{
   const {node,canvas,event,width,height,saveWorld,readWorld,tick}=mockGame();
@@ -2330,4 +2330,202 @@ test('holding up in a narrow shaft builds a ladder out, even with no stars',asyn
     if(left)assert.equal(after.points,points-8*prices.ladder);
     else assert.equal(after.points,0);
   }
+});
+
+// A quiet room deep down, with Eleanor at the foot of whatever is built in it.
+async function climbRoom(name,build,x=62.16,y=104.3){
+  const game=mockGame(),w=equippedWorld();
+  w.hearts=8;w.bank=0;w.bag={};
+  for(let r=94;r<112;r++)for(let c=54;c<76;c++)w.tiles[r][c]=r<106?null:'stone';
+  build(w.tiles);
+  w.player={x,y};
+  game.saveWorld(w);
+  await import('./game.js?climb='+name);
+  document.activeElement={tagName:'BODY'};
+  game.tick(5,16);
+  const key=(type,k)=>game.events.get(type)({key:k,preventDefault(){}});
+  return {...game,hold:(k,n)=>{key('keydown',k);game.tick(n,16);key('keyup',k);game.tick(20,16);return game.readWorld().player;}};
+}
+const near=(p,x,y)=>assert.ok(Math.abs(p.x-x)<.1&&Math.abs(p.y-y)<.06,JSON.stringify(p)+' is not '+[x,y]);
+
+test('at the top of a ladder Eleanor climbs onto the next brick, level or one higher, on either side',async()=>{
+  const wall=(tiles,top,from,to)=>{for(let y=100;y<106;y++)tiles[y][62]='ladder';for(let y=top;y<106;y++)for(let x=from;x<to;x++)tiles[y][x]='stone';};
+  near((await climbRoom('right',t=>wall(t,100,63,68))).hold('w',170),63.18,98.3);
+  near((await climbRoom('higher',t=>wall(t,99,63,68))).hold('w',170),63.18,97.3);
+  near((await climbRoom('left',t=>wall(t,100,57,62))).hold('w',170),61.18,98.3);
+});
+
+test('on a free ladder she stands on the top rung, and a staircase leads onto the next brick',async()=>{
+  near((await climbRoom('perch',t=>{for(let y=100;y<106;y++)t[y][62]='ladder';})).hold('w',170),62.16,98.3);
+  near((await climbRoom('stairs',t=>{for(let y=100;y<106;y++){t[y][62]=t[y][63]='ladder';for(let x=64;x<70;x++)t[y][x]='stone';}})).hold('w',330),64.18,98.3);
+});
+
+test('the home button asks first, then brings Eleanor to Level 1 with everything she has',async()=>{
+  const {node,readWorld,tick}=await climbRoom('home',()=>{});
+  const before=readWorld();
+  assert.equal(node('go-home').hidden,false);
+  node('go-home').onclick();
+  assert.equal(node('home-ask').open,true);
+  node('home-no').onclick();tick(3,16);
+  assert.ok(readWorld().player.y>90);
+  node('go-home').onclick();node('home-yes').onclick();tick(5,16);
+  const after=readWorld();
+  assert.ok(after.player.y<12);
+  assert.equal(after.points,before.points);
+  assert.equal(after.hearts,before.hearts);
+  assert.equal(node('go-home').hidden,true);
+});
+
+test('holding jump on a long drop floats down, a short hop stays quick, and no wall is dug on the way',async()=>{
+  const fall=async(name,held,x=62.16)=>{
+    const game=await climbRoom(name,()=>{},x,94.3);
+    if(held)game.events.get('keydown')({key:' ',preventDefault(){}});
+    let frames=0;
+    while(game.readWorld().player.y<104.2&&frames<600){game.tick(1,16);frames++;}
+    return frames;
+  };
+  const drop=await fall('drop',false),glide=await fall('glide',true);
+  assert.ok(glide>drop*2.5,glide+' frames against '+drop);
+  const hop=async(name,frames)=>{
+    const game=await climbRoom(name,()=>{});
+    game.events.get('keydown')({key:' ',preventDefault(){}});
+    game.tick(frames,16);
+    if(frames<9)game.events.get('keyup')({key:' '});
+    let n=frames;
+    while(game.readWorld().player.y<104.29&&n<300){game.tick(1,16);n++;}
+    return n;
+  };
+  assert.ok(Math.abs(await hop('tapHop',5)-await hop('heldHop',10))<4);
+  const game=await climbRoom('glideWall',t=>{for(let y=94;y<106;y++)t[y][64]='stone';},62.16,94.3);
+  for(const k of [' ','d'])game.events.get('keydown')({key:k,preventDefault(){}});
+  game.tick(120,16);
+  assert.ok(game.readWorld().tiles.slice(94,102).every(r=>r[64]==='stone'));
+});
+
+test('wind lifts Eleanor to a ledge only while jump is held, and carries her across a gap',async()=>{
+  const lift=async(name,held)=>{
+    const game=await climbRoom(name,t=>{t[105][62]='fan';for(let y=97;y<106;y++)for(let x=64;x<68;x++)t[y][x]='stone';});
+    if(held)game.events.get('keydown')({key:' ',preventDefault(){}});
+    game.tick(260,16);
+    return game;
+  };
+  assert.ok((await lift('noWind',false)).readWorld().player.y>104);
+  const game=await lift('windUp',true),up=game.readWorld().player.y;
+  assert.ok(up<95.4&&up>93.5,String(up));
+  game.events.get('keydown')({key:'d',preventDefault(){}});game.tick(26,16);
+  game.events.get('keyup')({key:'d'});game.events.get('keyup')({key:' '});game.tick(80,16);
+  near(game.readWorld().player,game.readWorld().player.x,95.3);
+  const side=await climbRoom('windSide',t=>{t[97][60]='stone';t[97][61]='fan';},61.2,95.6);
+  side.events.get('keydown')({key:' ',preventDefault(){}});side.tick(110,16);
+  const p=side.readWorld().player;
+  assert.ok(p.x>66&&p.y<101,JSON.stringify(p));
+});
+
+test('a fan spreads each flower seed to a spot once and no block is dug on the way up',async()=>{
+  const game=await climbRoom('windSeed',t=>{t[105][62]='fan';t[105][61]='bloom';for(let x=54;x<76;x++)if(x!==61&&x!==62)t[106][x]='dirt';t[100][62]='stone';},66.16);
+  game.tick(3600,16);
+  const row=game.readWorld().tiles[105];
+  assert.ok(row.filter(id=>id==='plant'||id==='bud').length>=1,String(row.slice(54,76)));
+  const cap=await climbRoom('windRoof',t=>{t[105][62]='fan';t[100][62]='stone';});
+  cap.events.get('keydown')({key:' ',preventDefault(){}});cap.tick(200,16);
+  assert.equal(cap.readWorld().tiles[100][62],'stone');
+});
+
+test('one rope toy makes a ladder or a bridge from the swipe or the place, at one price',async()=>{
+  const start=async(name,build)=>{
+    const game=await climbRoom(name,build,56.16);
+    const {node,canvas,event,width,height}=game;
+    node('view').onclick();
+    node('inventory').children.find(i=>i.dataset.id==='ladder').onclick();
+    assert.ok(!node('inventory').children.some(i=>i.dataset.id==='bridge'));
+    game.tick(3);
+    const p=game.readWorld().player,at=(x,y,type)=>event(width/2+(x+.5-p.x-.32)*16,height/2+(y+.5-p.y-.85)*16,type);
+    return {...game,swipe:(a,b)=>{canvas.onpointerdown(at(...a,'pointerdown'));if(b)canvas.onpointermove(at(...b,'pointermove'));canvas.onpointerup(at(...(b||a),'pointerup'));return game.readWorld();}};
+  };
+  // A shelf on both sides of a hole four wide.
+  const hole=t=>{for(let y=100;y<106;y++)for(const x of [60,61,66,67])t[y][x]='stone';};
+  const across=await start('ropeSwipe',()=>{});
+  let w=across.swipe([63,102],[67,102]);
+  assert.deepEqual(w.tiles[102].slice(63,68),Array(5).fill('bridge'));
+  w=(await start('ropeUp',()=>{})).swipe([70,102],[70,98]);
+  for(let y=98;y<=102;y++)assert.equal(w.tiles[y][70],'ladder');
+  const tap=await start('ropeTap',hole);
+  assert.deepEqual(tap.swipe([62,100]).tiles[100].slice(62,66),Array(4).fill('bridge'));
+  // Taking either one back fills the same pile.
+  tap.tick(30,16);
+  w=tap.swipe([63,100]);
+  assert.equal(w.tiles[100][63],null);assert.equal(w.bag.ladder,1);assert.equal(w.bag.bridge,undefined);
+  const lower=await start('ropeLow',hole);
+  w=lower.swipe([62,102]);
+  assert.equal(w.tiles[102][62],'ladder');assert.equal(w.tiles[102][63],null);
+  // A ladder begun under a bridge ties on to it above and reaches the floor below.
+  const joined=await start('ropeJoin',t=>{for(let x=60;x<67;x++)t[101][x]='bridge';});
+  w=joined.swipe([63,103]);
+  for(let y=101;y<106;y++)assert.equal(w.tiles[y][63],'ladder','row '+y);
+  // A bridge reaches out to a ladder and stops there.
+  const reach=await start('ropeReach',t=>{for(let y=99;y<106;y++)t[y][66]='ladder';for(let y=101;y<106;y++)for(const x of [60,61])t[y][x]='stone';});
+  w=reach.swipe([62,101]);
+  assert.deepEqual(w.tiles[101].slice(61,67),['stone','bridge','bridge','bridge','bridge','ladder']);
+});
+
+test('Eleanor walks a bridge straight past a ladder that crosses it, and climbs down when asked',async()=>{
+  const build=t=>{for(let x=58;x<72;x++)t[100][x]='bridge';for(let y=100;y<106;y++)t[y][64]='ladder';};
+  const game=await climbRoom('ropeCross',build,60.16,98.3);
+  const p=game.hold('d',90);
+  assert.ok(p.x>66,JSON.stringify(p));assert.ok(Math.abs(p.y-98.3)<.03,JSON.stringify(p));
+  const down=await climbRoom('ropeDown',build,64.16,98.3);
+  assert.ok(Math.abs(down.readWorld().player.y-98.3)<.03);
+  assert.ok(down.hold('s',90).y>101);
+});
+
+test('one water toy makes a pipe, a waterfall or a spring from the swipe or the place',async()=>{
+  const place=async(name,from,to)=>{
+    const game=await climbRoom(name,t=>{for(let x=60;x<72;x++)t[97][x]='stone';},56.16);
+    const {node,canvas,event,width,height}=game;
+    node('view').onclick();
+    assert.ok(!node('inventory').children.some(i=>['spring','waterfall'].includes(i.dataset.id)));
+    node('inventory').children.find(i=>i.dataset.id==='pipe').onclick();
+    game.tick(3);
+    const p=game.readWorld().player,at=(x,y,type)=>event(width/2+(x+.5-p.x-.32)*16,height/2+(y+.5-p.y-.85)*16,type);
+    canvas.onpointerdown(at(...from,'pointerdown'));if(to)canvas.onpointermove(at(...to,'pointermove'));canvas.onpointerup(at(...(to||from),'pointerup'));
+    return game.readWorld().tiles;
+  };
+  assert.equal((await place('waterTop',[64,98]))[98][64],'waterfall');
+  assert.equal((await place('waterFloor',[64,105]))[105][64],'spring');
+  assert.deepEqual((await place('waterSwipe',[64,102],[65,102]))[102].slice(64,66),['pipe','pipe']);
+});
+
+test('a missing gem can be bought for 500 stars, opens the elevator, and never goes below zero',async()=>{
+  const {gemPrice}=await import('./world.js');
+  for(const [points,left,hearts] of [[gemPrice+20,20,1],[gemPrice-1,gemPrice-1,0]]){
+    const {node,saveWorld,readWorld,tick}=mockGame();
+    const w=createWorld();
+    Object.assign(w,{bank:1,points,player:{x:38,y:COTTAGE-1.7}});
+    saveWorld(w);
+    await import('./game.js?gemShop='+points);
+    tick(3);
+    node('badges').onclick();
+    assert.equal(!!node('gem-shop').open,points>=gemPrice);
+    node('gem-buy').onclick();
+    node('gem-buy').onclick(); // A double tap buys only what is needed.
+    tick(3);
+    assert.equal(readWorld().points,left);
+    assert.equal(readWorld().hearts,hearts);
+    assert.equal(readWorld().bank,hearts?0:1);
+  }
+});
+
+test('a sleepy Eleanor needs two hits for each block, and one after a rest',async()=>{
+  const dig=async tired=>{
+    const game=await climbRoom('drowsy'+tired,()=>{});
+    const w=game.readWorld();w.tired=tired;game.saveWorld(w);
+    await import('./game.js?drowsyDig='+tired);
+    game.tick(5,16);
+    game.events.get('keydown')({key:'s',preventDefault(){}});
+    let n=0;
+    while(game.readWorld().tiles[107][62]!==null&&n<300){game.tick(1,16);n++;}
+    return n;
+  };
+  const fresh=await dig(0),sleepy=await dig(1);
+  assert.ok(sleepy>fresh+20&&sleepy<120,sleepy+' frames against '+fresh);
 });

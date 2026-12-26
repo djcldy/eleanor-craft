@@ -1,5 +1,5 @@
-import {WIDTH,SURFACE,liftColumn,wrapX,solid,isLight} from './world.js?v=play172';
-import {villagePlan} from './wild.js?v=play172';
+import {WIDTH,SURFACE,liftColumn,wrapX,solid,isLight,isTree} from './world.js?v=play184';
+import {villagePlan} from './wild.js?v=play184';
 
 // Each friend wishes for a place of their own on the top level. A wish is a
 // short list of parts, shown as pictures. Finding a finished place is enough:
@@ -80,10 +80,10 @@ function pool({tiles,built,water}){
 }
 function tree({tiles,flowers={}}){
   let best=null;
-  // A cypress Eleanor grew is a tree too. Lanterns go right beside it.
+  // A cypress or cedar Eleanor grew is a tree too. Lanterns go right beside it.
   for(const [key,[h,,kind]] of Object.entries(flowers)){
     const x=key%WIDTH,y=Math.floor(key/WIDTH),top=y-Math.floor(h)+1;
-    if(kind!=='cypress'||h<3||!plant(at(tiles,x,y)))continue;
+    if(!isTree(kind)||h<3||!plant(at(tiles,x,y)))continue;
     let lamps=0;
     for(let r=top-1;r<=y;r++)for(const d of [-1,0,1])if(isLight(at(tiles,x+d,r)))lamps++;
     const side=[1,-1,2,-2].find(d=>solid(at(tiles,x+d,y+1))&&!solid(at(tiles,x+d,y))&&!solid(at(tiles,x+d,y-1))&&wrapX(x+d)!==liftColumn);

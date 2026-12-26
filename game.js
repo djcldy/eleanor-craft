@@ -1,21 +1,22 @@
-import {createScreen,solids,project,pixelText} from './glitch.js?v=play172';
-import {visitors,seaLife,visitorAt,waterPush} from './sealife.js?v=play172';
-import {sprites,picture as animalPicture,fishKinds} from './models.js?v=play172';
-import {wildlife,lampAt,habitat,createAnimal,stepAnimal,villagePlan,piecesPerFriend,chance} from './wild.js?v=play172';
-import {planGlade,inGlade,joins,roofHeight,roofTone} from './glade.js?v=play172';
-import {doorSpot,findHouses,settleHomes,plots,frame as doorFrame,extraOf,hasExtra,favors,askList,around,storeys,roofOf,floorOf} from './houses.js?v=play172';
-import {planLadders,unroll} from './ladders.js?v=play172';
-import {planMagic,span} from './magic.js?v=play172';
-import {planLanterns,blend} from './lanterns.js?v=play172';
-import {wishes,wishers,findPlace,wishDone,bedParts,bedSteps,cosyBed,nearestBed,poolSize} from './wishes.js?v=play172';
-import {rainGoals,needsScuba,bagged,seaFriends,waterGoals,scubaSpot,oceanLevel,springSpots,lights,isLight,dams,pixelInkOffset,activeHearts,grantRescue,gifts,giftById,claimHeart,heartMeter,unlockNext,availableHeart,liftColumn,residents,protectedBlock,rescueRoute,fares,prices,goals,stageAt,cottageHearts,meadowHearts,liftStops,depthLimit,artChests,paints,seaFloor,treasures,WIDTH,HEIGHT,SURFACE,COTTAGE,materials,solid,createWorld,validateWorld,overlapsSolid,wrapX} from './world.js?v=play172';
-import {waterSpans,pouringWater,waterLift,soakRock,pondRuns,weatherAt,mineral,gravityFactor,onLadder,beamSupport,springFlow,pipeNetworks,pipeMouths,pipeRoute,pipeDrops,irrigatedSoil,wetGrowth,rainPools,oceanTop,rainGrowth,settleStacks,lighting,makeRoom,digPassage} from './simulation.js?v=play172';
-import {flowers as flowerInfo,flowerKinds,giantHeight,isPlant,plantNeeds,createFlower,growFlower,sculptFlower} from './garden.js?v=play172';
-import {createWanderer,wander} from './wander.js?v=play172';
-import {scout,createCompanion,followPlayer,foxBlocks} from './companion.js?v=play172';
-import {planRain,holdsRain,moveRain} from './rain.js?v=play172';
-import {createWaterSound,plinkNote} from './watersound.js?v=play172';
-import {createMusic,placeFor} from './music.js?v=play172';
+import {createScreen,solids,project,pixelText} from './glitch.js?v=play184';
+import {visitors,seaLife,visitorAt,waterPush} from './sealife.js?v=play184';
+import {sprites,picture as animalPicture,fishKinds} from './models.js?v=play184';
+import {wildlife,lampAt,habitat,createAnimal,stepAnimal,villagePlan,piecesPerFriend,chance} from './wild.js?v=play184';
+import {planGlade,inGlade,joins,roofHeight,roofTone} from './glade.js?v=play184';
+import {doorSpot,findHouses,settleHomes,plots,frame as doorFrame,extraOf,hasExtra,favors,askList,around,storeys,roofOf,floorOf} from './houses.js?v=play184';
+import {planLadders,unroll,reachBridge} from './ladders.js?v=play184';
+import {planMagic,span} from './magic.js?v=play184';
+import {planLanterns,blend} from './lanterns.js?v=play184';
+import {wishes,wishers,findPlace,wishDone,bedParts,bedSteps,cosyBed,nearestBed,poolSize} from './wishes.js?v=play184';
+import {planWind,skyRoof} from './wind.js?v=play184';
+import {isTree,gemPrice,rainGoals,needsScuba,bagged,seaFriends,waterGoals,scubaSpot,oceanLevel,springSpots,lights,isLight,dams,pixelInkOffset,activeHearts,grantRescue,gifts,giftById,claimHeart,heartMeter,unlockNext,availableHeart,liftColumn,residents,protectedBlock,rescueRoute,fares,prices,goals,stageAt,cottageHearts,meadowHearts,liftStops,depthLimit,artChests,paints,seaFloor,treasures,WIDTH,HEIGHT,SURFACE,COTTAGE,materials,solid,createWorld,validateWorld,overlapsSolid,wrapX} from './world.js?v=play184';
+import {waterSpans,pouringWater,waterLift,soakRock,pondRuns,weatherAt,mineral,gravityFactor,onLadder,beamSupport,springFlow,pipeNetworks,pipeMouths,pipeRoute,pipeDrops,irrigatedSoil,wetGrowth,rainPools,oceanTop,rainGrowth,settleStacks,lighting,makeRoom,digPassage} from './simulation.js?v=play184';
+import {flowers as flowerInfo,flowerKinds,giantHeight,isPlant,plantNeeds,createFlower,growFlower,sculptFlower} from './garden.js?v=play184';
+import {createWanderer,wander} from './wander.js?v=play184';
+import {scout,createCompanion,followPlayer,foxBlocks} from './companion.js?v=play184';
+import {planRain,holdsRain,moveRain} from './rain.js?v=play184';
+import {createWaterSound,plinkNote} from './watersound.js?v=play184';
+import {createMusic,placeFor} from './music.js?v=play184';
 const $=id=>document.getElementById(id), canvas=$('game');
 // Everything is drawn on a hidden scene, then shown through one digital screen.
 const scene=document.createElement('canvas'),sceneInk=scene.getContext('2d'),screen2d=createScreen(canvas,scene);
@@ -131,9 +132,9 @@ function zoomBy(delta){
 function resize(){const box=canvas.getBoundingClientRect();screenW=box.width;screenH=box.height;if(initialSize){initialSize=false;setView("start");}else if(viewMode!=="normal")setView(viewMode);canvas.width=Math.round(screenW);canvas.height=Math.round(screenH);sceneScale=0;fitScene();}
 // The screen snaps to 32 pixels a tile, so the hidden scene never needs more
 // detail than that. Drawing it smaller is the biggest saving there is.
-let sceneScale=0,slowFor=0,lite=false;
+let sceneScale=0,slowFor=0,lite=false,tiny=false;
 function fitScene(){
-  const cell=tileSize/32,want=lite?cell>=1?.5:.75:cell>=2?.5:cell>=4/3?.75:1;
+  const cell=tileSize/32,want=tiny?.5:lite?cell>=1?.5:.75:cell>=2?.5:cell>=4/3?.75:1;
   if(sceneScale&&(zoomTransition||pinch||want===sceneScale))return;
   sceneScale=want;
   scene.width=Math.round(screenW*want);scene.height=Math.round(screenH*want);
@@ -142,9 +143,10 @@ function fitScene(){
 }
 // A device that keeps missing frames gets a lighter picture until next time.
 function watchSpeed(ms){
-  if(lite||ms<=0||ms>250)return;
-  slowFor=Math.max(0,slowFor+(ms>27?ms:-ms*2));
-  if(slowFor>3000)lite=true;
+  if(tiny||ms<=0||ms>400)return;
+  // The second step is only for devices that still struggle after the first.
+  slowFor=Math.max(0,slowFor+(ms>(lite?45:27)?ms:-ms*2));
+  if(slowFor>3000){if(lite)tiny=true;lite=true;slowFor=0;}
 }
 new ResizeObserver(resize).observe(canvas);
 function bagPage(page){
@@ -169,24 +171,23 @@ let biking=false,bikeHands=false;
 const handsFree=()=>mode==='hand'||biking;
 const rescueTools={
   mommyFound:['ladder','plant','leaves','bark'],daddyFound:['bike','wheel'],
-  graceFound:['brick','glass'],penelopeFound:['lamp','spring','hive'],
+  graceFound:['brick','glass'],penelopeFound:['lamp','pipe','hive'],
   sumiFound:['prism'],gramaFound:['bed','room'],
   dadaFound:['moon','opal'],banjoFound:['ramp','starry'],piperFound:['rose'],
   miloFound:['plank']
 };
 // The bag starts small. Each new level she opens adds a few more toys.
-const kitByLevel=[['wood','stone','ladder','door','palette'],['bed','glass','bridge'],['lamp','pipe'],['waterfall',...Object.keys(lights).slice(1)]];
+const kitByLevel=[['wood','stone','ladder','door','palette'],['bed','fan','glass'],['lamp','pipe'],[...Object.keys(lights).slice(1)]];
 const inKit=id=>kitByLevel.findIndex(kit=>kit.includes(id));
 const advice={
-  ladder:'Swipe up to build a ladder!',
+  ladder:'Swipe up for a ladder, or across for a bridge!',
   brick:'Jump on a pink brick to bounce!',
   plank:'Put my floating wood in water to make a raft!',
   lamp:'Light a tunnel for Ding Ding!',
   plant:'Give it light, water and room to grow tall. Each light color grows a different plant!',
   bike:'Ride faster on my bike!',
   glass:'Build a glass pool to catch rain. Keep heavy dirt off the glass!',
-  waterfall:'Hang it up high. Water pours out forever!',
-  spring:'Fill a shaft. Let go to float up, or hold down to dive!',
+  pipe:'Swipe for a pipe. Tap a ceiling for a waterfall, or a floor for a spring!',
   hive:'Hang a hive near 3 flowers. Tap it when honey drips!',
   prism:'Use my rainbow brick to build a colourful house!',
   bed:'Tap underground to build a bedroom!',
@@ -215,6 +216,7 @@ function refreshKit(){
   showExtras(false);
 }
 function choose(id){
+  id=toyOf(id);
   if(!unlocked(id))return;
   selected=id;
   if(isLight(id)&&id!==lampPick){lampPick=id;showExtras(false);}
@@ -251,7 +253,7 @@ function setMode(next){
 const pickColors=['#96f5ff','#ffb331','#eb6da8','#9a73ff'];
 const pictures={
  bridge:'<path fill="none" stroke="#8a5a3a" stroke-width="4" d="M3 14q25 14 50 0M3 32q25 14 50 0"/><path stroke="#e6b765" stroke-width="6" d="M8 30v10M18 34v10M28 36v10M38 34v10M48 30v10"/><path stroke="#8a5a3a" stroke-width="3" d="M8 16v14M28 21v14M48 16v14"/>',
- ladder:'<g stroke="#854552" stroke-width="7"><path d="M12 3v50M44 3v50M12 10h32M12 22h32M12 34h32M12 46h32"/></g><path stroke="#ffc556" stroke-width="4" d="M12 3v50M44 3v50M12 10h32M12 22h32M12 34h32M12 46h32"/>',
+ ladder:'<path stroke="#854552" stroke-width="7" d="M7 3v50M25 3v50M7 11h18M7 24h18M7 37h18M7 49h18"/><path stroke="#ffc556" stroke-width="4" d="M7 3v50M25 3v50M7 11h18M7 24h18M7 37h18M7 49h18"/><path fill="none" stroke="#8a5a3a" stroke-width="3" d="M25 8q14 12 29 0M25 24q14 12 29 0"/><path stroke="#e6b765" stroke-width="6" d="M31 22v9M39 25v9M47 22v9"/>',
  door:'<path fill="#e9a94f" stroke="#7a4a1f" stroke-width="3" stroke-linejoin="round" d="M4 43h48v10H4z"/><path fill="#8a5a72" stroke="#4b2d5e" stroke-width="3" stroke-linejoin="round" d="M6 5h16v8H6z"/><path fill="#5b3a6e" opacity=".3" d="M10 13h8v30h-8z"/><path fill="#4fa3a5" stroke="#23505f" stroke-width="3" stroke-linejoin="round" d="M12 12l7-5 30 18-6 9z"/><path fill="#c9f3f5" d="M22 14l3-2 10 6-3 4z"/><circle cx="15" cy="10" r="3.5" fill="#ffe29a" stroke="#4b2d5e" stroke-width="2"/><path fill="none" stroke="#ff8fb3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M28 39q12-1 15-7M37 32l6-1 2 6"/>',
  plank:'<path fill="#b45b40" d="M4 16h48v23H4z"/><path stroke="#ffbe65" stroke-width="6" d="M6 20h44M6 30h44"/><path stroke="#53d8ed" stroke-width="6" d="M2 46h52"/>',
  hive:'<path stroke="#8a5a1f" stroke-width="4" d="M28 2v8"/><path fill="#f2b53c" stroke="#8a5a1f" stroke-width="3" d="M28 8Q46 10 48 30 50 46 40 50H16Q6 46 8 30 10 10 28 8Z"/><path stroke="#c98420" stroke-width="3" d="M12 21h32M9 33h38"/><circle cx="28" cy="40" r="6" fill="#5b3218"/>',
@@ -266,6 +268,7 @@ const pictures={
  painting:'<rect x="4" y="4" width="48" height="48" fill="#db983e"/><rect x="9" y="9" width="38" height="38" fill="#fff3d4"/><circle cx="29" cy="26" r="12" fill="#f15d95"/>',
  ramp:'<path fill="#67bcff" stroke="#6052a3" stroke-width="3" d="M5 48V13L51 48Z"/><circle cx="21" cy="15" r="9" fill="#ff82ba"/>',
  wheel:'<circle cx="28" cy="28" r="21" fill="#ff93c5" stroke="#743f99" stroke-width="5"/><path stroke="#fff4cb" stroke-width="5" d="M28 7v42M7 28h42M13 13l30 30M13 43l30-30"/>',
+ fan:'<path d="M28 28v24M18 52h20" stroke="#8a5a72" stroke-width="5"/><path fill="#ff6fae" d="M28 26V4L44 10z"/><path fill="#ffd45e" d="M28 26h22L44 42z"/><path fill="#5fd6c4" d="M28 26v20L12 42z"/><path fill="#a77bf0" d="M28 26H6L12 10z"/><circle cx="28" cy="26" r="5" fill="#fff4cb"/>',
  prism:'<path stroke="#ef70b8" stroke-width="14" d="M5 14h46"/><path stroke="#ffda62" stroke-width="14" d="M5 28h46"/><path stroke="#69cfff" stroke-width="14" d="M5 42h46"/>',
  moon:'<rect x="4" y="4" width="48" height="48" rx="9" fill="#6942ac"/><path fill="#ffe686" d="M29 10A18 18 0 1 0 46 34Q16 39 29 10"/>',
  wood:'<path fill="#e5b84f" d="M8 7h40v42H8z"/><path d="M8 21h40M8 35h40M19 7v14M37 21v14M23 35v14" stroke="#a97329" stroke-width="2"/>',
@@ -296,8 +299,10 @@ for(const g of gifts){
 for(const [id,[,glow,frame,flame]] of Object.entries(lights).slice(1)){
   pictures[id]=pictures.lamp.replaceAll('#af7f28',frame).replaceAll('#edbd48',glow).replaceAll('#fff3a9',flame).replaceAll('#ffda62',glow);
 }
-const essentials=['wood','stone','glass','door','bed','brick','ladder','bridge','plant','lamp','prism','waterfall','pipe',...Object.keys(lights).slice(1)];
-const drawerItems=[...essentials.map(id=>materials.find(m=>m.id===id)),...materials.filter(m=>!essentials.includes(m.id))];
+// Several tiles can share one toy. The place or the swipe picks which one it makes.
+const toyOf=id=>({bridge:'ladder',spring:'pipe',waterfall:'pipe'})[id]||id;
+const essentials=['wood','stone','glass','door','bed','brick','ladder','fan','plant','lamp','prism','pipe',...Object.keys(lights).slice(1)];
+const drawerItems=[...essentials.map(id=>materials.find(m=>m.id===id)),...materials.filter(m=>!essentials.includes(m.id)&&toyOf(m.id)===m.id)];
 // All the lantern colors share one tile. Tap it again for the next color.
 let lampPick='lamp';
 function nextLamp(){
@@ -632,7 +637,8 @@ function breakSound(count,material){
   source.connect(hits);
   source.start(audio.currentTime);
 }
-let swing=null,landingAge=1,stepAge=1;
+let swing=null,landingAge=1,stepAge=1,stepWay=1;
+const stepTime=.17;
 const chips=[];
 function scatterChips(x,y,color,count){
   if(reducedMotion)return;
@@ -715,7 +721,7 @@ function finishStroke(byFox=false,dug=false){
     if(built && !allRescued() && !stroke.room && !counted.has(key) && world.tiles[y][x]!==old){
       counted.add(key);
       // Whatever she placed goes back in the bag. A plant that only grew is still there.
-      if(!bagged(old)||bagged(old)!==bagged(world.tiles[y][x]))collect(old);
+      if(!bagged(old)||bagged(old)!==bagged(world.tiles[y][x])||toyOf(old)!==old||world.tiles[y][x]&&toyOf(world.tiles[y][x])!==world.tiles[y][x])collect(old);
     }
     if(world.tiles[y][x]===null){
       if(!stroke.room&&!counted.has(key)){
@@ -802,7 +808,8 @@ function rescue(){if(!overlapsSolid(world.tiles,player.x,player.y))return;for(le
 rescue();
 function returnHome(){
   releaseControls();
-  rideTarget=null;
+  rideTarget=pipeRide=vault=null;
+  player.climbing=player.perched=false;
   setExplore(false);
   for(let distance=0;distance<WIDTH/2;distance++){
     for(const x of [liftColumn-distance,liftColumn+distance]){
@@ -817,6 +824,14 @@ function returnHome(){
   hint('Dig some space here before travelling to this level.');
 }
 $('home').onclick=()=>{returnHome();$('help-dialog').close();};
+// The way out when Eleanor is stuck. It asks first, so a stray tap loses nothing.
+$('go-home').onclick=()=>{releaseControls();toggleToys(false);$('home-ask').showModal();};
+$('home-no').onclick=()=>{$('home-ask').close();canvas.focus();};
+$('home-yes').onclick=()=>{$('home-ask').close();returnHome();canvas.focus();playPlucks([392,523.25,659.25],.09,.42,.05);};
+function syncHomeButton(){
+  const hidden=currentFloor()===0||rideTarget!=null||!!pipeRide||!!nap||mode==='draw';
+  if($('go-home').hidden!==hidden)$('go-home').hidden=hidden;
+}
 function updateDayButton(){$('day').textContent=world.night?'☀':'☾';}
 $('day').onclick=()=>{world.night=!world.night;light=lighting(world.tiles,world.night,sources,powered);updateDayButton();markDirty();};updateDayButton();
 $('zoom-in').onclick=()=>zoomBy(6);
@@ -862,6 +877,7 @@ function loadWorld(next){
   drag = pinch = hover = feedback = null;
   history = [];
   paidBlooms.clear();
+  vault=null;gliding=false;fallen=0;seeds.length=0;seeded.clear();windClock=0;foxRide=false;
   stroke = [];
   particles = [];
   player = {...world.player, vx:0, vy:0, grounded:false};
@@ -891,7 +907,7 @@ $('restore').onclick = () => restartLevel(true);
 $('help').onclick=()=>{toggleToys(false);releaseControls();$('help-dialog').showModal();};$('close-help').onclick=()=>{$('help-dialog').close();canvas.focus();};
 $('export').onclick=()=>{world.player={x:wrapX(player.x),y:player.y};const url=URL.createObjectURL(new Blob([JSON.stringify(world)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='ding-ding-and-the-deep-world.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);hint('World exported. Keep this file to bring your hideaway with you.');};
 $('import').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>5000000)throw new Error('That file is too large for a Ding Ding & the Deep world.');const next=validateWorld(JSON.parse(await file.text()));if(!confirm('Replace this world with the imported world? Export your current world first if you want to keep it.'))return;loadWorld(next);save();hint('Welcome back to your hideaway.');}catch(error){hint(error.message);}finally{e.target.value='';}};
-addEventListener('keydown',e=>{if($('victory').open||$('welcome').open||$('lift-math').open||$('studio').open||$('help-dialog').open||['INPUT','TEXTAREA'].includes(document.activeElement.tagName))return;const k=e.key.toLowerCase();if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(k))e.preventDefault();if((e.ctrlKey||e.metaKey)&&k==='z'){e.preventDefault();undo();return;}if(mode==='draw'||e.ctrlKey||e.metaKey||e.altKey)return;keys.add(k);if(/^[1-9]$/.test(k))choose(drawerItems[Number(k)-1].id);});
+addEventListener('keydown',e=>{if($('victory').open||$('welcome').open||$('lift-math').open||$('studio').open||$('help-dialog').open||$('home-ask').open||$('gem-shop').open||['INPUT','TEXTAREA'].includes(document.activeElement.tagName))return;const k=e.key.toLowerCase();if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(k))e.preventDefault();if((e.ctrlKey||e.metaKey)&&k==='z'){e.preventDefault();undo();return;}if(mode==='draw'||e.ctrlKey||e.metaKey||e.altKey)return;keys.add(k);if(/^[1-9]$/.test(k))choose(drawerItems[Number(k)-1].id);});
 addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
 const stick=$('joystick');
 const stickBuffer=20; // Extra touch radius, in CSS pixels.
@@ -1106,7 +1122,7 @@ function takeHeart(id,viewX=camera.x){
     const sy=start.top+screenH/2+(y+.5-camera.y)*tileSize;
     const icon=document.createElement('span');
     icon.className='heart-flight';
-    icon.textContent='\u2665';
+    icon.textContent='\u25c6';
     icon.setAttribute('aria-hidden','true');
     document.body.append(icon);
     const animation=icon.animate([
@@ -1192,7 +1208,7 @@ function tappedAgain(p){
   const x=wrapX(p.x),key=p.y*WIDTH+x,id=world.tiles[p.y]?.[x];
   if(mode!=='build' || drag?.painting || drag?.aim || !world.built[key])return false;
   // Plants grow when tapped, so only a full bloom can be picked.
-  if(selected==='plant'?id!=='bloom':id!==selected)return false;
+  if(selected==='plant'?id!=='bloom':toyOf(id)!==selected)return false;
   return placed.key!==key || digTime-placed.at>.35; // Ignore an accidental double tap.
 }
 // Full hives drip. Tap one in any mode to collect the honey.
@@ -1221,6 +1237,30 @@ function placeDoor(p){
   doorTold={k:spot.y*WIDTH+spot.x,wait:1.6};
   playPlucks([392,523.25],.09,.3,.04);
   burst(p.x,spot.y,'#8fd6cf');markDirty();
+}
+// One rope toy, two shapes. A swipe picks: across for a bridge, up or down for a
+// ladder. A tap looks at the place: the rim of a hole with a far side gets a
+// bridge, a tap beside a ladder or bridge carries it on, anything else a ladder.
+let ropeForced=null;
+function ropeShape(x,y){
+  if(ropeForced)return ropeForced;
+  if(drag?.painting)return drag.axis==='x'?'bridge':'ladder';
+  const at=(c,r)=>world.tiles[r]?.[wrapX(c)]??null;
+  if([at(x,y-1),at(x,y+1)].some(id=>id==='ladder')||at(x,y-1)==='bridge')return 'ladder';
+  if(at(x-1,y)==='bridge'||at(x+1,y)==='bridge')return 'bridge';
+  if([-1,1].some(d=>at(x+d,y)==='ladder')&&!solid(at(x,y+1))&&span(world.tiles,x,y).length)return 'bridge';
+  const rim=[-1,1].some(d=>solid(at(x+d,y))&&!solid(at(x+d,y-1)));
+  return rim&&!solid(at(x,y+1))&&span(world.tiles,x,y).length?'bridge':'ladder';
+}
+// Water works the same way. A swipe lays pipe, and so does a tap that carries a
+// pipe on. A tap on a floor wells up as a spring; anywhere higher it falls.
+function waterShape(x,y){
+  if(ropeForced)return ropeForced;
+  if(drag?.painting)return 'pipe';
+  const at=(c,r)=>world.tiles[r]?.[wrapX(c)]??null;
+  if([[0,-1],[1,0],[0,1],[-1,0]].some(([dx,dy])=>at(x+dx,y+dy)==='pipe'))return 'pipe';
+  if(solid(at(x,y-1))&&!solid(at(x,y+1)))return 'waterfall';
+  return solid(at(x,y+1))?'spring':'waterfall';
 }
 function edit(p,remove){
   if(collectHoney(p))return;
@@ -1298,7 +1338,8 @@ function edit(p,remove){
     burst(p.x,p.y,'#ffdf79');
     return;
   }
-  const column=wrapX(p.x),old=world.tiles[p.y][column],next=remove?null:selected;if(old===next)return;
+  const column=wrapX(p.x),old=world.tiles[p.y][column],next=remove?null:selected==='ladder'?ropeShape(column,p.y):selected==='pipe'?waterShape(column,p.y):selected;if(old===next)return;
+  if(next==='bridge'&&old==='ladder')return; // It ties itself to a ladder in its way.
   if(!remove&&solid(next)&&wrapX(p.x-player.x+1)<1.65&&p.y+1>player.y&&p.y<player.y+1.7){hint('Walk a little to the side, then build here.');return;}
   if(solid(next)&&occupiedByFriend(column,p.y))return;
   if(remove && (old==='stone'||old==='timber')){
@@ -1306,7 +1347,7 @@ function edit(p,remove){
     return;
   }
   // Keep painted routes intact when another stroke crosses them.
-  if(!remove && drag?.painting && (world.built[p.y*WIDTH+column] || old==='wood' || old==='spring' || old==='waterfall'))return;
+  if(!remove && drag?.painting && !(next==='ladder'&&old==='bridge') && (world.built[p.y*WIDTH+column] || old==='wood' || old==='spring' || old==='waterfall'))return;
   // Leave hearts out in the open, however quickly the wall goes up.
   if(!remove&&solid(next)&&treasures.some(([x,y],id)=>x===column&&y===p.y&&availableHeart(world,id)))return;
   if(!remove && !payFor(next,p.y))return;
@@ -1317,12 +1358,18 @@ function edit(p,remove){
       !treasures.some(([x,y],i)=>x===wrapX(column+d)&&y===p.y&&availableHeart(world,i)));
     if(side)change(wrapX(column+side),p.y,'bed',true);
   }
-  if(next==='ladder'&&!drag?.painting)for(const r of unroll(world.tiles,water,column,p.y,depthLimit(world))){
-    if(!payFor('ladder',r))break;
-    change(column,r,'ladder',true);
+  if(next==='ladder'&&!drag?.painting){
+    // Up to the bridge overhead first, then down to the floor.
+    const up=reachBridge(world.tiles,water,column,p.y);
+    const down=unroll(world.tiles,water,column,p.y,depthLimit(world));
+    if(up.length&&!down.length)for(let r=p.y+1;r<depthLimit(world)&&down.length<14&&world.tiles[r][column]===null&&!water.has(r*WIDTH+column);r++)down.push(r);
+    for(const r of [...up,...down]){
+      if(!payFor('ladder',r))break;
+      change(column,r,'ladder',true);
+    }
   }
   if(next==='bridge'&&!drag?.painting)for(const c of span(world.tiles,column,p.y)){
-    if(c===liftColumn||!payFor('bridge',p.y))break;
+    if(c===liftColumn||!payFor('ladder',p.y))break;
     change(c,p.y,'bridge',true);
   }
   if(!remove&&inGlade(p.y))gladeNote(column,p.y);
@@ -1375,7 +1422,7 @@ function aimAllowed(p){
   const x=wrapX(p.x),y=p.y,k=y*WIDTH+x;
   if(y<0 || y>=HEIGHT || y>=depthLimit(world) || (x===liftColumn && y>=COTTAGE-2))return false;
   const old=world.tiles[y][x];
-  if(old===selected || machineTypes.includes(old)||['plant','bud','bloom','rail'].includes(old))return false;
+  if(toyOf(old)===selected || machineTypes.includes(old)||['plant','bud','bloom','rail'].includes(old))return false;
   if(isLight(selected) && (old!==null || water.has(k)))return false;
   if(solid(selected) && (occupiedByFriend(x,y) ||
     (wrapX(x-player.x+1)<1.65&&y+1>player.y&&y<player.y+1.7)))return false;
@@ -1399,8 +1446,11 @@ function aimStamp(p,e){
 }
 // Fill every tile crossed between samples, including a fast swipe's last tile.
 function paintTo(p){
-  // A ladder is one column even when a finger drifts across tile edges.
-  if(!drag.remove && selected==='ladder')p={...p,x:drag.last.x};
+  // A ladder is one column, and a bridge one row, even when a finger drifts across tile edges.
+  if(!drag.remove && selected==='ladder'){
+    drag.axis??='y';
+    p=drag.axis==='x'?{...p,y:drag.last.y}:{...p,x:drag.last.x};
+  }
   if(buildingTouch() && selected!=='ladder'){
     // Keep a slightly wobbly swipe on its row until the finger turns a corner.
     const dx=p.sx-drag.last.sx,dy=p.sy-drag.last.sy;
@@ -1435,6 +1485,7 @@ function paintTo(p){
 }
 function paintStroke(p){
   drag.aim=false;
+  if(selected==='ladder'&&!drag.axis)drag.axis=Math.abs(p.sx-drag.sx)>1.5*Math.abs(p.sy-drag.sy)?'x':'y';
   for(const sample of drag.pending)paintTo(sample);
   drag.pending.length=0;
   paintTo(p);
@@ -1632,7 +1683,7 @@ function earn(n){
   markDirty();
 }
 const goalInfo={
-  pour:['Pour','pipe','Place a pipe so that water runs through it.'],
+  pour:['Pour','pipe','Swipe with the water toy to lay a pipe that water runs through.'],
   spin:['Spin','wheel','Put a wheel in falling water. It makes free light!'],
   bloom:['Bloom','plant','Plant 3 flowers beside water and watch them bloom.'],
   honey:['Honey','hive','Bees need a hive near 3 flowers. Tap it when honey drips!']
@@ -1706,7 +1757,7 @@ function updateRain(dt){
   // Roofs keep running for a while after the shower.
   runoff=weather.raining?Math.min(1,runoff+dt/2):Math.max(0,runoff-dt/10);
   if(rainMaster()&&!weather.raining)weather.rainbow=Math.max(weather.rainbow,(1-weather.cover)*.6);
-  syncRainButton();
+  syncRainButton();syncHomeButton();
   if(runoff<.3||!rainworks.streams.length)return;
   // Every edge has its own note, so a row of roofs plays a small tune.
   if((rainNoteClock-=dt)<=0){
@@ -1724,11 +1775,15 @@ function updateRain(dt){
     const q=beds[Math.floor(Math.random()*beds.length)];
     if(!q)return;
     const x=wrapX(q.x+Math.floor(Math.random()*3)-1),y=q.to-1,k=y*WIDTH+x;
-    if(x===liftColumn||world.tiles[y][x]!==null||!['grass','dirt'].includes(world.tiles[y+1][x])||water.has(k)||glade.rooms.has(k))return;
-    if([...treasures,...artChests].some(([a,b])=>a===x&&b===y))return;
-    world.tiles[y][x]='plant';
-    burst(nearestX(x,camera.x),y,'#80efbd');markDirty();
+    sprout(x,y,k);
   }
+}
+function sprout(x,y,k){
+  if(x===liftColumn||world.tiles[y]?.[x]!==null||!['grass','dirt'].includes(world.tiles[y+1]?.[x])||water.has(k)||glade.rooms.has(k))return false;
+  if([...treasures,...artChests].some(([a,b])=>a===x&&b===y))return false;
+  world.tiles[y][x]='plant';
+  burst(nearestX(x,camera.x),y,'#80efbd');markDirty();
+  return true;
 }
 // One step of the water clock: fill ponds, wind wheels and soak flower beds.
 function catchRain(taken){
@@ -1823,6 +1878,7 @@ function reachWaterGoal(id){
   save();
 }
 function payFor(id,y=HEIGHT-1){
+  id=toyOf(id);
   if(!unlocked(id))return false;
   if(inGlade(y))stroke.glade=true;
   if(freeWater(id)){stroke.creative=true;return true;}
@@ -1895,13 +1951,14 @@ function syncRewards(){
 
   const symbol=ready&&!atDoor()?pictures.rail:ready?
     '<path d="M28 9v36M12 29l16 16 16-16" fill="none" stroke="#492261" stroke-width="8" stroke-linejoin="round"/>':
-    '<path fill="#ff539a" d="M28 48L6 25V12H21L28 19L35 12H50V25Z"/>';
-  // One heart and a number, and only while there are hearts to find.
+    '<path fill="#ff5b9d" d="M15 9h26l12 15-25 25L3 24z"/><path fill="#ffb3d3" d="M15 9h13l-9 15H3z"/><path fill="#c7307a" d="M37 24h16L28 49z"/><path fill="#ff8dbd" d="M28 9 19 24h18z"/>';
+  // One gem and a number, and only while there are gems to find.
   const count=fare&&!ready?filled+'/'+fare:'';
   badge.innerHTML='<svg class="goal-icon'+(ready?' ready':'')+'" viewBox="0 0 56 56" aria-hidden="true">'+symbol+'</svg>'+count;
   badge.hidden=!fare;
   badge.setAttribute('aria-label',ready?(atDoor()?'Ride down, ':'Find the elevator door, ')+'open':
-    'Find a heart, '+filled+' of '+fare+' hearts');
+    'Find a gem, '+filled+' of '+fare+' gems');
+  badge.dataset.shop=String(!ready&&gemsOwed()>0&&world.points>=gemPrice);
   syncShop();
 }
 $('badges').onclick=()=>{
@@ -1909,15 +1966,43 @@ $('badges').onclick=()=>{
   follow=true;
   if(showingDescent){boardLift(1);return;}
   heartGuide=4;
+  if(!gemsOwed())return;
+  if(world.points>=gemPrice)openGemShop();
+  else showClue('Follow the arrow to a gem! Or save '+gemPrice+' stars to buy one.',5);
+};
+// Short of a gem? One can be bought, for a price that makes finding them better.
+const gemsOwed=()=>world.hearts<goals.length&&currentFloor()===world.hearts?Math.max(0,fares[world.hearts]-world.bank):0;
+function openGemShop(){
+  const owed=gemsOwed();
+  if(!owed||rideTarget!=null)return;
+  releaseControls();
+  $('gem-need').textContent='You need '+owed+' more gem'+(owed===1?'':'s')+'.';
+  $('gem-buy').disabled=world.points<gemPrice;
+  $('gem-buy').textContent='\u2605 '+gemPrice;
+  $('gem-shop').showModal();
+}
+$('gem-find').onclick=()=>{$('gem-shop').close();heartGuide=6;canvas.focus();};
+$('gem-buy').onclick=()=>{
+  $('gem-shop').close();
+  canvas.focus();
+  if(!gemsOwed()||world.points<gemPrice)return;
+  world.points-=gemPrice;
+  world.bank++;
+  const opened=checkStage();
+  if(!opened&&needsScuba(world)&&world.bank>=fares[world.hearts])askForScuba();
+  heartSound(opened);
+  burst(player.x+.32,player.y,'#ff69ae');
+  syncRewards();
+  save();
 };
 // Only suggest open squares. Never snap onto an object, friend or hidden heart.
 function extensions(){
   const a=extension;
-  if(!a||a.until<digTime||mode!=='build'||selected!==a.id||rideTarget!=null||
+  if(!a||a.until<digTime||mode!=='build'||selected!==toyOf(a.id)||rideTarget!=null||
      !$('toybox').hidden||world.tiles[a.y][a.x]!==a.id)return [];
   const choices=[];
   for(const [dx,dy] of [[0,-1],[-1,0],[1,0],[0,1]]){
-    if(a.id==='ladder'&&dx)continue;
+    if(a.id==='ladder'&&dx||a.id==='bridge'&&dy)continue;
     const x=wrapX(a.x+dx),y=a.y+dy;
     if(world.tiles[y]?.[x]===null && aimAllowed({x,y}))choices.push({x,y});
   }
@@ -1929,7 +2014,8 @@ function extendAt(p){
   if(world.tiles[p.y]?.[col]!=null && !(extension?.x===col&&extension.y===p.y))return false;
   const choice=extensions().find(cell=>Math.hypot(nearestX(cell.x+.5,x)-x,cell.y+.5-y)<.64);
   if(!choice)return false;
-  edit({x:nearestX(choice.x,camera.x),y:choice.y},false);
+  ropeForced=['ladder','pipe'].includes(toyOf(extension.id))?extension.id:null;
+  try{edit({x:nearestX(choice.x,camera.x),y:choice.y},false);}finally{ropeForced=null;}
   return true;
 }
 function drawExtensions(ox,oy,s){
@@ -2039,7 +2125,7 @@ function gardenTap(p){
 // A tapped plant gets a drink, then says what it still wants.
 function flowerClue(f){
   const name=flowerInfo[f.kind||f.needs.kind].name,{weakest,lit}=f.needs;
-  if(f.h>=(f.kind==='cypress'?6:giantHeight))return name+': as tall as can be!';
+  if(f.h>=(isTree(f.kind)?8:giantHeight))return name+': as tall as can be!';
   if(f.needs.greenhouse&&weakest!=='light'&&lit>=.15)return name+': I love this greenhouse!';
   if(lit<.15)return name+': too dark! Put a lantern near me.';
   if(weakest==='water')return name+': thanks for the drink! I grow best beside water.';
@@ -2094,7 +2180,7 @@ function drawFlower(id,f,x,y,s,seed,t,opening=1){
 function drawGarden(ox,oy,s,t,minX,maxX,minY,maxY){
   for(const [k,f] of flowerBed){
     const x=nearestX(k%WIDTH,camera.x),y=Math.floor(k/WIDTH),id=world.tiles[y][k%WIDTH];
-    if(!isPlant(id)||x<minX-3||x>maxX+3||y<minY-1||y>maxY+9)continue;
+    if(!isPlant(id)||x<minX-3||x>maxX+3||y<minY-1||y>maxY+12)continue;
     const start=flowering.get(k),opening=reducedMotion||start===undefined?1:Math.min(1,.2+(digTime-start)/1.6);
     drawFlower(id,f,ox+(x+.5)*s,oy+(y+1)*s,s,chance(k%WIDTH,y,5),t,opening);
     if(id==='bloom'&&(f.kind==='moonbell'||f.kind==='crystal')&&crystalLamps.length<16)
@@ -2187,7 +2273,7 @@ function guideToFriend(friend){
   heartGuide=needsHearts?7:0;
   friendGuide=local?15:0;
   doorFlash=!local&&!needsHearts?6:0;
-  const action=local?'Find '+friend.name+'!':needsHearts?'Find hearts':level>here?'Ride down':'Ride up';
+  const action=local?'Find '+friend.name+'!':needsHearts?'Find gems':level>here?'Ride down':'Ride up';
   $('clue').textContent=local?action:friend.name+'  '+String.fromCharCode(9733)+'  Level '+(level+1)+'  '+String.fromCharCode(183)+'  '+action;
   clueTime=5;
 }
@@ -2542,8 +2628,9 @@ function drawPlay(ox,oy,s,time){
     ctx.translate(cx,cy);
     // A small cut gem, in the same facets as the hills and lanterns.
     const r=s*.3,p=([a,b])=>[a*r,b*r+(reducedMotion?0:Math.sin(time/900+x)*s*.03)];
-    const edge=[[0,-.45],[.5,-.9],[1,-.4],[.72,.25],[0,1],[-.72,.25],[-1,-.4],[-.5,-.9]];
-    edge.forEach((a,j)=>facet([p([0,.02]),p(a),p(edge[(j+1)%8])],['#f0588f','#e24583','#c93476','#b32a6e','#d23a7c','#ee5a92','#ff8db4','#ff7aa8'][j]));
+    const top=[[-.56,-.78],[.56,-.78]],girdle=[[-1.04,-.2],[-.4,-.2],[.4,-.2],[1.04,-.2]],tip=[0,1.02];
+    [[[top[0],girdle[1],girdle[0]],'#ffb9d8'],[[top[0],[0,-.78],girdle[1]],'#ff93c0'],[[[0,-.78],girdle[2],girdle[1]],'#ffd9ea'],[[[0,-.78],top[1],girdle[2]],'#ff7fb4'],[[top[1],girdle[3],girdle[2]],'#e24a8e'],
+      [[girdle[0],girdle[1],tip],'#ff6fab'],[[girdle[1],girdle[2],tip],'#f2508f'],[[girdle[2],girdle[3],tip],'#bd2f78']].forEach(([points,color])=>facet(points.map(p),color));
     ctx.restore();
     }
   });
@@ -2614,7 +2701,12 @@ function updateBall(dt){
   }else if(afloat){
     motion.vx+=((current.get(ballCell)||0)*3-motion.vx)*Math.min(1,dt*4);
     motion.vy=Math.max(-3,motion.vy-13*dt);
-  }else motion.vy=Math.min(12,motion.vy+19*gravityFactor(world.tiles,ball.x,ball.y)*dt);
+  }else{
+    motion.vy=Math.min(12,motion.vy+19*gravityFactor(world.tiles,ball.x,ball.y)*dt);
+    const w=windAt(ball.x,ball.y);
+    if(w?.dy)motion.vy=Math.max(-5,motion.vy-40*dt);
+    else if(w)motion.vx+=(w.dx*5-motion.vx)*Math.min(1,dt*3);
+  }
   const nextX=wrapX(ball.x+motion.vx*dt);
   if(ballFits(nextX,ball.y)){
     ball.x=nextX;
@@ -3177,7 +3269,7 @@ function askAt(p){
   const needs=needsOf(person),part=nextPart(needs),id=part==='leaves'?'plant':part==='wood'&&!world.bag.wood&&world.bag.stone?'stone':part;
   if(selected===id&&mode==='build')return false;
   person.heart=1.2;person.wait=Math.max(person.wait,2);asked.add(person.key);wishTold=person.key+needs.step;
-  if(id==='spring'||!unlocked(id))setMode(world.hasPick?'dig':'hand');else choose(id);
+  if(id==='spring'||!unlocked(toyOf(id)))setMode(world.hasPick?'dig':'hand');else choose(id);
   playPlucks([523.25,659.25],.08,.3,.035);
   showClue(id==='plant'&&!unlocked('plant')?'Bring Mom home first. She has the plants!':needs.step,9,person);
   return true;
@@ -3430,12 +3522,23 @@ function swingDoors(dt){
   }
 }
 // Planks on two ropes. It hangs a little in the middle and has gaps for rain.
-function drawBridge(px,py,s,x,y){
-  const u=s/16,tied=c=>x!=null&&world.tiles[y]?.[wrapX(c)]==='bridge';
+// A ladder that crosses a bridge carries its planks on, so both sag as one.
+const planked=(c,y)=>{
+  const id=world.tiles[y]?.[wrapX(c)];
+  return id==='bridge'||id==='ladder'&&[-1,1].some(d=>world.tiles[y][wrapX(c+d)]==='bridge');
+};
+function bridgeRun(x,y){
   let a=0,b=0;
-  while(a<14&&tied(x-a-1))a++;
-  while(b<14&&tied(x+b+1))b++;
-  const wide=a+b+1,sag=p=>Math.sin(Math.PI*Math.max(0,Math.min(1,(a+p)/wide)))*Math.min(3,wide*.6)*u+(reducedMotion||x==null?0:Math.sin(sceneTime/900+(x+p)*.8)*u*.4);
+  while(x!=null&&a<14&&planked(x-a-1,y))a++;
+  while(x!=null&&b<14&&planked(x+b+1,y))b++;
+  return [a,b];
+}
+function bridgeSag(x,y,u,[a,b]=bridgeRun(x,y)){
+  const wide=a+b+1;
+  return p=>Math.sin(Math.PI*Math.max(0,Math.min(1,(a+p)/wide)))*Math.min(3,wide*.6)*u+(reducedMotion||x==null?0:Math.sin(sceneTime/900+(x+p)*.8)*u*.4);
+}
+function drawBridge(px,py,s,x,y){
+  const u=s/16,[a,b]=bridgeRun(x,y),sag=bridgeSag(x,y,u,[a,b]);
   for(let i=0;i<8;i++){
     const h=sag(i/8),t=py+h;
     rect(px+i*2*u,t-6.4*u,2*u+.5,u,'#8a5a3a');rect(px+i*2*u,t+3.2*u,2*u+.5,u,'#6a4163');
@@ -3539,7 +3642,18 @@ function drawMagic(ox,oy,s,time,minX,maxX,minY,maxY){
   }
   ctx.restore();
 }
+// The planks run over the ladder's ropes, and both are knotted where they meet.
 function drawLadder(px,py,s,c,x,y){
+  drawRungs(px,py,s,c,x,y);
+  if(!c.tied)return;
+  drawBridge(px,py,s,x,y);
+  const u=s/16,sag=bridgeSag(x,y,u);
+  for(const side of [3.4,11.6]){
+    const h=py+sag((side+.6)/16);
+    rect(px+(side-.9)*u,h-.6*u,3.1*u,4.4*u,'#8a5a3a');rect(px+(side-.4)*u,h-.2*u,2.1*u,1.4*u,'#fff0cb');rect(px+(side-.4)*u,h+1.9*u,2.1*u,1.2*u,'#f3dcb4');
+  }
+}
+function drawRungs(px,py,s,c,x,y){
   const u=s/16,rail='#b07b3c',lit='#e6b765',rung='#ffe3a2';
   if(c.stair!==undefined){
     // Each pair of tiles is one flight, turning at every row.
@@ -3552,11 +3666,13 @@ function drawLadder(px,py,s,c,x,y){
     return;
   }
   if(c.style==='rope'){
-    const sway=r=>reducedMotion?0:Math.sin(sceneTime/900+x*1.7-r*.35)*u*Math.min(2.6,r*.45);
+    // It swings most between its knots and the floor, and keeps still at both.
+    const top=y-c.row,ends=[...c.ties.map(r=>r-top),...(c.pinned?[c.tall]:[])];
+    const sway=r=>reducedMotion?0:Math.sin(sceneTime/900+x*1.7-r*.35)*u*Math.min(2.6,...(c.ties.length?[]:[r*.45]),...ends.map(e=>Math.abs(r-e)*.45));
     const a=sway(c.row),b=sway(c.row+1);
     for(const side of [3.4,11.6])for(let i=0;i<8;i++){const p=i/8;rect(px+side*u+a+(b-a)*p,py+i*2*u,1.3*u,2*u+.5,i%2?'#d9b48a':'#f3dcb4');}
     for(let i=0;i<3;i++){const p=(i+.35)/3,d=a+(b-a)*p;rect(px+3*u+d,py+p*s,10.4*u,2*u,'#c78a4d');rect(px+3*u+d,py+p*s,10.4*u,.8*u,rung);}
-    if(!c.row){rect(px+2*u,py-u*.6,12*u,1.8*u,'#8a5a3a');rect(px+2*u,py-u*.6,12*u,.7*u,lit);}
+    if(!c.row&&!c.tied){rect(px+2*u,py-u*.6,12*u,1.8*u,'#8a5a3a');rect(px+2*u,py-u*.6,12*u,.7*u,lit);}
     if(c.foot)for(const side of [3.4,11.6])rect(px+side*u+b-u*.4,py+s,2*u,1.6*u,'#f3dcb4');
     return;
   }
@@ -3759,6 +3875,7 @@ function drawWish(px,bottom,parts,have,s,time,small=false){
 const dayLength=400;
 let nap=null,bedRest=0,yawn=0,rested=0;
 const sleepy=()=>world.tired>=1;
+let drowsyTold=false;
 let lateNight=0,bestBed=null,bedLook=-9,wokeAt=-99;
 function setNight(on){
   if(world.night===on)return;
@@ -3875,7 +3992,7 @@ function overnight(){
 function wakeUp(){
   const cosy=nap.parts.slice(1).filter(Boolean).length,missing=nap.parts.indexOf(false),{friend,tired}=nap;
   nap=null;wokeAt=digTime;
-  world.tired=0;
+  world.tired=0;drowsyTold=false;
   weatherClock=0;weather=weatherAt(0);
   const news=tired?overnight():'';
   if(world.night){world.night=false;updateDayButton();}
@@ -5120,7 +5237,13 @@ function strikeBlock(x,y,actor=player,distinctHit=false){
   const material=world.tiles[y][x];
   const rock=material==='stone';
   if(!world.hasPick && actor===player)return;
-  const max=material==='timber'?2:actor===dingDing&&!rock?3:1;
+  // A sleepy Eleanor needs one more hit for everything.
+  const drowsy=actor===player&&sleepy();
+  const max=(material==='timber'?2:actor===dingDing&&!rock?3:1)+drowsy;
+  if(drowsy&&!drowsyTold){
+    drowsyTold=true;
+    showClue('Eleanor is sleepy! Digging takes more hits until she sleeps.',6);
+  }
   if(!distinctHit && hit && max>1 && digTime<hit.next)return;
   const power=1;
   const hp=Math.max(0,Math.min(hit?.hp??max,max)-power);
@@ -5207,6 +5330,252 @@ function breakInto(x,y,probe=y){
 // Holding up at the bottom of a narrow shaft builds the ladder out of it. Rungs
 // come from the bag, then cost stars, and are free when she has neither.
 let upHeld=0;
+// Climbing ends on something: she pulls herself over the edge onto the next
+// brick, or stands on the top rung when there is no brick to step onto.
+let vault=null,skyView=0; // 0 stops the view at the roof of the world, 1 lets it rise.
+const ladderAt=(x,y)=>world.tiles[y]?.[wrapX(x)]==='ladder';
+function ladderTop(col){
+  let row=[1.72,1.35,.03].map(d=>Math.floor(player.y+d)).find(y=>ladderAt(col,y));
+  if(row===undefined)return null;
+  while(ladderAt(col,row-1))row--;
+  return row;
+}
+function findLedge(col,top,side){
+  const left=Math.floor(player.x+.32);
+  let away=side;
+  // The far half of a staircase is not the landing.
+  if(ladderAt(col+side,top))away+=side;
+  // A brick level with the top rung, or one higher that she can reach.
+  for(const row of [top,top-1]){
+    const x=left+away+.18,y=row-1.7;
+    if(row<2||!solid(world.tiles[row]?.[wrapX(col+away)])||overlapsSolid(world.tiles,x,y)||overlapsSolid(world.tiles,player.x,y))continue;
+    return {x,y};
+  }
+  return null;
+}
+function startVault(direction){
+  if(vault||rideTarget!=null||pipeRide||inWater(player))return false;
+  const col=wrapX(Math.floor(player.x+.32));
+  if(col===liftColumn||!onLadder(world.tiles,player))return false;
+  const top=ladderTop(col),push=Math.sign(player.vx);
+  if(top===null||player.y>top-1.7+.34||player.y<top-1.7-.3||direction>0||!(direction<0||push&&player.climbing))return false;
+  for(const side of push?[push]:[facing,-facing]){
+    const spot=findLedge(col,top,side);
+    if(!spot)continue;
+    vault={...spot,fromX:player.x,fromY:player.y,age:0,side,time:reducedMotion?.12:.3+.08*Math.max(0,Math.abs(spot.x-player.x)-1)};
+    facing=side;
+    player.climbing=player.perched=false;
+    return true;
+  }
+  return false;
+}
+function advanceVault(dt){
+  vault.age+=dt;
+  const p=Math.min(1,vault.age/vault.time),ease=t=>t*t*(3-2*t);
+  // Up first, then across, so she never cuts through the corner.
+  player.y=vault.fromY+(vault.y-vault.fromY)*ease(Math.min(1,p/.55));
+  player.x=vault.fromX+(vault.x-vault.fromX)*ease(Math.max(0,(p-.4)/.6));
+  player.vx=player.vy=0;
+  player.grounded=true;
+  if(p<1)return;
+  player.x=vault.x;player.y=vault.y;
+  vault=null;
+  scatterChips(player.x+.32,player.y+1.65,'#ffe7b0',4);
+  tapSound('wood',1);
+}
+// Holding jump on a long way down opens a leaf umbrella. Letting go folds it.
+const glideSpeed=2.2;
+let gliding=false,glideAge=0,glideTold=false,fallen=0;
+// Fans make streams of air. An open umbrella rides them, and seeds and petals do too.
+let fans=[],wind={cells:new Map(),streams:[]},windClock=0,seedClock=3,windTold=false,lofted=false,foxRide=false,gustClock=1,chimeAt=0;
+const chimes=new Map();
+const seeds=[],seeded=new Set();
+const windAt=(x,y)=>wind.cells.get(Math.floor(y)*WIDTH+wrapX(Math.floor(x)));
+// Out on the hill a light breeze changes its mind every half minute or so.
+const underSky=(x,y)=>y<SURFACE&&!world.tiles.slice(0,Math.max(0,Math.floor(y))).some(row=>solid(row[wrapX(Math.floor(x))]));
+const breeze=()=>(weather.raining?1.5:.8)*Math.sin(weatherClock*.2);
+function updateWind(dt){
+  if((windClock-=dt)<=0){windClock=.25;wind=planWind(world.tiles,fans,water);}
+  if(!windTold&&clueTime<=0&&rideTarget==null&&!gliding&&windAt(player.x+.32,player.y+1.5)?.dy){
+    windTold=true;showClue('Hold jump in the wind to fly up!',5);
+  }
+  if((gustClock-=dt)<=0){gustClock=1.1;meetWind();}
+  if((seedClock-=dt)<=0){
+    seedClock=5;
+    // One flower beside a stream lets a seed go.
+    const ready=wind.streams.filter(q=>q.length>2&&Math.abs(nearestX(q.x,player.x)-player.x)<30&&Math.abs(q.y-player.y)<24)
+      .flatMap(q=>q.cells.flatMap(k=>[0,-1,1].map(d=>Math.floor(k/WIDTH)*WIDTH+wrapX(k%WIDTH+d)).filter(j=>world.tiles[Math.floor(j/WIDTH)]?.[j%WIDTH]==='bloom').map(()=>k)));
+    const k=ready[Math.floor(Math.random()*ready.length)];
+    if(k!==undefined&&seeds.length<5)seeds.push({x:k%WIDTH+.5,y:Math.floor(k/WIDTH)+.5,drift:(Math.random()<.5?-1:1)*(.7+Math.random()),out:false,age:0});
+  }
+  for(const q of seeds){
+    q.age+=dt;
+    const w=q.out?null:windAt(q.x,q.y);
+    if(w){
+      const x=q.x+w.dx*3.4*dt,y=q.y+w.dy*3.4*dt;
+      if(windAt(x,y)){q.x=wrapX(x);q.y=y;}else q.out=true;
+      continue;
+    }
+    q.out=true;
+    const x=q.x+(q.drift+(underSky(q.x,q.y)?breeze():0))*dt,y=q.y+1.4*dt;
+    if(!solid(world.tiles[Math.floor(q.y)]?.[wrapX(Math.floor(x))]))q.x=wrapX(x);
+    const col=wrapX(Math.floor(q.x)),row=Math.floor(y),k=(row-1)*WIDTH+col;
+    if(row>=depthLimit(world)||water.has(row*WIDTH+col))q.age=99;
+    else if(solid(world.tiles[row]?.[col])){
+      // Each spot is seeded once, so flowers spread without filling the world or paying stars.
+      if(!seeded.has(k)&&sprout(col,row-1,k)){seeded.add(k);paidBlooms.add(k);}
+      q.age=99;
+    }else q.y=y;
+  }
+  for(let i=seeds.length;i--;)if(seeds[i].age>25)seeds.splice(i,1);
+}
+// What stands in the wind, or right beside it, joins in: wheels spin and shine,
+// glass and lanterns chime like bells, and flowers sway.
+function meetWind(){
+  const rung=[];
+  for(const q of wind.streams)for(const k of q.cells){
+    const y=Math.floor(k/WIDTH),x=k-y*WIDTH;
+    if(y<0)break;
+    for(const [dx,dy] of q.dy?[[0,0],[-1,0],[1,0]]:[[0,0],[0,-1],[0,1]]){
+      const c=wrapX(x+dx),r=y+dy,id=world.tiles[r]?.[c],key=r*WIDTH+c;
+      if(id==='wheel')rainCharge.set(key,Math.max(3,rainCharge.get(key)||0));
+      else if(id==='glass'||isLight(id))rung.push(key);
+      else if(isPlant(id)&&flowerBed.has(key))flowerBed.get(key).rustle=1;
+    }
+  }
+  if(!rung.length)return;
+  // One bell at a time, higher ones ringing higher, so a tall stack plays a tune.
+  const near=[...new Set(rung)].filter(k=>Math.abs(nearestX(k%WIDTH,player.x)-player.x)<13&&Math.abs(Math.floor(k/WIDTH)-player.y)<11).sort((a,b)=>b-a);
+  if(!near.length)return;
+  const key=near[chimeAt++%near.length],y=Math.floor(key/WIDTH),scale=[523.25,587.33,659.25,783.99,880,1046.5];
+  chimes.set(key,sceneTime);
+  playPlucks([scale[((-y%6)+6)%6]*(isLight(world.tiles[y][key%WIDTH])?.5:1)],.05,.9,.016);
+}
+function drawChimes(ox,oy,s){
+  for(const [key,at] of chimes){
+    const p=(sceneTime-at)/900;
+    if(p>=1||p<0){chimes.delete(key);continue;}
+    const x=ox+(nearestX(key%WIDTH,camera.x)+.5)*s,y=oy+(Math.floor(key/WIDTH)+.5)*s;
+    ctx.globalAlpha=(1-p)*.8;
+    for(let i=0;i<6;i++){const a=i*Math.PI/3+.3,r=s*(.45+p*.6);star(x+Math.cos(a)*r,y+Math.sin(a)*r,s*.1*(1-p*.5),i%2?'#fff6c9':'#a8f3ff');}
+  }
+  ctx.globalAlpha=1;
+}
+function drawWind(ox,oy,s,time,minX,maxX,minY,maxY){
+  const px=s/32,t=reducedMotion?0:time/1000;
+  for(const q of wind.streams){
+    const cx=nearestX(q.x,camera.x);
+    if(cx+q.length<minX||cx-q.length>maxX||q.y-q.length>maxY||q.y<minY)continue;
+    for(let i=0;i<q.length;i++){
+      const along=(i+t*4.5)%q.length,side=.12+.76*((i*.618)%1),long=(9+i%3*4)*px;
+      ctx.globalAlpha=.62*Math.min(1,along,(q.length-along)*.6);
+      const color=i%3?'#e9fffb':'#9ff3e4';
+      if(q.dy)rect(ox+(cx+side)*s,oy+(q.y+1-along)*s,2*px,long,color);
+      else rect(ox+(cx+(q.dx>0?along:1-along))*s,oy+(q.y+side)*s,long,2*px,color);
+    }
+  }
+  ctx.globalAlpha=1;
+  for(const q of seeds){
+    const x=ox+nearestX(q.x,camera.x)*s,y=oy+q.y*s;
+    rect(x-px,y,2*px,5*px,'#8a5a3a');
+    for(const [a,b] of [[-4,-3],[0,-5],[4,-3],[-2,-1],[2,-1]])rect(x+(a-1)*px,y+b*px,2*px,2*px,'#fffbe6');
+  }
+}
+function drawFan(x,y,s,wx,wy){
+  const q=wx==null?null:wind.streams.find(q=>q.x===wrapX(wx)&&q.y===wy),cx=x+s/2,cy=y+s*.45;
+  if(q?.dx)rect(q.dx>0?x:cx,cy-s*.05,s*.5,s*.1,'#8a5a72');
+  else{rect(cx-s*.05,cy,s*.1,s*.55,'#8a5a72');rect(x+s*.28,y+s*.9,s*.44,s*.1,'#8a5a72');}
+  const turn=q&&!reducedMotion?sceneTime/130:0;
+  ctx.save();ctx.translate(cx,cy);ctx.rotate(turn);
+  for(const color of ['#ff6fae','#ffd45e','#5fd6c4','#a77bf0']){
+    ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,-s*.44);ctx.lineTo(s*.3,-s*.3);ctx.closePath();ctx.fill();
+    ctx.rotate(Math.PI/2);
+  }
+  ctx.restore();
+  oval(cx,cy,s*.09,s*.09,'#fff4cb');
+}
+function rideWind(dt){
+  if(player.grounded||player.climbing||vault||pipeRide||inWater(player)){
+    foxRide=false;
+    dingDing=createCompanion(player,world.tiles,litForFox);
+    return;
+  }
+  // He dangles just under her, or tucks in close where there is no room.
+  const part=Math.min(1,dt*9),x=nearestX(dingDing.x,player.x),low=overlapsSolid(world.tiles,player.x,player.y+.8)?0:.8;
+  dingDing.x=x+(player.x-x)*part;
+  dingDing.y+=(player.y+low-dingDing.y)*part;
+  if(overlapsSolid(world.tiles,dingDing.x,dingDing.y)){dingDing.x=player.x;dingDing.y=player.y;}
+  dingDing.vy=0;dingDing.path=[];dingDing.moving=dingDing.scouting=false;
+  dingDing.direction=facing;
+}
+function dropBelow(){
+  const x=player.x,feet=Math.floor(player.y+1.7);
+  for(let row=feet;row<feet+4;row++)for(const d of [.02,.63]){
+    const col=wrapX(Math.floor(x+d));
+    if(solid(world.tiles[row]?.[col])||water.has(row*WIDTH+col))return row-player.y-1.7;
+  }
+  return 4;
+}
+function updateGlide(dt,held){
+  glideAge+=dt;
+  fallen=player.vy>0&&!player.grounded?fallen+player.vy*dt:0;
+  const falling=player.vy>0&&!player.grounded&&!inWater(player)&&!onBike();
+  // Little hops stay quick: it only opens with a real drop underneath.
+  // Look a little below her feet too, so she stays in the stream while hovering at its top.
+  const near=windAt(player.x+.32,player.y+1.5),under=near?null:windAt(player.x+.32,player.y+2.2),w=near||(under?.dy?under:undefined);
+  const open=held&&(w?!player.grounded&&!inWater(player)&&!onBike():falling&&(gliding||dropBelow()>2));
+  if(open&&!gliding){
+    glideAge=0;glideTold=true;
+    playPlucks([587.33,880],.06,.35,.035);
+    if(!reducedMotion)scatterChips(player.x+.32,player.y-.6,'#8fe3a0',5);
+  }
+  gliding=open;
+  if(!w||!open)lofted=false;
+  if(gliding){
+    if(w){
+      // Rising air slows near its top, so she hovers level with the ledge there.
+      const aim=w.dy?-5.5*Math.min(1,Math.max(0,player.y+1.7-w.top)/1.5):.4;
+      if(player.vy>aim)player.vy=Math.max(aim,player.vy-90*dt);
+      player.vx+=w.dx*4.5;
+      breakingJump=false;windTold=true;
+      if(!lofted)playPlucks([392,523.25,659.25,880],.05,.3,.03);
+      lofted=true;
+      // Ding Ding catches hold too. Left behind, he would dig up through the ledge she lands on.
+      if(!dingDing.waiting&&Math.abs(nearestX(dingDing.x,player.x)-player.x)<5&&Math.abs(dingDing.y-player.y)<8)foxRide=true;
+    }else{
+      player.vy=Math.max(Math.min(player.vy,glideSpeed),player.vy-46*dt);
+      if(underSky(player.x+.32,player.y))player.vx+=breeze();
+    }
+    // The hand is busy, so a held key must be let go before it builds a ladder.
+    upHeld=-9;
+  }else if(!glideTold&&fallen>4&&clueTime<=0){
+    glideTold=true;
+    showClue('Hold jump while you fall to float down!',5);
+  }
+}
+function drawUmbrella(gait){
+  const open=reducedMotion?1:Math.min(1,glideAge/.16),swing=4+(reducedMotion?0:Math.sin(glideAge*3.1)*1.3),w=17*open,top=-50+swing*.3,rim=-41+(1-open)*5;
+  // One hand holds the stalk beside her head, the other floats out for balance.
+  pixelLine(-4,-11,-9,-13,3,'#f64a93');rect(-12,-15,3,3,'#ffdbba');
+  pixelLine(10,-15,10,-33,2,'#7a4a34');pixelLine(10,-33,swing,rim,2,'#7a4a34');
+  pixelLine(4,-11,9,-15,3,'#f64a93');rect(9,-19,3,3,'#ffdbba');
+  // One big leaf: a sunny half, a shaded half, and a pale vein.
+  facet([[swing-w,rim+2],[swing-w*.66,top+4],[swing,top],[swing,rim-1],[swing-w*.5,rim-1]],'#6fd58a');
+  facet([[swing,top],[swing+w*.66,top+4],[swing+w,rim+2],[swing+w*.5,rim-1],[swing,rim-1]],'#3aa36c');
+  facet([[swing-w*.62,top+5],[swing,top],[swing-w*.2,top+4]],'#b9f2a6');
+  for(const k of [-.6,-.3,.3,.6])pixelLine(swing,top+1,swing+w*k,rim-1,1,'#2c8259');
+  rect(Math.round(swing)-1,top-3,2,4,'#7a4a34');
+}
+// Two ladders side by side are a staircase. She walks each flight and turns.
+function stairSpot(y){
+  const x=Math.floor(player.x+.32),col=wrapX(x),feet=y+1.69,row=Math.floor(feet);
+  const c=ladders.get(row*WIDTH+col);
+  if(c?.stair===undefined||!ladderAt(col,row))return null;
+  const left=x-c.stair,first=ladders.get(row*WIDTH+wrapX(left));
+  if(!first)return null;
+  const p=1-(feet-row),across=(first.row%2===0?p:1-p)*2;
+  return left+Math.max(.02,Math.min(1.34,across-.32));
+}
 function shaftRow(col,y){
   const wall=dir=>[1,2].some(d=>solid(world.tiles[y]?.[wrapX(col+dir*d)]));
   return y>SURFACE && y<depthLimit(world) && wall(-1) && wall(1);
@@ -5228,7 +5597,7 @@ function climbOut(dt,wanted){
 function update(dt){
   glitchPower*=Math.exp(-dt*5.5);
   if(glitchPower<.03)glitchPower=0;
-  if($('victory').open || $('welcome').open || !$('toybox').hidden || $('lift-math').open || $('studio').open || $('help-dialog').open || document.hidden) return;
+  if($('victory').open || $('welcome').open || !$('toybox').hidden || $('lift-math').open || $('studio').open || $('help-dialog').open || $('home-ask').open || $('gem-shop').open || document.hidden) return;
   if(activeWorld!==world)startPlay();
   if(mode==='draw')return;
   if(victoryDelay>0 && rideTarget==null && !drag){
@@ -5334,7 +5703,7 @@ function update(dt){
   const owed=(fares[world.hearts]||0)-world.bank;
   if(direction>0&&rideTarget==null&&owed>0&&world.hearts<goals.length&&currentFloor()===world.hearts&&clueTime<=0&&
       Math.abs(player.y+1.7-liftStops[world.hearts])<.2&&Math.abs(nearestX(liftColumn+.16,player.x)-player.x)<.6)
-    showClue('The elevator is locked. Find '+owed+' more heart'+(owed===1?'':'s')+'!',4);
+    showClue('The elevator is locked. Find '+owed+' more gem'+(owed===1?'':'s')+(world.points>=gemPrice?', or tap the gem to buy one!':'!'),4);
   doorFlash=Math.max(0,doorFlash-dt);
   heartGuide=Math.max(0,heartGuide-dt);
   friendGuide=Math.max(0,friendGuide-dt);
@@ -5348,13 +5717,17 @@ function update(dt){
   edgeGrace=player.grounded && player.vy>=0 ? .12 : Math.max(0,edgeGrace-dt);
   jumpHeld=jump;
   jumpBuffer=pressed ? .22 : Math.max(0,jumpBuffer-dt);
-  climbOut(dt,direction<0 && !leap && !keys.has(' ') && jumpFinger===null && !player.vx && !operating);
-  const climbing=!leap && rideTarget==null && !operating && onLadder(world.tiles,player) && (direction!==0||player.climbing);
-  if(!climbing || player.vx)player.climbing=false;
+  if(!operating)startVault(direction);
+  climbOut(dt,!vault && direction<0 && !leap && !keys.has(' ') && jumpFinger===null && !player.vx && !operating);
+  // From the top rung a fresh press jumps, as it would from the ground.
+  const climbing=!leap && !vault && rideTarget==null && !operating && onLadder(world.tiles,player) && (direction!==0||player.climbing) && !(player.perched&&pressed);
+  if(!climbing || player.vx)player.climbing=player.perched=false;
   if(rideTarget!=null || operating || climbing || inWater(player))jumpBuffer=edgeGrace=0;
   if(rideTarget!=null || inWater(player) || player.vy>=0)breakingJump=false;
   pipeRest=Math.max(0,pipeRest-dt);
-  if(pipeRide)advancePipe(dt);
+  if(vault||pipeRide||rideTarget!=null||climbing||inWater(player)){gliding=false;fallen=0;}
+  if(vault)advanceVault(dt);
+  else if(pipeRide)advancePipe(dt);
   else if(rideTarget==null && !boarding && !operating && manual && enterPipe(Math.sign(player.vx),vertical)){
     // The ride starts on the next frame.
   }else if(rideTarget!=null){
@@ -5396,9 +5769,16 @@ function update(dt){
       callLift(dir);
     }
   }else if(climbing&&!player.vx){
-    const center=Math.floor(player.x+.32)+.16;
-    if(!overlapsSolid(world.tiles,center,player.y))player.x=center;
-    const next=Math.max(0,Math.min(bottom,player.y+direction*3.3*dt));
+    const flight=stairSpot(player.y),center=flight??Math.floor(player.x+.32)+.16;
+    const reach=flight===null?1:5.4*dt/Math.max(.001,Math.abs(center-player.x));
+    const across=player.x+(center-player.x)*Math.min(1,reach);
+    if(!overlapsSolid(world.tiles,across,player.y))player.x=across;
+    // On stairs she reaches the foot of the flight before going up it.
+    const speed=flight===null?3.3:Math.abs(center-player.x)>.3?0:2.1;
+    let next=Math.max(0,Math.min(bottom,player.y+direction*speed*dt));
+    const top=ladderTop(wrapX(Math.floor(player.x+.32)));
+    if(direction<=0&&top!==null&&player.y>=top-1.7-.02)next=Math.max(next,top-1.7);
+    player.perched=direction<=0&&top!==null&&Math.abs(next-(top-1.7))<.02;
     if(direction>0 && player.y<bottom && !handsFree())digBelow(next);
     if(!overlapsSolid(world.tiles,player.x,next))player.y=next;
     player.vy=0;
@@ -5412,6 +5792,8 @@ function update(dt){
   const landing=liftStops[currentFloor()]-1.7;
   const platform=()=>platformAt(player);
   player.vy=fallSpeed(player,dt);
+  updateGlide(dt,!auto.jump&&(jump||jumpFinger!==null));
+  if(gliding)player.vx*=1.12;
   if((jumpBuffer>0||auto.jump) && (player.grounded || (leap&&edgeGrace>0) || overlapsSolid(world.tiles,player.x,player.y+.04) ||
       (platform() && Math.abs(player.y-landing)<.04))){
     breakingJump=jumpBuffer>0;
@@ -5431,14 +5813,23 @@ function update(dt){
        !overlapsSolid(world.tiles,player.x,top) && !overlapsSolid(world.tiles,nx,top)){
       player.y=top;
       player.vy=0;
-      stepAge=0;
+      stepAge=0;stepWay=1;
+    }else{
+      // Down one step at a time, without a little fall at every edge.
+      const down=Math.round(player.y+1.7)+1-1.7,below=[.02,.63].map(d=>world.tiles[Math.round(down+1.7)]?.[wrapX(Math.floor(nx+d))]);
+      if(Math.abs(down-1-player.y)<.04 && !pressed && down<bottom && wrapX(Math.floor(nx+.32))!==liftColumn && !platformAt(player) &&
+         !overlapsSolid(world.tiles,nx,player.y+.05) && !overlapsSolid(world.tiles,nx,down) && below.every(solid) &&
+         !below.some(id=>id==='brick'||id==='rose') && !water.has(Math.floor(down+1.5)*WIDTH+wrapX(Math.floor(nx+.32))) && !onLadder(world.tiles,player)){
+        player.y=down;
+        stepAge=0;stepWay=-1;
+      }
     }
   }
-  if(manual && player.vx!==0 && (player.grounded||player.vy<3))breakInto(nx,player.y); // A fall never chews the edge of a hole.
+  if(manual && player.vx!==0 && (player.grounded||player.vy<3) && !gliding)breakInto(nx,player.y); // A fall never chews the edge of a hole.
   if(!overlapsSolid(world.tiles,nx,player.y))player.x=nx;
   const digging=!handsFree() && direction===1 && !player.vx && !operating && !platform();
   if(digging)player.vy=Math.min(5,player.vy);
-  const ny=Math.min(bottom,Math.max(0,player.y+player.vy*dt));
+  const ny=Math.min(bottom,Math.max(gliding||player.y<0?skyRoof:0,player.y+player.vy*dt));
   const rising=!handsFree() && breakingJump && player.vy<0;
   if(rising){
     // Reach just above the head, without moving Eleanor into the ceiling.
@@ -5453,7 +5844,13 @@ function update(dt){
   if(rising)breakInto(player.x,ny);
   else if(digging && player.vy>0 && player.y<bottom)digBelow(ny);
   if(digging && ny>=bottom && world.hearts<goals.length)gateFlash=1.5;
+  const fromFeet=player.y+1.7;
   settleActor(player,ny,landing);
+  // Where a ladder meets a bridge the planks carry on, until she asks to go down.
+  const crossing=Math.floor(player.y+1.7),plank=wrapX(Math.floor(player.x+.32));
+  if(!direction&&player.vy>=0&&!player.grounded&&fromFeet<=crossing+.02&&ladderAt(plank,crossing)&&[-1,1].some(d=>world.tiles[crossing][wrapX(plank+d)]==='bridge')&&!overlapsSolid(world.tiles,player.x,crossing-1.7)){
+    player.y=crossing-1.7;player.vy=0;player.grounded=true;
+  }
   }
   if(player.y>=bottom){
     player.y=bottom;
@@ -5480,7 +5877,9 @@ function update(dt){
     }
   }
   if(manual)follow=true;
-  if(follow){const spot=pipeRide&&pipeSpot(pipeRide.d),targetX=spot?spot.x:player.x+.3,targetY=spot?spot.y:player.y+.85;camera.x+=(targetX-camera.x)*Math.min(1,dt*4);camera.y+=(targetY-camera.y)*Math.min(1,dt*4);}
+  const soaring=follow&&tileSize>=24&&rideTarget==null&&player.y<SURFACE-3.5&&(gliding||player.y<SURFACE-5.5);
+  skyView+=((soaring?1:0)-skyView)*Math.min(1,dt*3);
+  if(follow){const spot=pipeRide&&pipeSpot(pipeRide.d),targetX=spot?spot.x:player.x+.3,targetY=spot?spot.y:player.y+.85-(gliding?Math.max(-1.2,Math.min(1.6,-player.vy*.3)):0);camera.x+=(targetX-camera.x)*Math.min(1,dt*4);camera.y+=(targetY-camera.y)*Math.min(1,dt*(gliding?8:4));}
   if(Math.abs(oldX-player.x)+Math.abs(oldY-player.y)>.001)dirty=true;
   updateFamily(dt);
   if(liftMath.open)return;
@@ -5499,6 +5898,7 @@ function update(dt){
       scatterChips(dingDing.x+.3,dingDing.y+1,'#78eaff',10);
     }
     foxWet=wet;
+    if(foxRide){rideWind(dt);return;}
     const looseBall=pounceDelay<=0 && Math.abs(motion.vx)<1 ? world.ball : null;
     gravityStep(dingDing,dt);
     if(dingDing.grounded)scout(dingDing,player,world.tiles,dt,Math.random,looseBall,litForFox);
@@ -5800,7 +6200,10 @@ function drawClimber(x,y,s){
   ctx.restore();
 }
 function ellieSprite(x,y,s,time){
-  if(player.climbing&&rideTarget==null){drawClimber(x,y,s);return;}
+  const over=vault&&!reducedMotion?vault.age/vault.time:1;
+  if(over<.45||player.climbing&&!player.perched&&rideTarget==null&&stairSpot(player.y)===null){drawClimber(x,y,s);return;}
+  // How far she still has to straighten up after pulling herself over an edge.
+  const rise=over<1?(1-over)/.55:0,stepping=!reducedMotion&&stepAge<stepTime?1-stepAge/stepTime:0;
   const ride=onBike(),wet=inWater(player);
   const u=s/(ride?18:14.5);
   const moving=running&&!reducedMotion&&!wet;
@@ -5809,7 +6212,7 @@ function ellieSprite(x,y,s,time){
   const gait=moving?Math.sin(stride):0;
 
   const recoil=swing&&!reducedMotion?Math.sin(Math.PI*swing.age/.27):0;
-  const crouch=landingAge<.18?Math.sin(Math.PI*landingAge/.18):0;
+  const crouch=Math.max(rise*1.7,landingAge<.18?Math.sin(Math.PI*landingAge/.18):0);
   const phase=travelled*2*Math.PI/4.5;
   const blink=!reducedMotion&&time%4800>4650;
   const rows=blink?elliePixels.map((row,i)=>[9,11].includes(i)?row.replace(/[wk]{3}/g,'fff'):row):elliePixels;
@@ -5824,10 +6227,11 @@ function ellieSprite(x,y,s,time){
   }else{
     const breath=!reducedMotion&&!moving&&!airborne&&rideTarget==null?.62*Math.sin(time/490):0;
     torsoY+=Math.round(breath+crouch*2.6+recoil*1.5-(moving?1.6*Math.abs(gait):0));
-    torsoX=(moving?1:0)+Math.round(recoil*1.5);
+    torsoX=(moving?1:0)+Math.round(recoil*1.5+rise*3+(stepWay>0?stepping*1.6:0));
     for(const side of [-1,1]){
-      const reach=airborne?side*(player.vy<0?5:3):moving?side*gait*6:side*3;
-      const lift=airborne?(player.vy<0?(side<0?5:2):.5):moving?Math.max(0,side*Math.cos(stride))*4:0;
+      const front=side*(gait||1)>0;
+      const reach=rise?(side>0?6:-3):gliding?side*2-3+(reducedMotion?0:Math.sin(glideAge*4+side)*1.4):airborne?side*(player.vy<0?5:3):moving?side*gait*6:side*3;
+      const lift=rise?(side>0?rise*7:0):stepping&&front&&!airborne?2+stepping*(stepWay>0?6:2):airborne?(player.vy<0?(side<0?5:2):.5):moving?Math.max(0,side*Math.cos(stride))*4:0;
       const hip=side*2,knee=hip+reach*.45+lift*.65;
       const footY=-2-lift;
       pixelLine(hip,torsoY+22,knee,-5-lift*.7,3,'#65349c');
@@ -5857,12 +6261,15 @@ function ellieSprite(x,y,s,time){
     pixelLine(-4,-11,-8,-10,3,'#f64a93');
     pixelLine(-8,-10,-9+wave,-15,3,'#ff89ae');
     rect(-10+wave,-17,3,3,'#ffd8b0');
+  }else if(gliding){
+    // Both hands are on the umbrella.
   }else if(moving||airborne){
     const hand=airborne?(player.vy<0?7:-5):-6*gait;
     pixelLine(-3,torsoY+17,hand-2,torsoY+20,3,'#f64a93');
     pixelLine(hand-2,torsoY+20,hand,torsoY+18,2,'#ffdbba');
   }
-  if(rideTarget==null&&!ride)heldTool(Math.round(gait+recoil));
+  if(gliding)drawUmbrella(gait);
+  else if(rideTarget==null&&!ride)heldTool(Math.round(gait+recoil));
   ctx.restore();
 }
 // Each level's darkness leans toward its own light.
@@ -5985,6 +6392,7 @@ function block(id,x,y,s,wx,wy){
     return;
   }
   if(id==='bridge'){drawBridge(x,y,s,wx,wy);return;}
+  if(id==='fan'){drawFan(x,y,s,wx,wy);return;}
   if(id==='hive'){
     const honey=world.honey[wy*WIDTH+wx]||0;
     rect(x+s*.47,y,s*.06,s*.16,'#8a5a1f');
@@ -6230,14 +6638,14 @@ function drawDoors(ox,oy,s,time){
         star(0,-18,active?4.7+pulse*.55:4,gold);
       }
       if(floor===world.hearts&&fare){
-        // One lamp per heart. They light up as the fare is collected.
+        // One lamp per gem. They light up as the fare is collected.
         const {filled}=heartMeter(world,floor),step=Math.min(8,42/fare);
         rect(-step*fare/2-2,-72,step*fare+4,10,'#2a1a40');
         for(let i=0;i<fare;i++){
           const cx=(i-(fare-1)/2)*step,on=i<filled,ink=on?'#ff5b9d':'#5b4a78';
           if(on)oval(cx,-67,4.4,4.4,'#ff5b9d44');
-          rect(cx-2.5,-69.5,2,2,ink);rect(cx+.5,-69.5,2,2,ink);rect(cx-2.5,-68,5,2,ink);rect(cx-1.5,-66,3,1.2,ink);rect(cx-.6,-65,1.2,1.2,ink);
-          if(on)rect(cx-2,-69,1,1,'#ffd9ea');
+          rect(cx-1.5,-69.8,3,1.2,ink);rect(cx-2.7,-68.6,5.4,1.6,ink);rect(cx-1.7,-67,3.4,1.3,ink);rect(cx-.7,-65.7,1.4,1.3,ink);
+          if(on)rect(cx-1.6,-69.4,1.3,1,'#ffd9ea');
         }
       }
       // A barred hatch closes the shaft until the next level is paid for.
@@ -6339,8 +6747,8 @@ function updateWild(dt){
     for(const k of grown.keys())if(!plants.has(k))grown.delete(k);
     for(const k of plants.keys())if(!grown.has(k))grown.set(k,wildFresh?1:0);
     perches=found.homes.filter(h=>h.kind==='bird');
-    // Tall cypresses make good lookouts.
-    for(const [k,f] of flowerBed)if(f.kind==='cypress'&&f.h>2.5)perches.push({x:k%WIDTH,y:Math.floor(k/WIDTH)+.3-f.h});
+    // Tall trees make good lookouts.
+    for(const [k,f] of flowerBed)if(isTree(f.kind)&&f.h>2.5)perches.push({x:k%WIDTH,y:Math.floor(k/WIDTH)+.3-f.h});
     // New rooftops are the best seats on the hill.
     for(const c of glade.caps)if(c.y<SURFACE&&(c.kind==='roof'||c.kind==='canopy'))perches.push({x:c.x+c.w/2-.5,y:c.y-.9-roofHeight(c)},{x:c.x+c.w/2-.5,y:c.y-.9-roofHeight(c)});
     const homes=new Set();
@@ -6600,12 +7008,12 @@ function turnWheels(){
     for(const k of turning)powered.add(k);
     light=lighting(world.tiles,world.night,sources,powered);
   }
-  if(turning.some(k=>world.built[k]))reachWaterGoal('spin');
+  if(turning.some(k=>world.built[k]&&(current.has(k)||rainCharge.get(k)>3)))reachWaterGoal('spin'); // Wind turns wheels too, but only water counts here.
   if([...wetPipes].some(k=>world.built[k]))reachWaterGoal('pour');
 }
 function scanWaterToys(){
-  springs=[];floats=[];hives=[];
-  world.tiles.forEach((row,y)=>row.forEach((id,x)=>{if(id==='hive')hives.push(y*WIDTH+x);}));
+  springs=[];floats=[];hives=[];fans=[];windClock=0;
+  world.tiles.forEach((row,y)=>row.forEach((id,x)=>{if(id==='hive')hives.push(y*WIDTH+x);else if(id==='fan')fans.push(y*WIDTH+x);}));
   for(const [x,y] of springSpots){
     const pool=y*WIDTH+x;
     if(world.tiles[y][x]==='spring'&&!world.built[pool])springs.push(pool);
@@ -6856,6 +7264,7 @@ function updateAdventure(dt){
     }
   });
   tendGarden(dt);
+  updateWind(dt);
   updateWild(dt);
   easeWater(dt);
   waterClock+=dt;
@@ -6961,10 +7370,21 @@ function updateAdventure(dt){
 
 // One shadow sample per tile, interpolated at display resolution.
 const shadeMap=document.createElement('canvas'),shade=shadeMap.getContext('2d');
+let shadeFor={};
 function drawShadows(ox,oy,s,minX,maxX,minY,maxY){
   if(maxY<SURFACE)return;
   const left=minX-1,top=Math.max(SURFACE-1,minY-1);
   const width=maxX-minX+3,height=maxY-top+2;
+  const paint=()=>{
+    ctx.save();
+    ctx.imageSmoothingEnabled=true;
+    ctx.drawImage(shadeMap,ox+left*s,oy+top*s,width*s,height*s);
+    ctx.restore();
+  };
+  // From far away the shadows can be a few frames old without anyone noticing.
+  const mark=[left,top,width,height,world.night].join();
+  if(s<24&&shadeFor.light===light&&shadeFor.mark===mark&&sceneTime>=shadeFor.at&&sceneTime-shadeFor.at<140){paint();return;}
+  shadeFor={light,mark,at:sceneTime};
   if(shadeMap.width!==width)shadeMap.width=width;
   if(shadeMap.height!==height)shadeMap.height=height;
   shade.clearRect(0,0,width,height);
@@ -6994,10 +7414,7 @@ function drawShadows(ox,oy,s,minX,maxX,minY,maxY){
       shade.fillRect(i,j,1,1);
     }
   }
-  ctx.save();
-  ctx.imageSmoothingEnabled=true;
-  ctx.drawImage(shadeMap,ox+left*s,oy+top*s,width*s,height*s);
-  ctx.restore();
+  paint();
 }
 
 function drawRain(ox,oy,s,t,minX,maxX){
@@ -7088,12 +7505,14 @@ function mixedAt(source,x,y){
   return color;
 }
 function drawLighting(ox,oy,s,time,minX,maxX,minY,maxY){
-  const left=minX-1,top=minY-1,w=maxX-minX+3,h=maxY-minY+3;
+  // Above the world the light of its top row carries on up.
+  const left=minX-1,top=Math.min(minY,Math.floor(-oy/s))-1,w=maxX-minX+3,h=maxY-top+2;
   if(glowMap.width!==w)glowMap.width=w;
   if(glowMap.height!==h)glowMap.height=h;
   glow.clearRect(0,0,w,h);
   if(mixedFor!==light){mixedFor=light;mixColors();}
-  for(let y=Math.max(0,top);y<Math.min(HEIGHT,top+h);y++){
+  for(let row=top;row<Math.min(HEIGHT,top+h);row++){
+    const y=Math.max(0,row);
     for(let col=left;col<left+w;col++){
       const x=wrapX(col),source=sources[y*WIDTH+x];
       if(source<0)continue;
@@ -7103,7 +7522,7 @@ function drawLighting(ox,oy,s,time,minX,maxX,minY,maxY){
       const flicker=id==='timber'&&!reducedMotion ? .94+.04*Math.sin(time*.005+source)+.02*Math.sin(time*.013+source) : 1;
       glow.fillStyle=isLight(id)?mixedAt(source,x,y):warm?'#ffad54':cool?'#54eaff':'#fff1bf';
       glow.globalAlpha=flicker*strength*strength*(isLight(id)?y<SURFACE?.4:.56:(warm||cool) ? .78 : y>SURFACE+1?.42:.21-weather.cover*.09); // Daylight carried underground stays easy to see.
-      glow.fillRect(col-left,y-top,1,1);
+      glow.fillRect(col-left,row-top,1,1);
     }
   }
   ctx.save();
@@ -7208,7 +7627,7 @@ function updateWaterLife(dt){
       for(const g of rings){const d=nearestX(q.x,g.x)-g.x;if(Math.abs(g.y-level)<.6&&Math.abs(Math.abs(d)-.3-g.age*2.6)<.35)push+=Math.sign(d)*g.power*3;}
       q.vx+=(push-q.vx)*Math.min(1,dt*1.6);
     }else if(solid(world.tiles[row]?.[x])){q.vx=0;q.age+=dt*5;}
-    else {q.wet=false;q.vx=.6*Math.sin(q.age*2.2+q.seed);q.y+=dt*(.7+.25*Math.sin(q.age*3+q.seed));}
+    else {const w=windAt(q.x,q.y);q.wet=false;q.vx=.6*Math.sin(q.age*2.2+q.seed)+(w?w.dx*3.6:underSky(q.x,q.y)?breeze():0);q.y=Math.max(skyRoof,q.y+dt*(w?w.dy*3.2:.7+.25*Math.sin(q.age*3+q.seed)));}
     const next=q.x+q.vx*dt;
     if(!solid(world.tiles[row]?.[wrapX(Math.floor(next))]))q.x=next;else q.vx*=-.4;
   }
@@ -7598,6 +8017,7 @@ function drawWeatherSky(top,height,s,night){
       }
     });
     ctx.globalAlpha=cover*(night?.55:.86);
+    if(top>0)rect(0,0,screenW,Math.round(top),bands[0]);
     const span=Math.ceil(s*2);
     for(let i=0;i<screenW;i+=span)ctx.drawImage(veil,i,Math.round(top),span,Math.ceil(height)+1);
     const wrap=screenW+8*s;
@@ -7651,6 +8071,17 @@ function drawSky(horizon,s,time){
       for(let i=0;i<32;i++)if(bayer[(j%4)*4+i%4]<amount)put(i,j,1,1,bands[level+1]);
     }
   });
+  if(top>0){
+    rect(0,0,screenW,Math.ceil(top)+1,bands[0]);
+    for(let i=0;i<70;i++)star((i*173.3+31)%screenW,top-s*(.6+(i*.7331%1)*36),Math.min(3.4,s*.08),'#fff5c7');
+    // Clouds to climb past, so she can feel how high she is.
+    for(let i=0;i<9;i++){
+      const w=s*(2.6+i*37%5*.6),x=((i*.618%1)*(screenW+w*2)+t*s*(.05+i%3*.03))%(screenW+w*2)-w,y=top-s*(3+i*3.1);
+      if(y>screenH||y<-s*2)continue;
+      const [lo,mid,hi]=night?['#5a4796','#7a62b4','#a48fd6']:['#c98ad0','#e9b3dc','#fff0ec'];
+      rect(x,y,w,s*.34,lo);rect(x+w*.12,y-s*.28,w*.7,s*.34,mid);rect(x+w*.28,y-s*.5,w*.36,s*.26,hi);
+    }
+  }
   const spanWidth=Math.max(1,Math.round(2*s));
   for(let i=0;i<screenW;i+=spanWidth)ctx.drawImage(sky,i,Math.round(top),spanWidth,Math.ceil(height)+1);
   const x=screenW*.8,y=top+height*(night?.31:.39),r=s*(night?.83:1.2);
@@ -7935,7 +8366,8 @@ function drawTiles(ox,oy,s,time,minX,maxX,minY,maxY){
   }
 }
 // Zoomed out, thousands of tiny tiles are on screen. Keep them on their own layer
-// and repaint it a few times a second, or at once when a block changes.
+// and repaint it a few times a second, or at once when a block changes. A slower device
+// waits longer between repaints, so they never take more than a small share of its time.
 let tileLayer=null;
 const layerMargin=3;
 function drawTileLayer(ox,oy,s,time){
@@ -7943,8 +8375,8 @@ function drawTileLayer(ox,oy,s,time){
   const w=Math.ceil((screenW+2*pad)*k),h=Math.ceil((screenH+2*pad)*k);
   const t=tileLayer,busy=falling.length||stroke.length||drag?.stamping;
   if(!t||busy||t.w!==w||t.h!==h||t.s!==s||t.k!==k||t.world!==world||t.night!==world.night||t.last!==last||t.hits!==damage.size||
-     time<t.at||time-t.at>220||Math.abs(ox-t.ox)>pad-s||Math.abs(oy-t.oy)>pad-s){
-    const image=t?.image||document.createElement('canvas');
+     time<t.at||time-t.at>Math.min(2500,Math.max(220,t.cost*16))||Math.abs(ox-t.ox)>pad-s||Math.abs(oy-t.oy)>pad-s){
+    const began=performance.now(),image=t?.image||document.createElement('canvas');
     if(!t||t.w!==w||t.h!==h){image.width=w;image.height=h;}
     const ink=t?.ink||image.getContext('2d');
     ink.setTransform(k,0,0,k,0,0);
@@ -7955,7 +8387,7 @@ function drawTileLayer(ox,oy,s,time){
       drawTiles(ox+pad,oy+pad,s,time,Math.floor(-(ox+pad)/s),Math.ceil((screenW+pad-ox)/s),
         Math.max(0,Math.floor(-(oy+pad)/s)),Math.min(HEIGHT-1,Math.ceil((screenH+pad-oy)/s)));
     }finally{ctx=sceneInk;}
-    tileLayer={image,ink,w,h,s,k,ox,oy,world,night:world.night,last,hits:damage.size,at:time};
+    tileLayer={image,ink,w,h,s,k,ox,oy,world,night:world.night,last,hits:damage.size,at:time,cost:performance.now()-began};
   }
   const snap=n=>Math.round(n*k)/k;
   ctx.drawImage(tileLayer.image,snap(ox-tileLayer.ox-pad),snap(oy-tileLayer.oy-pad),w/k,h/k);
@@ -7967,7 +8399,9 @@ function draw(time){
   camera.x=nearestX(camera.x,player.x+.32);
   // Stop at the roof of the sky and the bottom of the mine, including pinch and pan.
   const halfView=Math.min(HEIGHT/2,screenH/(2*tileSize));
-  camera.y=Math.max(halfView,Math.min(HEIGHT-halfView,camera.y));
+  // High in the air there is more sky to see, so the view rises with her instead of stopping there.
+  const roof=Math.min(halfView,player.y+.85-1.6*skyView);
+  camera.y=Math.max(halfView+(roof-halfView)*skyView,Math.min(HEIGHT-halfView,camera.y));
   const s=tileSize,ox=screenW/2-camera.x*s,oy=screenH/2-camera.y*s;
   screenOrigin=[ox,oy];
   const horizon=oy+SURFACE*s;
@@ -7987,6 +8421,8 @@ function draw(time){
   drawAdventure(ox,oy,s,time,minX,maxX,minY,maxY);
   drawMagic(ox,oy,s,time,minX,maxX,minY,maxY);
   drawLanterns(ox,oy,s,minX,maxX,minY,maxY);
+  drawWind(ox,oy,s,time,minX,maxX,minY,maxY);
+  drawChimes(ox,oy,s);
   if(world.hearts<goals.length){
     const line=oy+depthLimit(world)*s;
     if(line<screenH){
@@ -8002,7 +8438,7 @@ function draw(time){
         rect(cx-s*.035,line+s*.54,s*.07,s*.12,'#653880');
         const missing=Math.max(0,fares[world.hearts]-world.bank);
         if(missing){
-          pixelText(rect,missing+' \u2665',cx+s*.95,line+s*.4,Math.max(2,s/16),'#ff86c8','#07060d');
+          pixelText(rect,missing+' \u25c6',cx+s*.95,line+s*.4,Math.max(2,s/16),'#ff86c8','#07060d');
         }
       }
     }
@@ -8011,7 +8447,7 @@ function draw(time){
   if(activeWorld===world) drawPlay(ox,oy,s,time);
   if(activeWorld===world) drawDiscoveries(ox,oy,s,time);
   // The enchanted platform follows Eleanor along the elevator rails.
-  const stepOffset=!reducedMotion && stepAge<.12 && rideTarget==null ? (1-stepAge/.12)**2 : 0;
+  const stepOffset=!reducedMotion && stepAge<stepTime && rideTarget==null ? stepWay*(1-stepAge/stepTime)**2 : 0;
   const px=ox+player.x*s,py=oy+(player.y+stepOffset)*s;
   if(rideTarget!=null)magicLift(ox+Math.floor(player.x+.32)*s,py,s,time);
   if(rideTarget==null && !pipeRide){
@@ -8207,3 +8643,4 @@ function frame(now){
 resize();
 requestAnimationFrame(frame);
 hint('Welcome, Eleanor! Pick a treasure, then tap to build.');
+globalThis.dingDingReady=true;

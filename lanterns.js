@@ -1,4 +1,4 @@
-import {WIDTH,wrapX,solid,isLight} from './world.js';
+import {WIDTH,wrapX,solid,isLight} from './world.js?v=play184';
 
 // Lanterns take their shape from where they hang. Nothing here is saved.
 const longestChain=6,longestString=7;
