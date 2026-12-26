@@ -1,4 +1,4 @@
-import {overlapsSolid,wrapX,solid,WIDTH,SURFACE} from './world.js?v=play188';
+import {overlapsSolid,wrapX,solid,WIDTH,SURFACE} from './world.js?v=play189';
 const alwaysLit=()=>true;
 export function createCompanion(player,tiles,lit=alwaysLit){
   const x=tiles&&lit(player.x-1,player.y)&&!overlapsSolid(tiles,player.x-1,player.y)?player.x-1:player.x;return {x,y:player.y,direction:1,path:[{x:player.x,y:player.y}],last:{x:player.x,y:player.y},moving:false,waiting:false,scoutIn:1.2,scouting:false,romp:false};}
@@ -106,4 +106,30 @@ export function scout(fox,player,tiles,dt,random=Math.random,ball=null,lit=alway
   if(other)fox.path.unshift(target,home,other,home);
   else fox.path.unshift(target,home);
   fox.scouting=true;
+}
+
+// The way to something he can smell: through gaps of one block, and through
+// soft ground when that is shorter. Returns cells, nearest first, or null.
+export function sniffPath(open,soft,from,to,reach=9,limit=18){
+  const id=(x,y)=>x+','+y,best=new Map([[id(from.x,from.y),0]]),back=new Map();
+  const queue=[{x:from.x,y:from.y,cost:0}];
+  while(queue.length){
+    let n=0;
+    for(let i=1;i<queue.length;i++)if(queue[i].cost<queue[n].cost)n=i;
+    const at=queue.splice(n,1)[0],key=id(at.x,at.y);
+    if(at.cost>best.get(key))continue;
+    if(at.x===to.x&&at.y===to.y){
+      const path=[];
+      for(let p=at;p&&(p.x!==from.x||p.y!==from.y);p=back.get(id(p.x,p.y)))path.unshift({x:p.x,y:p.y});
+      return path;
+    }
+    for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){
+      const x=at.x+dx,y=at.y+dy;
+      if(Math.abs(x-from.x)>reach||Math.abs(y-from.y)>reach)continue;
+      const cost=at.cost+(open(x,y)?1:soft(x,y)?3:Infinity);
+      if(cost>limit||cost>=(best.get(id(x,y))??Infinity))continue;
+      best.set(id(x,y),cost);back.set(id(x,y),at);queue.push({x,y,cost});
+    }
+  }
+  return null;
 }

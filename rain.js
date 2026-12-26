@@ -1,4 +1,4 @@
-import {WIDTH,SURFACE,COTTAGE,liftColumn,wrapX,dams,stageAt} from './world.js?v=play188';
+import {WIDTH,SURFACE,COTTAGE,liftColumn,wrapX,dams,stageAt} from './world.js?v=play189';
 
 // Roofs gather rain. Each one passes its water off its open edges, and
 // whatever is underneath gets it: a lower roof, a pond, a pipe, a wheel or a

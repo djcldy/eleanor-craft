@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createWorld,validateWorld,overlapsSolid,solid,liftColumn} from './world.js';
-import {floatSky,skySave,skyGems,skyStars,puffs,islands,skyDeck} from './sky.js';
+import {whaleAt,whaleHome,whaleLap,onBack,floatSky,skySave,skyGems,skyStars,puffs,islands,skyDeck} from './sky.js';
 
 test('the sky holds Eleanor up but never enters a save',()=>{
   const w=createWorld(),before=JSON.stringify(w);
@@ -23,8 +23,19 @@ test('every island can be reached from another by puffs and gliding',()=>{
 });
 test('sky progress survives a save and bad values are dropped',()=>{
   const w=createWorld();
-  assert.deepEqual(validateWorld(JSON.parse(JSON.stringify(w))).sky,{gems:[],open:false,stars:[]});
+  assert.deepEqual(validateWorld(JSON.parse(JSON.stringify(w))).sky,{gems:[],open:false,stars:[],whale:[]});
   w.sky={gems:[2,0,0,9,'x',1],open:false,stars:[4,-1]};
-  assert.deepEqual(validateWorld(JSON.parse(JSON.stringify(w))).sky,{gems:[2,0,1],open:true,stars:[4]});
-  assert.deepEqual(skySave(null),{gems:[],open:false,stars:[]});
+  assert.deepEqual(validateWorld(JSON.parse(JSON.stringify(w))).sky,{gems:[2,0,1],open:true,stars:[4],whale:[]});
+  assert.deepEqual(skySave(null),{gems:[],open:false,stars:[],whale:[]});
+});
+test('the whale swims once around the world, smoothly, and never through an island',()=>{
+  const tiles=floatSky(createWorld().tiles);
+  let was=whaleAt(0);
+  for(let d=0;d<=whaleLap;d+=.05){
+    const at=whaleAt(d),far=Math.hypot(((at.x-was.x+132)%88)-44,at.y-was.y);
+    assert.ok(far<.3,'jump of '+far+' at '+d);was=at;
+    for(let dx=-4.6;dx<=4;dx+=.4)assert.ok(!overlapsSolid(tiles,at.x+dx-.32,at.y-1.72),'she would hit a cloud at '+d);
+  }
+  assert.deepEqual(whaleAt(whaleLap),whaleHome);
+  assert.ok(onBack(0)&&!onBack(5));
 });

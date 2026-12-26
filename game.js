@@ -1,23 +1,23 @@
-import {createScreen,solids,project,pixelText} from './glitch.js?v=play188';
-import {visitors,seaLife,visitorAt,waterPush} from './sealife.js?v=play188';
-import {sprites,picture as animalPicture,fishKinds} from './models.js?v=play188';
-import {wildlife,lampAt,habitat,createAnimal,stepAnimal,villagePlan,piecesPerFriend,chance} from './wild.js?v=play188';
-import {planGlade,inGlade,joins,roofHeight,roofTone} from './glade.js?v=play188';
-import {doorSpot,findHouses,settleHomes,plots,frame as doorFrame,extraOf,hasExtra,favors,askList,around,storeys,roofOf,floorOf} from './houses.js?v=play188';
-import {planLadders,unroll,reachBridge} from './ladders.js?v=play188';
-import {planMagic,span} from './magic.js?v=play188';
-import {planLanterns,blend} from './lanterns.js?v=play188';
-import {wishes,wishers,findPlace,wishDone,bedParts,bedSteps,cosyBed,nearestBed,poolSize} from './wishes.js?v=play188';
-import {floatSky,skyDeck,islands,puffs,skyGems,skyStars,harp} from './sky.js?v=play188';
-import {planWind,skyRoof} from './wind.js?v=play188';
-import {isTree,gemPrice,rainGoals,needsScuba,bagged,seaFriends,waterGoals,scubaSpot,oceanLevel,springSpots,lights,isLight,dams,pixelInkOffset,activeHearts,grantRescue,gifts,giftById,claimHeart,heartMeter,unlockNext,availableHeart,liftColumn,residents,protectedBlock,rescueRoute,fares,prices,goals,stageAt,cottageHearts,meadowHearts,liftStops,depthLimit,artChests,paints,seaFloor,treasures,WIDTH,HEIGHT,SURFACE,COTTAGE,materials,solid,createWorld,validateWorld,overlapsSolid,wrapX} from './world.js?v=play188';
-import {waterSpans,pouringWater,waterLift,soakRock,pondRuns,weatherAt,mineral,gravityFactor,onLadder,beamSupport,springFlow,pipeNetworks,pipeMouths,pipeRoute,pipeDrops,irrigatedSoil,wetGrowth,rainPools,oceanTop,rainGrowth,settleStacks,lighting,makeRoom,digPassage} from './simulation.js?v=play188';
-import {flowers as flowerInfo,flowerKinds,giantHeight,isPlant,plantNeeds,createFlower,growFlower,sculptFlower} from './garden.js?v=play188';
-import {createWanderer,wander} from './wander.js?v=play188';
-import {scout,createCompanion,followPlayer,foxBlocks} from './companion.js?v=play188';
-import {planRain,holdsRain,moveRain} from './rain.js?v=play188';
-import {createWaterSound,plinkNote} from './watersound.js?v=play188';
-import {createMusic,placeFor} from './music.js?v=play188';
+import {createScreen,solids,project,pixelText} from './glitch.js?v=play189';
+import {visitors,seaLife,visitorAt,waterPush} from './sealife.js?v=play189';
+import {sprites,picture as animalPicture,fishKinds} from './models.js?v=play189';
+import {wildlife,lampAt,habitat,createAnimal,stepAnimal,villagePlan,piecesPerFriend,chance} from './wild.js?v=play189';
+import {planGlade,inGlade,joins,roofHeight,roofTone} from './glade.js?v=play189';
+import {doorSpot,findHouses,settleHomes,plots,frame as doorFrame,extraOf,hasExtra,favors,askList,around,storeys,roofOf,floorOf} from './houses.js?v=play189';
+import {planLadders,unroll,reachBridge} from './ladders.js?v=play189';
+import {planMagic,span} from './magic.js?v=play189';
+import {planLanterns,blend} from './lanterns.js?v=play189';
+import {wishes,wishers,findPlace,wishDone,bedParts,bedSteps,cosyBed,nearestBed,poolSize} from './wishes.js?v=play189';
+import {floatSky,skyDeck,islands,puffs,skyGems,skyStars,harp,whaleHome,whaleHigh,whaleLap,whaleAt,onBack} from './sky.js?v=play189';
+import {planWind,skyRoof} from './wind.js?v=play189';
+import {isTree,gemPrice,rainGoals,needsScuba,bagged,seaFriends,waterGoals,scubaSpot,oceanLevel,springSpots,lights,isLight,dams,pixelInkOffset,activeHearts,grantRescue,gifts,giftById,claimHeart,heartMeter,unlockNext,availableHeart,liftColumn,residents,protectedBlock,rescueRoute,fares,prices,goals,stageAt,cottageHearts,meadowHearts,liftStops,depthLimit,artChests,paints,seaFloor,treasures,WIDTH,HEIGHT,SURFACE,COTTAGE,materials,solid,createWorld,validateWorld,overlapsSolid,wrapX} from './world.js?v=play189';
+import {waterSpans,pouringWater,waterLift,soakRock,pondRuns,weatherAt,mineral,gravityFactor,onLadder,beamSupport,springFlow,pipeNetworks,pipeMouths,pipeRoute,pipeDrops,irrigatedSoil,wetGrowth,rainPools,oceanTop,rainGrowth,settleStacks,lighting,makeRoom,digPassage} from './simulation.js?v=play189';
+import {flowers as flowerInfo,flowerKinds,giantHeight,isPlant,plantNeeds,createFlower,growFlower,sculptFlower} from './garden.js?v=play189';
+import {createWanderer,wander} from './wander.js?v=play189';
+import {scout,createCompanion,followPlayer,foxBlocks,sniffPath} from './companion.js?v=play189';
+import {planRain,holdsRain,moveRain} from './rain.js?v=play189';
+import {createWaterSound,plinkNote} from './watersound.js?v=play189';
+import {createMusic,placeFor} from './music.js?v=play189';
 const $=id=>document.getElementById(id), canvas=$('game');
 // Everything is drawn on a hidden scene, then shown through one digital screen.
 const scene=document.createElement('canvas'),sceneInk=scene.getContext('2d'),screen2d=createScreen(canvas,scene);
@@ -880,7 +880,7 @@ function loadWorld(next){
   drag = pinch = hover = feedback = null;
   history = [];
   paidBlooms.clear();
-  vault=null;gliding=false;fallen=0;seeds.length=0;seeded.clear();windClock=0;foxRide=false;
+  vault=null;gliding=false;fallen=0;seeds.length=0;seeded.clear();windClock=0;foxRide=false;foxTrip=scent=null;scentIn=4;foxRest=0;puffHits.clear();harpAge=[];Object.assign(whale,whaleHome,{d:0,on:false,wait:0,spout:9});
   stroke = [];
   particles = [];
   player = {...world.player, vx:0, vy:0, grounded:false};
@@ -1169,7 +1169,14 @@ function litForFox(x,y){
     world.tiles[row]?.[col]==='rail' || water.has(row*WIDTH+col);
 }
 function tapFox(){
+  if(foxTrip)return;
   if(dingDing.waiting){choose('lamp');return;}
+  if(scent){
+    foxTrip={...scent,i:0,back:false,stuck:0,start:{x:dingDing.x,y:dingDing.y}};
+    scent=null;
+    playPlucks([659.25,987.77,1318.5],.06,.3,.04);
+    return;
+  }
   const x=Math.floor(dingDing.x+.32),y=Math.floor(dingDing.y+1.35);
   const side=dingDing.direction;
   for(const [dx,dy] of [[side,0],[side,-1],[-side,0],[-side,-1],[0,1],[0,-2]]){
@@ -1184,10 +1191,90 @@ function tapFox(){
   }
   burst(x,y,'#ffe59e');
 }
+// Ding Ding's nose. A gem or chest close by makes a scent; a tap sends him for it.
+let foxTrip=null,scent=null,scentIn=6,foxRest=0,scentTold=false;
+const foxSoft=(x,y)=>world.hasPick&&y<depthLimit(world)&&['grass','dirt','stone','bark','leaves'].includes(world.tiles[y]?.[wrapX(x)])&&
+  !protectedBlock(world,x,y)&&!cottageTile(wrapX(x),y);
+const foxOpen=(x,y)=>y>=0&&y<depthLimit(world)&&!solid(world.tiles[y]?.[wrapX(x)]);
+function sniff(){
+  const x=Math.floor(dingDing.x+.32),y=Math.floor(dingDing.y+1.35),near=[];
+  const smell=(kind,id,[tx,ty])=>{
+    const cx=nearestX(tx,x),d=Math.hypot(cx-x,ty-y);
+    // She can reach the ones right beside her on her own.
+    if(d<=9&&Math.hypot(nearestX(tx+.5,player.x)-player.x-.32,ty+.5-player.y-.85)>3)near.push({kind,id,x:cx,y:ty,d});
+  };
+  treasures.forEach((at,id)=>{if(availableHeart(world,id))smell('gem',id,at);});
+  artChests.forEach((at,id)=>{if(!world.finds[id]&&at[1]<depthLimit(world))smell('chest',id,at);});
+  for(const to of near.sort((a,b)=>a.d-b.d).slice(0,3)){
+    const path=sniffPath(foxOpen,foxSoft,{x,y},to);
+    if(path?.length)return {...to,path};
+  }
+  return null;
+}
+function endTrip(){
+  foxTrip=null;foxRest=6;
+  dingDing.vy=0;dingDing.moving=dingDing.scouting=false;
+  const x=nearestX(player.x,dingDing.x);
+  if(Math.abs(player.y-dingDing.y)<.5&&Math.abs(x-dingDing.x)<8)
+    Object.assign(dingDing,{path:[{x:player.x,y:player.y}],last:{x:player.x,y:player.y},previousPlayer:{x:player.x,y:player.y}});
+  else dingDing=createCompanion(player,world.tiles,litForFox);
+}
+function fetchStep(dt){
+  const trip=foxTrip,goal=trip.back?trip.i<0:trip.i>=trip.path.length;
+  if(Math.hypot(nearestX(dingDing.x,player.x)-player.x,dingDing.y-player.y)>20){endTrip();return;}
+  if(goal&&!trip.back){
+    if(trip.kind==='chest'){if(!world.finds[trip.id])findArt(trip.id);}
+    else if(availableHeart(world,trip.id))takeHeart(trip.id);
+    trip.back=true;trip.i=trip.path.length-2;
+    return;
+  }
+  const cell=trip.path[trip.i],to=goal?trip.start:{x:cell.x+.18,y:cell.y-.7};
+  dingDing.moving=true;
+  if(!goal&&solid(world.tiles[cell.y][wrapX(cell.x)])){
+    trip.stuck+=dt;
+    if(trip.back||trip.stuck>4||!foxSoft(cell.x,cell.y)){endTrip();return;}
+    if(cell.x+.18!==dingDing.x)dingDing.direction=Math.sign(cell.x+.18-dingDing.x)||dingDing.direction;
+    if(!stroke.length){strikeBlock(wrapX(cell.x),cell.y,dingDing);finishStroke(true);}
+    return;
+  }
+  trip.stuck=0;
+  const dx=to.x-dingDing.x,dy=to.y-dingDing.y,d=Math.hypot(dx,dy),step=Math.min(d,dt*9);
+  if(Math.abs(dx)>.05)dingDing.direction=Math.sign(dx);
+  if(d>.001){dingDing.x+=dx/d*step;dingDing.y+=dy/d*step;}
+  if(step>=d-.001){if(goal)endTrip();else trip.i+=trip.back?-1:1;}
+}
+function updateNose(dt){
+  foxRest=Math.max(0,foxRest-dt);
+  if((scentIn-=dt)>0)return;
+  scentIn=.5;
+  scent=foxRest||!world.hasPick||dingDing.waiting||foxRide||inSky()||allRescued()?null:sniff();
+  if(scent&&!scentTold&&clueTime<=0){
+    scentTold=true;
+    showClue(scent.kind==='gem'?'Ding Ding smells a gem! Tap the fox to fetch it.':'Ding Ding smells treasure! Tap the fox to fetch it.',6);
+  }
+}
+function drawScent(ox,oy,s,t){
+  if(!scent||foxTrip)return;
+  const way=[{x:dingDing.x+.32+dingDing.direction*.5,y:dingDing.y+1.25},...scent.path.map(p=>({x:p.x+.5,y:p.y+.5}))],n=Math.min(5,way.length-1);
+  // Curls of scent drift off along the way he would go.
+  for(let i=0;i<4;i++){
+    const p=((reducedMotion?.2:t*.5)+i/4)%1*n,a=way[Math.floor(p)],b=way[Math.min(n,Math.floor(p)+1)],f=p%1;
+    ctx.globalAlpha=Math.sin(Math.PI*p/n)*.85;
+    star(ox+(a.x+(b.x-a.x)*f)*s,oy+(a.y+(b.y-a.y)*f+Math.sin(t*4+i*2)*.12)*s,s*.15,i%2?'#ffd0ea':'#ffe99a');
+  }
+  ctx.globalAlpha=1;
+  const x=ox+(dingDing.x+.32)*s,y=oy+(dingDing.y+.12+(reducedMotion?0:Math.sin(t*4)*.06))*s,r=s*.2;
+  oval(x-s*.12,y+s*.5,s*.08,s*.08,'#fff8ee');oval(x,y,s*.46,s*.4,'#fff8ee');
+  if(scent.kind==='gem'){
+    facet([[x-r*.6,y-r],[x+r*.6,y-r],[x+r,y-r*.3],[x-r,y-r*.3]],'#ffb9d8');
+    facet([[x-r,y-r*.3],[x,y-r*.3],[x,y+r*1.1]],'#ff6fab');facet([[x,y-r*.3],[x+r,y-r*.3],[x,y+r*1.1]],'#d63c86');
+  }else{rect(x-r,y-r*.7,r*2,r*1.5,'#7c3769');rect(x-r*.85,y-r*.55,r*1.7,r*.5,'#ffab54');rect(x-r*.2,y-r*.2,r*.4,r*.6,'#fff1a2');}
+}
 function hitFox(p){
   const x=p.sx==null?p.x+.5:(p.sx-screenW/2)/tileSize+camera.x;
   const y=p.sy==null?p.y+.5:(p.sy-screenH/2)/tileSize+camera.y;
   const dx=(x-dingDing.x-.32)*dingDing.direction;
+  if(scent&&Math.abs(dx)<=.9&&y>=dingDing.y-.45&&y<=dingDing.y+1.84)return true; // The bubble counts too.
   return dx>=-.86 && dx<=.84 && y>=dingDing.y+.4 && y<=dingDing.y+1.84;
 }
 function heartAtPointer(p){
@@ -5521,6 +5608,144 @@ function skyClue(){
   const left=skyGems.length-world.sky.gems.length;
   showClue(left===1?'One more sky gem and the elevator can fly!':left+' sky gems will build the elevator up into the sky!',5);
 }
+// The sky whale dreams of three things she can already do up here.
+const whale={...whaleHome,d:0,on:false,wait:0,spout:9},whaleSpeed=5;
+let whaleTold=false;
+const starsLit=()=>world.sky.stars.length===skyStars.length;
+const whaleHelp=()=>[world.sky.whale.includes(0),world.sky.whale.includes(1),starsLit()];
+const whaleAwake=()=>world.sky.open&&whaleHelp().every(Boolean);
+const overWhale=()=>onBack(nearestX(player.x+.32,whale.x)-whale.x);
+function standOnWhale(fromFeet){
+  const feet=player.y+1.7;
+  const lands=world.sky.open&&player.vy>=0&&!player.grounded&&overWhale()&&fromFeet<=whale.y+.12&&feet>=whale.y-.02;
+  if(!lands){
+    // A hop on his back is still a ride, so Ding Ding stays aboard.
+    if(whale.on&&(!overWhale()||feet>whale.y+.2||feet<whale.y-6))whale.on=false;
+    return;
+  }
+  if(player.vy>4||!whale.on){
+    whale.spout=0;
+    playPlucks([130.81,164.81,196],.16,1.3,.06);
+  }
+  player.y=whale.y-1.7;player.vy=0;player.grounded=true;whale.on=true;
+}
+function sitOnWhale(){
+  const dx=nearestX(player.x+.32,whale.x)-whale.x,side=dx>2.6?-1:dx<-3.2?1:-facing,want=player.x+side*1.05;
+  dingDing.x=nearestX(dingDing.x,player.x);
+  if(Math.abs(dingDing.x-want)>4)dingDing.x=want;
+  dingDing.moving=Math.abs(want-dingDing.x)>.08;
+  if(dingDing.moving)dingDing.direction=Math.sign(want-dingDing.x);else dingDing.direction=facing;
+  dingDing.x+=(want-dingDing.x)*.14;
+  dingDing.y=whale.y-1.7;
+  Object.assign(dingDing,{vy:0,path:[],scouting:false,waiting:false,last:{x:player.x,y:player.y},previousPlayer:{x:player.x,y:player.y}});
+}
+function dream(id){
+  if(world.sky.whale.includes(id))return;
+  world.sky.whale.push(id);markDirty();
+  if(!whaleAwake())showClue(id?'Rain! The whale is smiling in his sleep.':'What a lovely song! The whale hums along in his sleep.',5);
+}
+function updateWhale(dt){
+  if(!world.sky.open)return;
+  whale.spout+=dt;
+  if(harpAge.filter(at=>sceneTime-at<20000).length>harp.to-harp.from)dream(0);
+  if(puffHits.size>2)dream(1);
+  const awake=whaleAwake();
+  if(!awake){
+    if(!whaleTold&&clueTime<=0&&inSky()&&Math.abs(nearestX(player.x,whale.x)-whale.x)<11){
+      whaleTold=true;
+      const help=whaleHelp(),left=['a harp song','rain from three clouds','all five stars'].filter((_,i)=>!help[i]);
+      showClue('A sleeping whale! He is dreaming of '+left.join(', ').replace(/, ([^,]*)$/,' and $1')+'.',8);
+    }
+    return;
+  }
+  if(!world.sky.whale.includes(2)){
+    // Remembered, so he only wakes up once.
+    world.sky.whale.push(2);markDirty();
+    whale.spout=0;skyCheer=0;
+    playPlucks([130.81,196,261.63,329.63,392,523.25],.2,1.6,.06);
+    showClue('The sky whale is awake! Hop on his back for a ride.',8);
+  }
+  whale.wait=whale.on?whale.wait+dt:0;
+  if(!whale.d&&whale.wait<1.6)return;
+  const was=whaleAt(whale.d),slow=whale.d<whaleHigh||whale.d>whaleLap-whaleHigh;
+  if(!whale.d){whale.spout=0;playPlucks([196,261.63,392],.18,1.4,.06);}
+  whale.d+=dt*(slow?3:whaleSpeed);
+  const home=whale.d>=whaleLap,now=home?{x:whaleHome.x-WIDTH,y:whaleHome.y}:whaleAt(whale.d);
+  const dx=now.x-was.x,dy=now.y-was.y;
+  if(whale.on){player.x+=dx;player.y+=dy;dingDing.x+=dx;dingDing.y+=dy;}
+  whale.x=now.x;whale.y=now.y;
+  if(Math.floor(now.x)!==Math.floor(was.x)){
+    // He waters every flower he swims over.
+    const col=wrapX(Math.floor(now.x));
+    for(let y=0;y<SURFACE;y++){const f=flowerBed.get(y*WIDTH+col);if(f){f.wet=1;f.rustle=1;}}
+    if(col%5===0){skyRain.push({x:now.x,y:now.y+4,age:0});if(skyRain.length>5)skyRain.shift();}
+    if(col%16===0){whale.spout=0;playPlucks([[261.63,293.66,329.63,392,440][col/16%5],523.25],.2,1.2,.035);}
+  }
+  if(home){
+    whale.d=0;whale.wait=-4;whale.x=whaleHome.x;whale.y=whaleHome.y;
+    if(whale.on){
+      if(!whaleFlown){whaleFlown=true;earn(50);}
+      showClue('All the way around the world! Stay on his back to go again.',6);
+    }
+  }
+}
+let whaleFlown=false;
+function drawWhale(cx,y,s,t){
+  const help=whaleHelp(),awake=whaleAwake(),lit=help.filter(Boolean).length,night=world.night;
+  const [deep,skin,pale,belly]=awake?(night?['#3b3f9c','#5964cf','#8b9bf5','#cdd8ff']:['#5568d6','#7b92f5','#b0c4ff','#f2f6ff']):(night?['#393a73','#50538f','#7377b5','#a9add8']:['#6a6cae','#8a8ecb','#adb2e4','#d9dcf3']);
+  const wag=reducedMotion?0:Math.sin(t*(whale.d?3:1.2))*(awake?.4:.12),breath=reducedMotion?0:Math.sin(t*1.1)*.09;
+  const X=a=>cx+a*s,Y=b=>y+b*s,shape=(list,color)=>facet(list.map(([a,b])=>[X(a),Y(b)]),color);
+  shape([[8,1],[9.3,-.4+wag*1.4],[10.7,-.8+wag*1.7],[10.1,.4+wag*1.5],[9,1.1+wag]],skin);
+  shape([[8,1],[9.2,.9+wag],[10.5,1.7+wag*1.4],[10.2,2.2+wag*1.3],[8.9,1.8+wag]],deep);
+  ctx.save();
+  ctx.beginPath();ctx.moveTo(X(-6.3),Y(1.9));ctx.quadraticCurveTo(X(-6.2),Y(.05),X(-4.3),Y(.02));ctx.lineTo(X(3.9),Y(.02));
+  ctx.bezierCurveTo(X(6),Y(.05),X(7),Y(.75),X(8.9),Y(.7+wag*.8));ctx.lineTo(X(8.9),Y(1.5+wag*.8));
+  ctx.bezierCurveTo(X(6.6),Y(2.2),X(5),Y(3.8+breath),X(0),Y(4+breath));ctx.bezierCurveTo(X(-4.2),Y(4.1+breath),X(-6.4),Y(3.6),X(-6.3),Y(1.9));ctx.closePath();
+  ctx.fillStyle=skin;ctx.fill();ctx.clip();
+  oval(X(1.5),Y(3.7),s*7,s*1.7,deep);
+  oval(X(-2.4),Y(4.15+breath),s*4.6,s*1.55,belly);
+  for(let i=0;i<5;i++)rect(X(-5+i*1.05),Y(2.95+Math.abs(i-2)*.14),Math.max(1,s*.07),s*1.4,skin);
+  rect(X(-6),Y(0),s*11,s*.3,pale);oval(X(-4.4),Y(.55),s*1.3,s*.3,pale);
+  ctx.restore();
+  // His freckles are stars, and more of them light with each dream.
+  [[-2.4,1.2],[-.9,1.8],[.6,1.1],[2,1.9],[3.2,1.1],[4.5,1.7],[5.7,1.2],[6.8,1.4]].forEach(([a,b],i)=>{
+    const on=i<lit*3;
+    star(X(a),Y(b),s*(on?.2+.05*Math.sin(t*3+i):.1),on?'#fff2a0':pale);
+  });
+  const flap=reducedMotion?0:Math.sin(t*(whale.d?2.4:1))*(awake?.5:.12);
+  shape([[-1.9,2.7],[.2,2.8],[1.7,4.5+flap],[.6,4.7+flap],[-1.2,3.9+flap*.5]],pale);
+  shape([[-1.2,3.9+flap*.5],[.6,4.7+flap],[1.7,4.5+flap],[-.4,3.7+flap*.4]],deep);
+  oval(X(-4.15),Y(2.5),s*.36,s*.2,'#ff9fc8');
+  const blink=!reducedMotion&&t%4.3<.14;
+  if(awake&&!blink){oval(X(-4.75),Y(1.85),s*.24,s*.3,'#2b2256');oval(X(-4.83),Y(1.73),s*.09,s*.1,'#ffffff');}
+  else{rect(X(-5),Y(1.9),s*.5,s*.09,'#2b2256');rect(X(-5.05),Y(1.82),s*.09,s*.1,'#2b2256');rect(X(-4.55),Y(1.82),s*.09,s*.1,'#2b2256');}
+  ctx.strokeStyle='#2b2256';ctx.lineWidth=Math.max(1,s*.08);ctx.beginPath();ctx.arc(X(-5.35),Y(2.2),s*.42,.35,Math.PI*.62);ctx.stroke();
+  // A little garden grows on his back and opens when he wakes.
+  [['peony',-3.7],['crystal',1.1],['moonbell',2],['sunflower',3.3]].forEach(([kind,a],i)=>
+    drawFlower(awake?'bloom':'bud',{kind,h:.75+i%2*.35,lean:i%2?.15:-.15,wilt:awake?0:.45,rustle:0},X(a),Y(.06),s,i/4,t));
+  if(whale.spout<2&&!reducedMotion){
+    const p=whale.spout/2;
+    for(let i=0;i<18;i++){
+      const q=p*1.5-i/18*.5;
+      if(q<=0||q>=1)continue;
+      const dir=(i%6-2.5)/2.5;
+      ctx.globalAlpha=1-q;
+      oval(X(-2.3+dir*q*1.9),Y(-(4.6*q-3.6*q*q)*2.1),s*.14,s*.18,['#ff8ec4','#ffb27a','#ffe07a','#9ff0b0','#8de9ff','#b9a4ff'][i%6]);
+    }
+    ctx.globalAlpha=1;
+  }
+  if(!awake)help.forEach((done,i)=>{
+    const bx=X(-6.6+i*1.5),by=Y(-1.5-.35*(i%2)+(reducedMotion?0:Math.sin(t*1.3+i*1.8)*.1)),r=s*.62,ink=done?'#ff9b2f':'#8a7fc4';
+    ctx.globalAlpha=done?1:.8;
+    if(!i){oval(X(-5.9),Y(-.25),s*.12,s*.12,'#fff8ee');oval(X(-6.1),Y(-.62),s*.18,s*.18,'#fff8ee');}
+    if(done)oval(bx,by,r*1.16,r*1.16,'#ffd84f');
+    oval(bx,by,r,r,'#fff8ee');
+    if(i===0){oval(bx-s*.12,by+s*.2,s*.15,s*.11,ink);rect(bx,by-s*.3,s*.07,s*.52,ink);rect(bx,by-s*.3,s*.24,s*.11,ink);}
+    if(i===1){facet([[bx,by-s*.36],[bx+s*.2,by+s*.08],[bx-s*.2,by+s*.08]],done?'#3fb4f5':ink);oval(bx,by+s*.1,s*.21,s*.2,done?'#3fb4f5':ink);}
+    if(i===2)star(bx,by,s*.4,ink);
+    ctx.globalAlpha=1;
+  });
+}
 function squeezePuff(row,col){
   const p=puffs.findIndex(([x,y])=>y===row&&(wrapX(x)===col||wrapX(x+1)===col));
   if(p<0)return;
@@ -5536,6 +5761,7 @@ function squeezePuff(row,col){
   }
 }
 function updateSky(dt){
+  updateWhale(dt);
   skyCheer+=dt;
   if(world.sky.open)skyGrow=Math.min(1,skyGrow+dt/(reducedMotion?.1:3.2));
   for(let i=skyRain.length;i--;)if((skyRain[i].age+=dt)>3)skyRain.splice(i,1);
@@ -5640,6 +5866,7 @@ function drawSky3(ox,oy,s,time,minX,maxX){
       for(let i=0;i<8;i++){const a=i*Math.PI/4+t*.25;facet([[cx+Math.cos(a-.12)*s*.7,cy+Math.sin(a-.12)*s*.7],[cx+Math.cos(a)*s*1.9,cy+Math.sin(a)*s*1.9],[cx+Math.cos(a+.12)*s*.7,cy+Math.sin(a+.12)*s*.7]],i%2?'#ffe48a':'#ffb8dd');}
     }
   }
+  if(world.sky.open&&seen(whale.x-8,20))drawWhale(left(whale.x),oy+whale.y*s,s,t);
   puffs.forEach(([x,y],i)=>{
     if(!seen(x,2))return;
     const since=(sceneTime-(puffHits.get(i)??-9999))/1000,squash=since<.7&&!reducedMotion?Math.cos(since*18)*Math.exp(-since*5)*.32:0;
@@ -6044,6 +6271,7 @@ function update(dt){
   if(!direction&&player.vy>=0&&!player.grounded&&fromFeet<=crossing+.02&&ladderAt(plank,crossing)&&[-1,1].some(d=>world.tiles[crossing][wrapX(plank+d)]==='bridge')&&!overlapsSolid(world.tiles,player.x,crossing-1.7)){
     player.y=crossing-1.7;player.vy=0;player.grounded=true;
   }
+  standOnWhale(fromFeet);
   }
   if(player.y>=bottom){
     player.y=bottom;
@@ -6081,6 +6309,7 @@ function update(dt){
   if(rideTarget==null && world.bank>=fares[world.hearts] && checkStage())syncRewards();
   if(rideTarget==null && (showingDoor!==atDoor() || $('level').textContent!==levelName() || showingDescent!==(currentFloor()<world.hearts)))syncRewards();
   if(rideTarget!=null){
+    foxTrip=scent=null;
     dingDing.x=player.x;
     dingDing.y=player.y;
   }else{
@@ -6091,7 +6320,10 @@ function update(dt){
       scatterChips(dingDing.x+.3,dingDing.y+1,'#78eaff',10);
     }
     foxWet=wet;
+    if(foxTrip){fetchStep(dt);return;}
+    if(whale.on){sitOnWhale();return;}
     if(foxRide){rideWind(dt);return;}
+    updateNose(dt);
     const looseBall=pounceDelay<=0 && Math.abs(motion.vx)<1 ? world.ball : null;
     gravityStep(dingDing,dt);
     if(dingDing.grounded)scout(dingDing,player,world.tiles,dt,Math.random,looseBall,litForFox);
@@ -8670,7 +8902,8 @@ function draw(time){
       star(px+s*(.4+dx*f),py+s*(.7+dy*f),s*.075,'#ffe881');
     }
   }
-  if(!dingDing.waiting && foxTarget>=0) star(ox+(dingDing.x+.3)*s,oy+(dingDing.y+.18-hop)*s,s*.17,'#ffe071');
+  drawScent(ox,oy,s,time/1000);
+  if(!dingDing.waiting && !scent && !foxTrip && foxTarget>=0) star(ox+(dingDing.x+.3)*s,oy+(dingDing.y+.18-hop)*s,s*.17,'#ffe071');
   }
   const swimming=rideTarget==null && !pipeRide && inWater(player);
 

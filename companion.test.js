@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {sniffPath} from './companion.js';
 import assert from 'node:assert/strict';
 import {createWorld,overlapsSolid} from './world.js';
 import {scout,foxBlocks,createCompanion,followPlayer} from './companion.js';
@@ -87,4 +88,12 @@ test('the fox keeps working on a three-hit rock and cannot warp past a wall',()=
     followPlayer(fox,p,tiles,.03,()=>false);
   }
   assert.ok(fox.x<39.4);
+});
+test('Ding Ding smells a way through a one-block gap, digs only when he must, and gives up on brick',()=>{
+  const map=['#######','#..#..#','#.#x#.#','#....x#','BBBBBBB','.......'],at=(x,y)=>map[y]?.[x];
+  const open=(x,y)=>at(x,y)==='.',soft=(x,y)=>at(x,y)==='#'||at(x,y)==='x';
+  const gap=sniffPath(open,soft,{x:1,y:1},{x:4,y:3});
+  assert.deepEqual(gap.map(p=>p.x+','+p.y),['1,2','1,3','2,3','3,3','4,3']);
+  assert.deepEqual(sniffPath(open,soft,{x:1,y:1},{x:3,y:2}).at(-1),{x:3,y:2});
+  assert.equal(sniffPath(open,soft,{x:1,y:1},{x:3,y:5}),null);
 });

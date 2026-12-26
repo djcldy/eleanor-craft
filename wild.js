@@ -1,4 +1,4 @@
-import {WIDTH,HEIGHT,SURFACE,wrapX,solid,isLight,liftColumn,stageAt} from './world.js?v=play188';
+import {WIDTH,HEIGHT,SURFACE,wrapX,solid,isLight,liftColumn,stageAt} from './world.js?v=play189';
 
 // Light color decides what grows. Blocks and plants decide who moves in.
 export const wildlife={
