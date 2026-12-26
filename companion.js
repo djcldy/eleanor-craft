@@ -1,4 +1,4 @@
-import {overlapsSolid,wrapX,solid,WIDTH,SURFACE} from './world.js?v=play192';
+import {overlapsSolid,wrapX,solid,WIDTH,SURFACE} from './world.js?v=play194';
 const alwaysLit=()=>true;
 export function createCompanion(player,tiles,lit=alwaysLit){
   const x=tiles&&lit(player.x-1,player.y)&&!overlapsSolid(tiles,player.x-1,player.y)?player.x-1:player.x;return {x,y:player.y,direction:1,path:[{x:player.x,y:player.y}],last:{x:player.x,y:player.y},moving:false,waiting:false,scoutIn:1.2,scouting:false,romp:false};}

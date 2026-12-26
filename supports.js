@@ -1,4 +1,4 @@
-import {WIDTH,HEIGHT,liftColumn,wrapX,solid} from './world.js?v=play192';
+import {WIDTH,HEIGHT,liftColumn,wrapX,solid} from './world.js?v=play194';
 
 // Nothing just hangs in the air. What Eleanor leaves floating finds its own
 // support in what is around it: legs to a floor below, ropes from a ceiling
@@ -23,8 +23,10 @@ export function planSupports({tiles,built}){
     }
     return null;
   };
-  for(let y=0;y<HEIGHT;y++)for(let x=0;x<WIDTH;x++){
-    const id=tiles[y][x],k=y*WIDTH+x;
+  // Only her own blocks matter, and there are far fewer of them than tiles.
+  for(const key of Object.keys(built)){
+    const k=+key,x=k%WIDTH,y=(k-x)/WIDTH,id=tiles[y]?.[x]??null;
+    if(id===null)continue;
     if(id==='bridge'){
       for(const side of [-1,1]){
         const next=at(tiles,x+side,y);

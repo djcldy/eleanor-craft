@@ -1,5 +1,5 @@
-import {WIDTH,SURFACE,liftColumn,wrapX,solid,isLight,isTree} from './world.js?v=play192';
-import {joins} from './glade.js?v=play192';
+import {WIDTH,SURFACE,liftColumn,wrapX,solid,isLight,isTree} from './world.js?v=play194';
+import {joins} from './glade.js?v=play194';
 
 // A floor with a roof over it, held up on at least one side, is a home. Doors
 // are optional, so homes can stack: one friend's roof is the next one's floor.

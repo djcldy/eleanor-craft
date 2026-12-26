@@ -1,24 +1,25 @@
-import {createScreen,solids,project,pixelText} from './glitch.js?v=play192';
-import {visitors,seaLife,visitorAt,waterPush} from './sealife.js?v=play192';
-import {sprites,picture as animalPicture,fishKinds} from './models.js?v=play192';
-import {wildlife,lampAt,habitat,createAnimal,stepAnimal,villagePlan,piecesPerFriend,chance} from './wild.js?v=play192';
-import {planGlade,inGlade,joins,roofHeight,roofTone} from './glade.js?v=play192';
-import {doorSpot,findHouses,settleHomes,plots,frame as doorFrame,extraOf,hasExtra,favors,askList,around,storeys,roofOf,floorOf} from './houses.js?v=play192';
-import {planLadders,unroll,reachBridge} from './ladders.js?v=play192';
-import {planMagic,span} from './magic.js?v=play192';
-import {planLanterns,blend} from './lanterns.js?v=play192';
-import {wishes,wishers,findPlace,wishDone,bedParts,bedSteps,cosyBed,nearestBed,poolSize} from './wishes.js?v=play192';
-import {planSupports,planBridges} from './supports.js?v=play192';
-import {floatSky,skyDeck,islands,puffs,skyGems,skyStars,harp,whaleHome,whaleHigh,whaleLap,whaleAt,onBack} from './sky.js?v=play192';
-import {planWind,skyRoof} from './wind.js?v=play192';
-import {isTree,gemPrice,rainGoals,needsScuba,bagged,seaFriends,waterGoals,scubaSpot,oceanLevel,springSpots,lights,isLight,dams,pixelInkOffset,activeHearts,grantRescue,gifts,giftById,claimHeart,heartMeter,unlockNext,availableHeart,liftColumn,residents,protectedBlock,rescueRoute,fares,prices,goals,stageAt,cottageHearts,meadowHearts,liftStops,depthLimit,artChests,paints,seaFloor,treasures,WIDTH,HEIGHT,SURFACE,COTTAGE,materials,solid,createWorld,validateWorld,overlapsSolid,wrapX} from './world.js?v=play192';
-import {waterSpans,pouringWater,waterLift,soakRock,pondRuns,weatherAt,mineral,gravityFactor,onLadder,beamSupport,springFlow,pipeNetworks,pipeMouths,pipeRoute,pipeDrops,irrigatedSoil,wetGrowth,rainPools,oceanTop,rainGrowth,settleStacks,lighting,makeRoom,digPassage} from './simulation.js?v=play192';
-import {flowers as flowerInfo,flowerKinds,giantHeight,isPlant,plantNeeds,createFlower,growFlower,sculptFlower} from './garden.js?v=play192';
-import {createWanderer,wander} from './wander.js?v=play192';
-import {scout,createCompanion,followPlayer,foxBlocks,sniffPath} from './companion.js?v=play192';
-import {planRain,holdsRain,moveRain} from './rain.js?v=play192';
-import {createWaterSound,plinkNote} from './watersound.js?v=play192';
-import {createMusic,placeFor} from './music.js?v=play192';
+import {createScreen,solids,project,pixelText} from './glitch.js?v=play194';
+import {visitors,seaLife,visitorAt,waterPush} from './sealife.js?v=play194';
+import {sprites,picture as animalPicture,fishKinds} from './models.js?v=play194';
+import {wildlife,lampAt,habitat,createAnimal,stepAnimal,villagePlan,piecesPerFriend,chance} from './wild.js?v=play194';
+import {planGlade,inGlade,joins,roofHeight,roofTone} from './glade.js?v=play194';
+import {doorSpot,findHouses,settleHomes,plots,frame as doorFrame,extraOf,hasExtra,favors,askList,around,storeys,roofOf,floorOf} from './houses.js?v=play194';
+import {planLadders,unroll,reachBridge} from './ladders.js?v=play194';
+import {planMagic,span} from './magic.js?v=play194';
+import {planLanterns,blend} from './lanterns.js?v=play194';
+import {wishes,wishers,findPlace,wishDone,bedParts,bedSteps,cosyBed,nearestBed,poolSize} from './wishes.js?v=play194';
+import {planRooms,roomKinds} from './rooms.js?v=play194';
+import {planSupports,planBridges} from './supports.js?v=play194';
+import {floatSky,skyDeck,islands,puffs,skyGems,skyStars,harp,whaleHome,whaleHigh,whaleLap,whaleAt,onBack} from './sky.js?v=play194';
+import {planWind,skyRoof} from './wind.js?v=play194';
+import {isTree,gemPrice,rainGoals,needsScuba,bagged,seaFriends,waterGoals,scubaSpot,oceanLevel,springSpots,lights,isLight,dams,pixelInkOffset,activeHearts,grantRescue,gifts,giftById,claimHeart,heartMeter,unlockNext,availableHeart,liftColumn,residents,protectedBlock,rescueRoute,fares,prices,goals,stageAt,cottageHearts,meadowHearts,liftStops,depthLimit,artChests,paints,seaFloor,treasures,WIDTH,HEIGHT,SURFACE,COTTAGE,materials,solid,createWorld,validateWorld,overlapsSolid,wrapX} from './world.js?v=play194';
+import {waterSpans,pouringWater,waterLift,soakRock,pondRuns,weatherAt,mineral,gravityFactor,onLadder,beamSupport,springFlow,pipeNetworks,pipeMouths,pipeRoute,pipeDrops,irrigatedSoil,wetGrowth,rainPools,oceanTop,rainGrowth,settleStacks,lighting,makeRoom,digPassage} from './simulation.js?v=play194';
+import {flowers as flowerInfo,flowerKinds,giantHeight,isPlant,plantNeeds,createFlower,growFlower,sculptFlower} from './garden.js?v=play194';
+import {createWanderer,wander} from './wander.js?v=play194';
+import {scout,createCompanion,followPlayer,foxBlocks,sniffPath} from './companion.js?v=play194';
+import {planRain,holdsRain,moveRain} from './rain.js?v=play194';
+import {createWaterSound,plinkNote} from './watersound.js?v=play194';
+import {createMusic,placeFor} from './music.js?v=play194';
 const $=id=>document.getElementById(id), canvas=$('game');
 // Everything is drawn on a hidden scene, then shown through one digital screen.
 const scene=document.createElement('canvas'),sceneInk=scene.getContext('2d'),screen2d=createScreen(canvas,scene);
@@ -3708,6 +3709,87 @@ function drawBridge(px,py,s,x,y){
   }
   ctx.globalAlpha=1;
 }
+// ---- Rooms that furnish themselves ----
+let roomLook=new Map(),roomWorld=null;
+const roomsMet=new Set();
+function nameRooms(){
+  const homes=houses.filter(h=>world.homes?.[h.k]);
+  const lived=own=>homes.some(h=>own.includes(h.y*WIDTH+wrapX(h.room[0])));
+  const plan=planRooms(world,glade.rooms,water,lived),fresh=roomWorld!==world;
+  roomWorld=world;roomLook=plan.look;
+  if(fresh)roomsMet.clear();
+  for(const {k,kind} of plan.rooms){
+    if(roomsMet.has(kind))continue;
+    roomsMet.add(kind);
+    if(fresh)continue;
+    // The first of each kind gets a small fanfare.
+    if(clueTime<=0)showClue('You made '+roomKinds[kind].name+'!',4);
+    playPlucks([523.25,659.25,783.99],.08,.5,.04);
+    burst(nearestX(k%WIDTH+1,camera.x),Math.floor(k/WIDTH)+1,'#ffe59e');
+  }
+}
+const papers={bedroom:['#54479a','#6153ab','#8f82d8'],bath:['#3d88a8','#4b9bb9','#a5e0ee'],honey:['#b87a3a','#c78a45','#f0bd6c'],
+  garden:['#447f6c','#50907a','#93cfa3'],play:['#b34f86','#c25d95','#f59cc4'],parlour:['#7d4568','#8b5076','#c98aa6']};
+// Each different piece of wall is painted once and then reused as a picture.
+const roomArt=new Map();
+function drawRoomCell(px,py,s,x,y,c){
+  if(s<14){rect(px,py,s+.5,s+.5,papers[c.kind][0]);if(nightAt(y)){rect(px,py,s+.5,s+.5,dusk);if(c.lamp)rect(px,py,s+.5,s+.5,lights[c.lamp][1]+'30');}return;}
+  const vx=x%3,vy=y%2,dark=nightAt(y),key=[c.kind,c.prop,c.floor,c.roof,c.left||c.right,vx,vy,dark,dark&&c.lamp].join();
+  let art=roomArt.get(key);
+  if(!art){
+    if(roomArt.size>240)roomArt.clear();
+    art=document.createElement('canvas');art.width=48;art.height=72;
+    const was=ctx;
+    ctx=art.getContext('2d');
+    // Row 0 or 1 is above the grass, so ask for the night by name instead.
+    try{paintRoomCell(0,24,48,vx,vy,c,dark);}finally{ctx=was;}
+    roomArt.set(key,art);
+  }
+  const top=c.prop==='books'?0:24;
+  ctx.drawImage(art,0,top,48,72-top,px,py-(24-top)/48*s,s+.5,(72-top)/48*s+.5);
+}
+function paintRoomCell(px,py,s,x,y,c,dark){
+  const u=s/16,e=s+.5,[base,alt,pale]=papers[c.kind],box=(a,b,w,h,color)=>rect(px+a*u,py+b*u,w*u,h*u,color);
+  rect(px,py,e,e,base);
+  if(s>=14){
+    if(c.kind==='bath'){box(0,7.6,16.4,.8,alt);box(7.6,0,.8,16.4,alt);box(0,0,16.4,.6,alt);if((x+y)%3===0)box(8.4,8.4,7.6,7.6,alt);}
+    else if(c.kind==='garden')for(let i=0;i<4;i++){box(i*4,i*4,2,2,alt);box(12-i*4,i*4,2,2,alt);}
+    else if(c.kind==='honey')for(const [a,b] of [[2,2],[10,2],[6,8],[14,8]]){box(a,b,3,3,alt);box(a+.8,b-.8,1.4,4.6,alt);}
+    else if(c.kind==='bedroom')for(const i of [1,2]){const a=chance(x,y,i)*13+1,b=chance(x,y,i+4)*11+2;box(a,b-1,1,3,pale+'99');box(a-1,b,3,1,pale+'99');}
+    else{box(2,0,3.2,16.4,alt);box(10,0,3.2,16.4,alt);if(c.kind==='parlour')box(7,5+(x%2)*3,1.6,2.6,pale+'55');}
+    if(c.roof){box(0,0,16.4,1.5,pale);box(0,1.5,16.4,.8,'#2b174055');}
+    if(c.floor){box(0,11.4,16.4,.7,pale+'aa');box(0,12.1,16.4,4.3,alt);box(0,14.8,16.4,1.6,pale);}
+    // A rug runs between the walls of the softer rooms.
+    if(c.floor&&!c.left&&!c.right&&['bedroom','parlour','play'].includes(c.kind)){box(0,14.6,16.4,1.8,c.kind==='bedroom'?'#ff9fc6':c.kind==='play'?'#ffd257':'#d9576b');for(let i=0;i<4;i++)box(i*4+1,15.1,2,.7,'#fff0d6');}
+    if(c.prop)drawProp(c.prop,px,py,s,x,y,box,pale);
+  }
+  if(dark){rect(px,py,e,e,dusk);if(c.lamp)rect(px,py,e,e,lights[c.lamp][1]+'30');}
+}
+// Small furniture, each inside its own block so it never covers a toy.
+function drawProp(id,px,py,s,x,y,box){
+  const u=s/16,X=a=>px+a*u,Y=b=>py+b*u,ink='#4a2a55',wood='#a8683c',gold='#e6b765';
+  if(id==='nightstand'){box(3,8,10,8,wood);box(3,8,10,1.4,gold);box(4.4,10.6,7.2,3.6,'#8a5230');box(7.2,12,1.6,1,'#ffe29a');box(4.4,5.6,4.6,2.4,'#5fb0e8');box(4.4,5,4.6,.9,'#fff4e0');box(10.4,4.6,1.4,3.4,'#fff4e0');star(X(11.1),Y(3.4),1.7*u,'#ffd84f');}
+  else if(id==='teddy'){oval(X(8),Y(12.4),3.6*u,3.4*u,'#c98a4e');oval(X(8),Y(12.8),2*u,2.2*u,'#f0c98a');for(const a of [5.4,10.6]){oval(X(a),Y(5.4),1.5*u,1.5*u,'#c98a4e');oval(X(a-1.2+(a>8?2.4:0)),Y(12),1.3*u,1.6*u,'#b0733c');oval(X(a),Y(15),1.7*u,1.2*u,'#b0733c');}oval(X(8),Y(7.6),3.2*u,2.8*u,'#c98a4e');oval(X(8),Y(8.6),1.4*u,1*u,'#f0c98a');box(6.4,6.6,.9,.9,ink);box(8.8,6.6,.9,.9,ink);box(7.5,8,1,.8,ink);}
+  else if(id==='moonWindow'){box(2.4,2,11.2,11.6,gold);box(3.6,3.2,8.8,9.2,'#2c2566');oval(X(8.6),Y(7),2.6*u,2.6*u,'#fff0b8');oval(X(9.8),Y(6.2),2.2*u,2.2*u,'#2c2566');for(const [a,b] of [[5,5],[5.6,9.8],[11,10.4]])box(a,b,.9,.9,'#ffffff');box(7.6,3.2,.7,9.2,gold);box(1.6,1.4,3,11.4,'#ff9fc6');box(11.4,1.4,3,11.4,'#ff9fc6');box(1.2,.8,13.6,1.4,wood);}
+  else if(id==='stars'){box(0,2,16.4,.6,'#fff0d6');for(const [a,b,c] of [[2.6,5,'#ffd84f'],[8,7,'#ff9fc6'],[13.2,5,'#8de9ff']]){box(a-.2,2.4,.5,b-2.6,'#fff0d6');star(X(a),Y(b),2.1*u,c);}}
+  else if(id==='stool'){box(3,10,10,1.8,gold);box(4,11.8,1.6,4.2,wood);box(10.4,11.8,1.6,4.2,wood);box(4.6,7.6,6.8,2.4,'#fff4e0');box(4.6,8.6,6.8,.8,'#ff9fc6');}
+  else if(id==='bottles'){for(const [a,h,c] of [[2.4,6,'#ff8db9'],[6.4,8,'#8de9ff'],[10.6,5,'#b9a2ff']]){box(a,16-h,3,h,c);box(a+.8,14.4-h,1.4,1.8,'#fff4e0');box(a+.4,17-h,.7,h-2,'#ffffff99');}for(const [a,b,q] of [[4,5,1.2],[9,3.4,.9],[12,7,1.1]])oval(X(a),Y(b),q*u,q*u,'#e8fbff99');}
+  else if(id==='mirror'){oval(X(8),Y(8),5.4*u,6.2*u,gold);oval(X(8),Y(8),4.2*u,5*u,'#bfeaf7');facet([[X(5.6),Y(9.6)],[X(9),Y(4)],[X(10.4),Y(4.6)],[X(6.6),Y(11.4)]],'#ffffffaa');}
+  else if(id==='towel'){box(2,3,12,1.2,gold);box(3.4,3.6,5,8.6,'#ff9fc6');box(3.4,9.6,5,1.2,'#fff4e0');box(9.4,3.6,3.6,6,'#fff4e0');box(9.4,7.4,3.6,1,'#8de9ff');}
+  else if(id==='barrel'){box(3,6,10,10,wood);box(2.4,8,11.2,6,wood);for(const b of [7.6,13])box(2.4,b,11.2,1.3,'#5b4a86');box(3,5.2,10,1.6,'#ffc93c');box(9.8,6.4,2,4,'#ffc93c');box(10.2,10.4,1.2,1.4,'#ffe58a');}
+  else if(id==='jars'){box(1,10,14,1.4,wood);box(1,4.4,14,1.2,wood);for(const [a,b] of [[2,6.2],[6.4,6.2],[10.8,6.2],[4,.8],[9,.8]]){box(a,b,3.2,3.7,'#ffb52e');box(a,b,3.2,1.1,'#fff4e0');box(a+.5,b+1.5,.7,1.7,'#ffe58a');}}
+  else if(id==='spoons'){box(2,3,12,1.1,wood);for(const [a,c] of [[3.4,gold],[7.4,'#fff4e0'],[11.2,gold]]){box(a,4,1,6,c);oval(X(a+.5),Y(11),1.6*u,1.9*u,c);}}
+  else if(id==='can'){box(4,9.6,7,6.4,'#6fc7b0');box(4,9.6,7,1.2,'#b8f0dc');facet([[X(11),Y(13)],[X(15),Y(8.4)],[X(15.4),Y(9.6)],[X(11),Y(15)]],'#4f9f8b');box(2,10.6,1.2,4,'#4f9f8b');box(2,10.2,2.4,1.1,'#4f9f8b');box(5.4,7.4,4,1.1,'#4f9f8b');}
+  else if(id==='pots'){for(const [a,b,w] of [[1.6,10.4,5.6],[8.6,10.4,5.6],[5,4.8,5.6]]){box(a,b,w,1.6,'#e89a68');box(a+.7,b+1.6,w-1.4,4,'#c97a4e');}box(7,2.4,1,2.6,'#6fcf86');box(5.8,2,1.8,1.4,'#6fcf86');box(7.6,1.2,1.8,1.4,'#93e0a0');}
+  else if(id==='basket'){box(7.6,0,.7,4,'#fff0d6');facet([[X(3.6),Y(5.6)],[X(12.4),Y(5.6)],[X(10.6),Y(10)],[X(5.4),Y(10)]],wood);box(3.2,4.8,9.6,1.4,gold);for(const [a,h] of [[3,6],[6,9],[9.4,7],[12,4.6]]){box(a,5.2,1.4,h,'#6fcf86');box(a-.7,5.6+h-2,1.6,1.4,'#93e0a0');}for(const [a,c] of [[4.4,'#ff9fc6'],[8,'#ffe27a'],[11.2,'#ff9fc6']])box(a-.9,3,2,2,c);}
+  else if(id==='blocks'){for(const [a,b,c,m] of [[1.4,10.4,'#ff6fab','#ffd0e6'],[7.8,10.4,'#5fb0e8','#d6f0ff'],[4.8,4.6,'#ffc93c','#fff2b0']]){box(a,b,5.8,5.6,c);box(a+.8,b+.8,4.2,4,m);star(X(a+2.9),Y(b+2.8),1.7*u,c);}}
+  else if(id==='kite'){facet([[X(8),Y(1)],[X(13),Y(6)],[X(8),Y(12)],[X(3),Y(6)]],'#ff9a5c');facet([[X(8),Y(1)],[X(13),Y(6)],[X(8),Y(6)]],'#ffd84f');facet([[X(3),Y(6)],[X(8),Y(6)],[X(8),Y(12)]],'#8de9ff');box(8,12,.8,2,'#fff0d6');box(9,13.4,1.8,1.2,'#ff6fab');box(6.6,14.6,1.8,1.2,'#5fdca4');}
+  else if(id==='flags'){box(0,3,16.4,.7,'#fff0d6');['#ffd84f','#8de9ff','#5fdca4'].forEach((c,i)=>facet([[X(1+i*5.2),Y(3.6)],[X(4.8+i*5.2),Y(3.6)],[X(2.9+i*5.2),Y(8.4)]],c));}
+  else if(id==='books'){box(1.6,-8,12.8,24,wood);box(2.8,-6.8,10.4,21.6,'#5b3350');for(let row=0;row<4;row++){const b=-1.6+row*5.4;box(2.8,b,10.4,1,gold);for(let i=0;i<5;i++){const h=2.8+chance(x+i,y+row,2)*1.5;box(3.1+i*2,b-h,1.7,h,['#ff8db9','#8de9ff','#ffd257','#93e0a0','#b9a2ff'][(i+row*2)%5]);}}}
+  else if(id==='chair'){box(2.4,4.4,11.2,9.6,'#d9576b');box(2.4,4.4,11.2,1.8,'#f07f8e');box(1.2,8.4,3,6.4,'#b8425a');box(11.8,8.4,3,6.4,'#b8425a');box(4.2,10,7.6,2.8,'#f07f8e');box(5.6,7.2,4.8,3,'#ffd257');box(2.4,14.6,1.8,1.6,wood);box(11.8,14.6,1.8,1.6,wood);}
+  else if(id==='portrait'){box(2,1.4,12,12.4,gold);box(3.4,2.8,9.2,9.6,'#7fb8d8');facet([[X(4.4),Y(4)],[X(7),Y(6)],[X(4.6),Y(8)]],'#ff8a3d');facet([[X(11.6),Y(4)],[X(9),Y(6)],[X(11.4),Y(8)]],'#ff8a3d');box(4.8,6,6.4,4.4,'#ff8a3d');box(6,8.4,4,3,'#fff4e0');box(5.8,7,1,1.1,ink);box(9.2,7,1,1.1,ink);box(7.5,9,1,.9,ink);}
+  else if(id==='clock'){box(7.2,10,1.6,4.4,wood);oval(X(8),Y(14.2),1.5*u,1.5*u,gold);oval(X(8),Y(6),4.8*u,4.8*u,wood);oval(X(8),Y(6),3.7*u,3.7*u,'#fff4e0');box(7.7,3.6,.8,2.8,ink);box(8,5.8,2.4,.8,ink);}
+}
 // ---- What holds up everything she leaves in the air ----
 let bridges=new Map(),supports={posts:[],ties:[],ropes:[],balloons:[],braces:[]},heldWorld=null;
 const heldSince=new Map();
@@ -4334,6 +4416,7 @@ function updateGlade(dt){
     lanterns=hung;lanternsFresh=false;
     magic=planMagic(world,glade.arches,lanterns.lamps,ladders);
     holdUp();
+    nameRooms();
     rainworks=planRain(world.tiles,glade.caps,water);
     shelters=[...glade.rooms].filter(k=>{
       const x=k%WIDTH,y=Math.floor(k/WIDTH);
@@ -4588,7 +4671,7 @@ function drawGladeBack(ox,oy,s,time,minX,maxX){
   const each=(x,w,paint)=>{const at=nearestX(x,camera.x);if(at+w+1>=minX&&at-1<=maxX)paint(ox+at*s);};
   for(const k of glade.rooms)each(k%WIDTH,1,px=>{
     const y=Math.floor(k/WIDTH),py=oy+y*s;
-    if(solid(world.tiles[y][k%WIDTH]))return;
+    if(solid(world.tiles[y][k%WIDTH])||roomLook.has(k))return;
     rect(px,py,s+.5,s+.5,nightAt(y)?'#4a2f63d8':'#7a4f86c8');
     if((k%WIDTH+y)%2)facet([[px,py],[px+s+.5,py],[px,py+s+.5]],'#ffffff0d');
   });
@@ -7410,8 +7493,7 @@ function drawPlant(kind,x,y,s,size,up,seed,t){
     }
   }
 }
-function drawWild(ox,oy,s,t,minX,maxX,minY,maxY){
-  crystalLamps=[];
+function drawFlora(ox,oy,s,t,minX,maxX,minY,maxY){
   drawGarden(ox,oy,s,t,minX,maxX,minY,maxY);
   for(const [k,{kind,up,size}] of plants){
     const x=nearestX(k%WIDTH,camera.x),y=Math.floor(k/WIDTH);
@@ -7420,6 +7502,10 @@ function drawWild(ox,oy,s,t,minX,maxX,minY,maxY){
     drawPlant(kind,ox+(x+.5+(seed-.5)*.2)*s,oy+(up?y+1:y)*s,s,size*part,up,seed,t);
     if(kind==='crystal'&&seed<.45&&crystalLamps.length<16)crystalLamps.push({x:x+.5,y:y+.5,reach:1.9*part+.01,color:'#58b8ff'});
   }
+}
+function drawWild(ox,oy,s,t,minX,maxX,minY,maxY){
+  crystalLamps=[];
+  farLayer('flora',ox,oy,s,sceneTime,(a,b,more)=>drawFlora(a,b,s,t,minX-more,maxX+more*3,minY-more,maxY+more*3));
   for(const a of animals.values()){
     let x=nearestX(a.x,camera.x),y=a.y;
     if(x<minX-2||x>maxX+3||y<minY-3||y>maxY+4)continue;
@@ -8927,6 +9013,8 @@ function drawTiles(ox,oy,s,time,minX,maxX,minY,maxY){
         star(px+s*.34,py+s*.46,s*.08*pulse,y<120?'#8cffed':'#ffdc94');
       }
       }
+    const papered=roomLook.get(y*WIDTH+x);
+    if(papered&&!solid(world.tiles[y][x]))drawRoomCell(px,py,s,x,y,papered);
     const preview=drag?.stamping && !drag.cancelStamp && wrapX(drag.last.x)===x && drag.last.y===y && y<depthLimit(world);
     const sticker=preview?designs[stampIndex].art:world.stickers[y*WIDTH+x];
     if(preview){ctx.strokeStyle=sticker?'#fff6bf':'#ff6194';ctx.lineWidth=3;ctx.strokeRect(px,py,s,s);}
@@ -8965,6 +9053,25 @@ function drawTiles(ox,oy,s,time,minX,maxX,minY,maxY){
     if(solid(world.tiles[y][x])&&!solid(world.tiles[y-1]?.[x]))rect(px,py,s,2,'#fff1cc55');
     if(y>=SURFACE&&solid(world.tiles[y][x])&&!solid(world.tiles[y+1]?.[x]))rect(px,py+s-3,s,3,'#28123f44');
   }
+}
+// On a slow device, far away scenery is painted a few times a second and reused in between.
+const farLayers=new Map();
+function farLayer(name,ox,oy,s,time,paint){
+  if(!lite||s>=24||zoomTransition||pinch||stroke.length||falling.length){farLayers.delete(name);paint(ox,oy,0);return;}
+  const k=sceneScale||1,pad=2*s,w=Math.ceil((screenW+2*pad)*k),h=Math.ceil((screenH+2*pad)*k),last=history.at(-1);
+  let t=farLayers.get(name);
+  if(!t||t.w!==w||t.h!==h||t.s!==s||t.world!==world||t.night!==world.night||t.last!==last||time<t.at||time-t.at>t.wait||Math.abs(ox-t.ox)>pad-s||Math.abs(oy-t.oy)>pad-s){
+    const began=performance.now(),image=t?.image||document.createElement('canvas');
+    if(image.width!==w||image.height!==h){image.width=w;image.height=h;}
+    const ink=t?.ink||image.getContext('2d');
+    ink.setTransform(k,0,0,k,0,0);ink.imageSmoothingEnabled=false;ink.clearRect(0,0,w/k,h/k);
+    ctx=ink;
+    try{paint(ox+pad,oy+pad,2);}finally{ctx=sceneInk;}
+    t={image,ink,w,h,s,ox,oy,world,night:world.night,last,at:time,wait:Math.min(700,Math.max(160,(performance.now()-began)*10)),lamps:crystalLamps};
+    farLayers.set(name,t);
+  }else if(name==='flora')crystalLamps=t.lamps;
+  const snap=n=>Math.round(n*k)/k;
+  ctx.drawImage(t.image,snap(ox-t.ox-pad),snap(oy-t.oy-pad),w/k,h/k);
 }
 // Zoomed out, thousands of tiny tiles are on screen. Keep them on their own layer
 // and repaint it a few times a second, or at once when a block changes. A slower device
@@ -9016,7 +9123,8 @@ function draw(time){
   drawSupports(ox,oy,s,time,minX,maxX,minY,maxY);
   drawSky3(ox,oy,s,time,minX,maxX);
   for(const f of falling)block(f.id,ox+(f.x+WIDTH*Math.round((camera.x-f.x)/WIDTH))*s,oy+(f.from+(f.to-f.from)*f.progress*f.progress)*s,s,f.x,f.to);
-  drawGladeFront(ox,oy,s,time,minX,maxX);
+  if(weather.raining)drawGladeFront(ox,oy,s,time,minX,maxX);
+  else farLayer('front',ox,oy,s,time,(a,b,more)=>drawGladeFront(a,b,s,time,minX-more,maxX+more*3));
   drawGhosts(ox,oy,s,time);
   drawHomeShine(ox,oy,s,time);
   drawNightMagic(ox,oy,s,time,minX,maxX);
