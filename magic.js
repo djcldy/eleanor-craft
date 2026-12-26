@@ -1,4 +1,4 @@
-import {WIDTH,SURFACE,wrapX,solid,isLight} from './world.js?v=play189';
+import {WIDTH,SURFACE,wrapX,solid,isLight} from './world.js?v=play190';
 
 // Glass, openings, ladders and lanterns change each other. Glass above an
 // opening with a lantern close by makes a magic doorway, and doorways of one

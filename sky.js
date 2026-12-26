@@ -1,4 +1,4 @@
-import {WIDTH,wrapX} from './world.js?v=play189';
+import {WIDTH,wrapX} from './world.js?v=play190';
 
 // The sky above the hill. Its rows are negative, so nothing in the mine moves
 // and no save changes size. The islands are always the same and never saved.

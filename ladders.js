@@ -1,4 +1,4 @@
-import {WIDTH,HEIGHT,liftColumn,wrapX,solid} from './world.js?v=play189';
+import {WIDTH,HEIGHT,liftColumn,wrapX,solid} from './world.js?v=play190';
 
 // A ladder looks like what it hangs from. Beside a wall it is bolted on, over
 // a drop it is a rope ladder that sways, and two side by side make stairs.

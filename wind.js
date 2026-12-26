@@ -1,4 +1,4 @@
-import {WIDTH,wrapX,solid} from './world.js?v=play189';
+import {WIDTH,wrapX,solid} from './world.js?v=play190';
 
 // A fan takes its direction from its place, like a lantern does: on a floor it
 // blows up, on a wall it blows away from the wall. Rock and water stop the wind.

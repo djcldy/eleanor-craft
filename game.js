@@ -1,23 +1,24 @@
-import {createScreen,solids,project,pixelText} from './glitch.js?v=play189';
-import {visitors,seaLife,visitorAt,waterPush} from './sealife.js?v=play189';
-import {sprites,picture as animalPicture,fishKinds} from './models.js?v=play189';
-import {wildlife,lampAt,habitat,createAnimal,stepAnimal,villagePlan,piecesPerFriend,chance} from './wild.js?v=play189';
-import {planGlade,inGlade,joins,roofHeight,roofTone} from './glade.js?v=play189';
-import {doorSpot,findHouses,settleHomes,plots,frame as doorFrame,extraOf,hasExtra,favors,askList,around,storeys,roofOf,floorOf} from './houses.js?v=play189';
-import {planLadders,unroll,reachBridge} from './ladders.js?v=play189';
-import {planMagic,span} from './magic.js?v=play189';
-import {planLanterns,blend} from './lanterns.js?v=play189';
-import {wishes,wishers,findPlace,wishDone,bedParts,bedSteps,cosyBed,nearestBed,poolSize} from './wishes.js?v=play189';
-import {floatSky,skyDeck,islands,puffs,skyGems,skyStars,harp,whaleHome,whaleHigh,whaleLap,whaleAt,onBack} from './sky.js?v=play189';
-import {planWind,skyRoof} from './wind.js?v=play189';
-import {isTree,gemPrice,rainGoals,needsScuba,bagged,seaFriends,waterGoals,scubaSpot,oceanLevel,springSpots,lights,isLight,dams,pixelInkOffset,activeHearts,grantRescue,gifts,giftById,claimHeart,heartMeter,unlockNext,availableHeart,liftColumn,residents,protectedBlock,rescueRoute,fares,prices,goals,stageAt,cottageHearts,meadowHearts,liftStops,depthLimit,artChests,paints,seaFloor,treasures,WIDTH,HEIGHT,SURFACE,COTTAGE,materials,solid,createWorld,validateWorld,overlapsSolid,wrapX} from './world.js?v=play189';
-import {waterSpans,pouringWater,waterLift,soakRock,pondRuns,weatherAt,mineral,gravityFactor,onLadder,beamSupport,springFlow,pipeNetworks,pipeMouths,pipeRoute,pipeDrops,irrigatedSoil,wetGrowth,rainPools,oceanTop,rainGrowth,settleStacks,lighting,makeRoom,digPassage} from './simulation.js?v=play189';
-import {flowers as flowerInfo,flowerKinds,giantHeight,isPlant,plantNeeds,createFlower,growFlower,sculptFlower} from './garden.js?v=play189';
-import {createWanderer,wander} from './wander.js?v=play189';
-import {scout,createCompanion,followPlayer,foxBlocks,sniffPath} from './companion.js?v=play189';
-import {planRain,holdsRain,moveRain} from './rain.js?v=play189';
-import {createWaterSound,plinkNote} from './watersound.js?v=play189';
-import {createMusic,placeFor} from './music.js?v=play189';
+import {createScreen,solids,project,pixelText} from './glitch.js?v=play190';
+import {visitors,seaLife,visitorAt,waterPush} from './sealife.js?v=play190';
+import {sprites,picture as animalPicture,fishKinds} from './models.js?v=play190';
+import {wildlife,lampAt,habitat,createAnimal,stepAnimal,villagePlan,piecesPerFriend,chance} from './wild.js?v=play190';
+import {planGlade,inGlade,joins,roofHeight,roofTone} from './glade.js?v=play190';
+import {doorSpot,findHouses,settleHomes,plots,frame as doorFrame,extraOf,hasExtra,favors,askList,around,storeys,roofOf,floorOf} from './houses.js?v=play190';
+import {planLadders,unroll,reachBridge} from './ladders.js?v=play190';
+import {planMagic,span} from './magic.js?v=play190';
+import {planLanterns,blend} from './lanterns.js?v=play190';
+import {wishes,wishers,findPlace,wishDone,bedParts,bedSteps,cosyBed,nearestBed,poolSize} from './wishes.js?v=play190';
+import {planSupports} from './supports.js?v=play190';
+import {floatSky,skyDeck,islands,puffs,skyGems,skyStars,harp,whaleHome,whaleHigh,whaleLap,whaleAt,onBack} from './sky.js?v=play190';
+import {planWind,skyRoof} from './wind.js?v=play190';
+import {isTree,gemPrice,rainGoals,needsScuba,bagged,seaFriends,waterGoals,scubaSpot,oceanLevel,springSpots,lights,isLight,dams,pixelInkOffset,activeHearts,grantRescue,gifts,giftById,claimHeart,heartMeter,unlockNext,availableHeart,liftColumn,residents,protectedBlock,rescueRoute,fares,prices,goals,stageAt,cottageHearts,meadowHearts,liftStops,depthLimit,artChests,paints,seaFloor,treasures,WIDTH,HEIGHT,SURFACE,COTTAGE,materials,solid,createWorld,validateWorld,overlapsSolid,wrapX} from './world.js?v=play190';
+import {waterSpans,pouringWater,waterLift,soakRock,pondRuns,weatherAt,mineral,gravityFactor,onLadder,beamSupport,springFlow,pipeNetworks,pipeMouths,pipeRoute,pipeDrops,irrigatedSoil,wetGrowth,rainPools,oceanTop,rainGrowth,settleStacks,lighting,makeRoom,digPassage} from './simulation.js?v=play190';
+import {flowers as flowerInfo,flowerKinds,giantHeight,isPlant,plantNeeds,createFlower,growFlower,sculptFlower} from './garden.js?v=play190';
+import {createWanderer,wander} from './wander.js?v=play190';
+import {scout,createCompanion,followPlayer,foxBlocks,sniffPath} from './companion.js?v=play190';
+import {planRain,holdsRain,moveRain} from './rain.js?v=play190';
+import {createWaterSound,plinkNote} from './watersound.js?v=play190';
+import {createMusic,placeFor} from './music.js?v=play190';
 const $=id=>document.getElementById(id), canvas=$('game');
 // Everything is drawn on a hidden scene, then shown through one digital screen.
 const scene=document.createElement('canvas'),sceneInk=scene.getContext('2d'),screen2d=createScreen(canvas,scene);
@@ -3662,6 +3663,105 @@ function drawBridge(px,py,s,x,y){
   }
   ctx.globalAlpha=1;
 }
+// ---- What holds up everything she leaves in the air ----
+let supports={posts:[],ties:[],ropes:[],balloons:[],braces:[]},heldWorld=null;
+const heldSince=new Map();
+function holdUp(){
+  supports=planSupports(world);
+  const fresh=heldWorld!==world,seen=new Set();
+  heldWorld=world;
+  let grew=false,floats=false;
+  for(const [kind,list] of Object.entries(supports))for(const q of list){
+    q.k=kind+q.x+','+q.y+','+(q.spot??q.side);seen.add(q.k);
+    if(!heldSince.has(q.k)){heldSince.set(q.k,fresh?-9999:sceneTime);if(!fresh){grew=true;floats||=kind==='balloons';}}
+  }
+  for(const k of heldSince.keys())if(!seen.has(k))heldSince.delete(k);
+  if(grew)playPlucks(floats?[523.25,783.99,1046.5]:[196,246.94],.07,.28,.035);
+}
+const supportTones={timber:['#6a4163','#8a5a3a','#b07b3c','#e6b765'],stone:['#4d3f7c','#6c5ba3','#8f7dc6','#c3b4ec']};
+function beam(x1,y1,x2,y2,w,color){
+  const d=Math.hypot(x2-x1,y2-y1)||1,a=(y1-y2)/d*w/2,b=(x2-x1)/d*w/2;
+  facet([[x1+a,y1+b],[x2+a,y2+b],[x2-a,y2-b],[x1-a,y1-b]],color);
+}
+function drawSupports(ox,oy,s,time,minX,maxX,minY,maxY){
+  const u=s/16,t=reducedMotion?0:time/1000,tiny=s<14;
+  const left=q=>ox+nearestX(q.x,camera.x)*s,out=(q,x)=>x<-9*s||x>screenW+3*s||q.y>maxY+12||q.y+(q.tall||0)<minY-6;
+  // New support grows into place, with a little overshoot.
+  const grown=q=>{const p=Math.min(1,(sceneTime-(heldSince.get(q.k)??-9999))/420);return reducedMotion||p>=1?1:1-(1-p)**3*Math.cos(p*5);};
+  for(const q of supports.ties){
+    const x=left(q);
+    if(tiny||out(q,x))continue;
+    const p=grown(q),[deep,dark,mid,pale]=supportTones[q.kind],a=x+q.from*s,b=x+q.to*s,y=oy+q.y*s,h=q.tall*s*.86;
+    if(p<.6)continue;
+    if(q.kind==='stone'){
+      // Two stone legs carry an arch.
+      const n=10,rise=Math.min(h*.55,(b-a)*.32);
+      for(let i=0;i<n;i++){const f=i/n,g=(i+1)/n,at=v=>y+rise*(2*v-1)**2;facet([[a+(b-a)*f,y],[a+(b-a)*g,y],[a+(b-a)*g,at(g)+3*u],[a+(b-a)*f,at(f)+3*u]],i%2?dark:mid);}
+    }else{
+      beam(a,y+h,b,y+2*u,1.6*u,deep);beam(a,y+2*u,b,y+h,1.6*u,dark);
+      rect(a,y+h-u,b-a,2.2*u,mid);rect(a,y+h-u,b-a,.7*u,pale);
+      rect((a+b)/2-1.3*u,y+h/2,2.6*u,2.6*u,pale);
+    }
+  }
+  for(const q of supports.posts){
+    const x=left(q);
+    if(out(q,x))continue;
+    const lift=q.thin?.8*s:0,cx=x+q.spot*s,y=oy+q.y*s-lift,h=(q.tall*s+lift)*Math.min(1,grown(q)),[deep,dark,mid,pale]=supportTones[q.kind],stone=q.kind==='stone',w=(stone?5.4:q.thin?2.4:3.2)*u;
+    rect(cx-w/2,y,w,h,dark);rect(cx-w/2,y,w*.42,h,mid);
+    if(tiny)continue;
+    if(stone){
+      for(let i=0;i<q.tall*2&&i*s*.5<h;i++)rect(cx-w/2,y+i*s*.5+(i%2)*u,w,.8*u,deep);
+      rect(cx-4.6*u,y,9.2*u,2*u,pale);rect(cx-3.8*u,y+2*u,7.6*u,1.4*u,dark);
+      rect(cx-4.4*u,y+h-2.6*u,8.8*u,2.6*u,mid);rect(cx-4.4*u,y+h-2.6*u,8.8*u,.8*u,pale);
+    }else{
+      if(!q.thin){beam(cx,y+5*u,cx-4*u,y+.6*u,1.6*u,dark);beam(cx,y+5*u,cx+4*u,y+.6*u,1.6*u,dark);rect(cx-4.8*u,y,9.6*u,1.4*u,pale);}
+      else for(let i=0;i<3;i++)rect(cx-1.6*u,y+(1+i*1.5)*u,3.2*u,.9*u,'#ffe3a2');
+      rect(cx-2.8*u,y+h-1.6*u,5.6*u,1.6*u,deep);
+    }
+  }
+  for(const q of supports.braces){
+    const x=left(q);
+    if(tiny||out(q,x))continue;
+    const p=Math.min(1,grown(q)),[deep,dark,mid,pale]=supportTones[q.kind],wall=x+(q.side<0?0:1)*s,y=oy+q.y*s,d=-q.side;
+    rect(wall-(q.side<0?0:2.2*u),y,2.2*u,s*1.5*p,dark);
+    beam(wall+d*u,y+s*1.4*p,wall+d*s*1.35*p,y+.8*u,2.6*u,deep);beam(wall+d*u,y+s*1.34*p,wall+d*s*1.3*p,y+.4*u,1.4*u,mid);
+    rect(wall+d*s*1.35*p-2*u,y,4*u,1.4*u,pale);
+  }
+  for(const q of supports.ropes){
+    const x=left(q);
+    if(out(q,x))continue;
+    const cx=x+q.spot*s,y=oy+q.y*s,h=q.tall*s*Math.min(1,grown(q));
+    if(q.chain){
+      rect(cx-.5*u,y,u,h,'#54407c');
+      if(!tiny)for(let i=0;i*4*u<h-2*u;i++){const Y=y+i*4*u;if(i%2)rect(cx-.6*u,Y,1.2*u,3.4*u,'#d8c4f5');else{rect(cx-1.5*u,Y,3*u,3.4*u,'#a58fd6');rect(cx-.5*u,Y+u,u,1.4*u,'#3a2a5c');}}
+    }else{
+      rect(cx-.7*u,y,1.4*u,h,'#b07b3c');
+      if(!tiny)for(let i=0;i*3*u<h;i++)rect(cx-.7*u,y+i*3*u,1.4*u,u,'#ffe3a2');
+    }
+    if(tiny)continue;
+    rect(cx-2.6*u,y,5.2*u,1.6*u,'#e6b765');rect(cx-1.6*u,y+1.6*u,3.2*u,1.2*u,'#8a5a3a');
+    if(h>=q.tall*s-1){rect(cx-1.8*u,y+h-2.2*u,3.6*u,2.4*u,'#e6b765');rect(cx-1.8*u,y+h-2.2*u,3.6*u,.8*u,'#fff0cb');}
+  }
+  for(const q of supports.balloons){
+    const x=left(q);
+    if(out(q,x))continue;
+    const cx=x+q.spot*s,y=oy+(q.y-q.lift)*s,p=grown(q),her=nearestX(player.x+.32,q.x)-q.x-q.spot;
+    for(let i=0;i<q.n;i++){
+      const fan=q.n<2?0:(i/(q.n-1)-.5)*2,row=i%2,seed=chance(wrapX(q.x),q.y,i+5);
+      let bx=(fan*(.5+q.n*.13)+Math.sin(t*.9+i*1.7+seed*6)*.09)*s,by=(-1.75-row*.62+Math.abs(fan)*.25+Math.sin(t*1.3+i*2.1)*.07)*s;
+      // They lean out of her way as she passes.
+      const away=bx/s-her,high=(q.y-q.lift)+by/s-player.y-.6;
+      if(Math.abs(away)<1.1&&Math.abs(high)<1.4)bx+=(away<0?-1:1)*(1.1-Math.abs(away))*s*.5;
+      bx*=p;by*=p;
+      const [low,main,shine]=[['#c23f86','#ff6fab','#ffd0e6'],['#d99a1e','#ffc93c','#fff2b0'],['#3f7fd8','#69b6ff','#d6f0ff'],['#6a3bb0','#a97bf0','#e6d6ff'],['#2f9f78','#5fdca4','#d5ffe8'],['#d9643a','#ff9a5c','#ffe0c4']][(i+Math.floor(seed*6))%6];
+      ctx.strokeStyle='#fff3da';ctx.lineWidth=Math.max(1,u*.7);ctx.beginPath();ctx.moveTo(cx,y);ctx.quadraticCurveTo(cx+bx*.25,y+by*.55,cx+bx,y+by+s*.4);ctx.stroke();
+      const r=s*.36*p;
+      facet([[cx+bx,y+by+r*1.05],[cx+bx-r*.28,y+by+r*1.45],[cx+bx+r*.28,y+by+r*1.45]],low);
+      oval(cx+bx,y+by,r,r*1.18,low);oval(cx+bx-r*.08,y+by-r*.1,r*.88,r*1.02,main);oval(cx+bx-r*.35,y+by-r*.5,r*.2,r*.28,shine);
+    }
+    rect(cx-1.4*u,y-1.2*u,2.8*u,1.8*u,'#e6b765');
+  }
+}
 // ---- Magic between glass, openings, ladders and lanterns ----
 let magic={gates:[],beams:[],lit:new Map()},gateLock=null,gateGlow=0,lastRung=-1,gateTold=false;
 function updateMagic(dt){
@@ -4187,6 +4287,7 @@ function updateGlade(dt){
     for(const [k,t] of lampBorn)if(sceneTime-t>2500)lampBorn.delete(k);
     lanterns=hung;lanternsFresh=false;
     magic=planMagic(world,glade.arches,lanterns.lamps,ladders);
+    holdUp();
     rainworks=planRain(world.tiles,glade.caps,water);
     shelters=[...glade.rooms].filter(k=>{
       const x=k%WIDTH,y=Math.floor(k/WIDTH);
@@ -8728,7 +8829,7 @@ function warmUp(){
 function drawTiles(ox,oy,s,time,minX,maxX,minY,maxY){
   const airborneTiles=new Set(falling.map(f=>f.to*WIDTH+f.x));
   for(let y=minY;y<=maxY;y++)for(let visibleX=minX;visibleX<=maxX;visibleX++){const x=wrapX(visibleX),px=ox+visibleX*s,py=oy+y*s;
-    if(!solid(world.tiles[y][x])&&y>=SURFACE){const backdrop=caveTints[stageAt(y)];
+    if((!solid(world.tiles[y][x])||world.tiles[y][x]==='bridge')&&y>=SURFACE){const backdrop=caveTints[stageAt(y)];
       rect(px,py,s+.5,s+.5,backdrop);
       if(stageAt(y)===8 && y>=161 && y<=167){
         // Distant palace windows in the deepest hall.
@@ -8844,6 +8945,7 @@ function draw(time){
   drawTouches(ox,oy,s,time,minX,maxX);
   if(s<24&&!zoomTransition&&!pinch)drawTileLayer(ox,oy,s,time);
   else drawTiles(ox,oy,s,time,minX,maxX,minY,maxY);
+  drawSupports(ox,oy,s,time,minX,maxX,minY,maxY);
   drawSky3(ox,oy,s,time,minX,maxX);
   for(const f of falling)block(f.id,ox+(f.x+WIDTH*Math.round((camera.x-f.x)/WIDTH))*s,oy+(f.from+(f.to-f.from)*f.progress*f.progress)*s,s,f.x,f.to);
   drawGladeFront(ox,oy,s,time,minX,maxX);
